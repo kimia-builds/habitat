@@ -3983,6 +3983,28 @@ body {
   padding: 0;
 }
 
+.trial-skies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.trial-sky {
+  position: relative;
+  padding: var(--space-4);
+}
+
+.trial-sky-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.trial-sky .trial-shelf {
+  position: relative;
+  flex-wrap: nowrap;
+}
+
 .curio-shelf-window {
   overflow-x: auto;
   overflow-y: hidden;

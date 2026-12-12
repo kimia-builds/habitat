@@ -57,10 +57,10 @@ import {
   TEXTURES,
   TextureDefs,
   pumicePits,
-  BarkFilter,
   SunkenPoresFilter,
   CrateredFilter,
 } from './textures.jsx'
+import { AbodeSky, ABODE_PALETTES } from './sky.jsx'
 import { MARKET_COLOURS } from './marketColours.js'
 import { eyeToneFor } from './eye.jsx'
 import { FLORA_SILHOUETTES } from './floraSilhouettes.js'
@@ -208,18 +208,6 @@ const MAIN_SIX = Object.entries(MARKET_COLOURS)
 
 const TRIALS = [
   {
-    name: 'bark logs',
-    objectKey: 'column-tall',
-    Filter: (props) => <BarkFilter {...props} turn="vertical" />,
-    options: [
-      ['now', '#8a5c3a'],
-      ['A', '#5e3d27'],
-      ['B', '#48301f'],
-      ['C', '#362317'],
-      ['D', '#261911'],
-    ],
-  },
-  {
     name: 'discs',
     objectKey: 'oval-small',
     Filter: SunkenPoresFilter,
@@ -233,9 +221,112 @@ const TRIALS = [
   },
 ]
 
+/*
+ * THE BLACK LOG (Kimia, 2026-12-12): the log is black, and only its grain is
+ * lighter, in shades of black. So the bark's own relief is lit in white and
+ * then everything below the ridges is pushed down to black; `grain` is how
+ * light the tallest ridge gets (0–1). Shown on the nebula skies, because that
+ * is where it has to read.
+ */
+const RIDGE_FROM = 0.7 // lit brightness below this is plain black
+
+function BlackBarkFilter({ id, grain }) {
+  const slope = grain / (1 - RIDGE_FROM)
+  return (
+    <filter
+      id={id}
+      x="-15%"
+      y="-15%"
+      width="130%"
+      height="130%"
+      colorInterpolationFilters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.11 0.016"
+        numOctaves="5"
+        seed="7"
+        result="n"
+      />
+      <feDiffuseLighting
+        in="n"
+        surfaceScale="2.6"
+        diffuseConstant="1.05"
+        lightingColor="#ffffff"
+        result="l"
+      >
+        <feDistantLight azimuth="220" elevation="48" />
+      </feDiffuseLighting>
+      <feComponentTransfer in="l" result="black">
+        {['R', 'G', 'B'].map((channel) => {
+          const Func = `feFunc${channel}`
+          return (
+            <Func
+              key={channel}
+              type="linear"
+              slope={slope}
+              intercept={0.03 - slope * RIDGE_FROM}
+            />
+          )
+        })}
+      </feComponentTransfer>
+      <feComposite in="black" in2="SourceAlpha" operator="in" />
+    </filter>
+  )
+}
+
+const BLACK_BARKS = [
+  ['A', 0.14],
+  ['B', 0.21],
+  ['C', 0.29],
+  ['D', 0.38],
+]
+
+function BlackBarkShelf() {
+  return (
+    <section className="design-family" aria-label="colours — bark logs">
+      <h3>colours — bark logs</h3>
+      <svg width="0" height="0" aria-hidden="true" className="texture-defs">
+        <defs>
+          {BLACK_BARKS.map(([label, grain]) => (
+            <BlackBarkFilter
+              key={label}
+              id={`trial-bark-${label}`}
+              grain={grain}
+            />
+          ))}
+        </defs>
+      </svg>
+      <div className="trial-skies">
+        {ABODE_PALETTES.map((palette) => (
+          <div key={palette} className="trial-sky">
+            <div className="trial-sky-layer">
+              <AbodeSky palette={palette} />
+            </div>
+            <ul className="trial-shelf">
+              {BLACK_BARKS.map(([label]) => (
+                <li key={label} className="curio-item">
+                  <Curiosity
+                    objectKey="column-tall"
+                    base={CURIO_BASE}
+                    unit="px"
+                    trial={{ filterId: `trial-bark-${label}`, colour: '#000' }}
+                  />
+                  <span className="curio-name">{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function ColourTrialShelf() {
   return (
     <>
+      <BlackBarkShelf />
       {TRIALS.map(({ name, objectKey, Filter, options }) => (
         <section
           key={name}
