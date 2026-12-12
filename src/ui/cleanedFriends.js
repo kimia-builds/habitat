@@ -1,10 +1,9 @@
 /*
  * cleanedFriends.js — nine friends cleaned: krupengk, zala, chitu, hamdi bulo, liwi bi-jiji, woigolp, rassatt, meuhy, plip
  * =============================================================================
- * CANDIDATES ON THE WORKBENCH, not yet in the game. Kimia found these two
- * traces too grainy, with "gaping holes under the eyes, filled with weird
- * specs". The originals (friend03.jsx, friend04.jsx) are untouched; the game
- * still draws those until she has judged these.
+ * IN THE GAME since 2026-12-12: tracedFriends.js draws these in place of the
+ * raw traces. Kimia approved all of them. The originals (friendNN.jsx) are
+ * untouched and still supply each drawing's canvas, greys and eyes.
  *
  * What was done to her traces, by a script run outside the repo:
  *   - `silhouette`: the body closed into ONE piece with no holes. The bays
@@ -31,7 +30,7 @@
  * tendril tips). Its tendrils are shortened and evened out the same day.
  *
  * A drawing whose tendrils were shortened carries a `box` [x, y, w, h]: the
- * part of the original canvas it still fills, for the shelf to crop to.
+ * part of the original canvas it still fills, for a screen to crop to.
  *
  * THE HAMDI BULO is the fourth (2026-11-16). Its trace was the grainiest of
  * the ten. Its seven bands lay side by side, so they are stacked here (each

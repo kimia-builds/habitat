@@ -71,6 +71,7 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   collectibles not 192; mother trees unchanged. (5) Friends' Abode glow
   is to return from black to their own colour when the flora stop being
   neon. Open: rougher flora edges, the six flora pastels, keepsakes.
+- 2026-12-12: The cleaned friends go into the game now, ahead of the painted flora (Kimia).
 - 2026-12-12: All the friends are approved for now, including the liwi bi-jiji and the chitu (Kimia; design-bible §9d). Rassatt, meuhy and plip as cleaned, the baluhm as drawn.
 - 2026-11-16: Party-mode overlap bug fixed — a lone unlucky placement could box the last friend in (about 1 roll in 200 with ten big friends) and let a small overlap through; the whole scatter now restarts (up to 60 times) before any overlap is accepted. Real bug, not a test fault. A second, separate cause: the 25-roll test took ~3s against vitest's 5s limit and sometimes timed out (6s) on a busy machine, so it now has a 30s limit.
 - 2026-11-12: Party mode (Kimia). (1) Friends in the Abode glow **black**;
@@ -8046,3 +8047,13 @@ All ten friends are approved for now (Kimia). Cleaned drawings are in
 `src/ui/cleanedFriends.js`, made by `tools/art-pipeline/`; what each one
 needed is in design-bible §9d. The baluhm is used as traced. Nothing is in
 the game yet (that is p6).
+
+## T5.3p p6a build notes — the cleaned friends reach the game (2026-12-12)
+
+Every screen now draws the cleaned friends: `tracedFriends.js` lays the
+cleaned bodies (and the chitu's and woigolp's own eyes) over the raw traces,
+painted by `cleanedArt.jsx`. A body keeps its canonical scale; a drawing
+whose limbs were shortened or removed (chitu, liwi bi-jiji, woigolp) simply
+takes less room (`friendBox`). The baluhm is unchanged. Not changed: the
+flora, the Abode friends' black glow (it goes when the flora do) and the
+stylesheet's halo.

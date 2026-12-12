@@ -59,8 +59,8 @@ import Friend from './Friend.jsx'
 import ObjectGlyph from './ObjectGlyph.jsx'
 import { floraBaseWhereSmallestIs } from './floraCanon.js'
 import { FRIEND_CATEGORIES } from '../game/constants.js'
-import { baseWhereSmallestIs, friendSize } from './friendCanon.js'
-import { friendArt } from './tracedFriends.js'
+import { baseWhereSmallestIs } from './friendCanon.js'
+import { friendBox } from './tracedFriends.js'
 import { useText } from './language.jsx'
 import { objectSize } from './objectCanon.js'
 import { AbodeSky } from './sky.jsx'
@@ -171,12 +171,8 @@ const LABEL_LINE_GAP = 9 * OLD_SCENE_SCALE
 // party always happens rather than hanging.
 const PLACEMENT_TRIES = 300
 
-function friendBox(friend) {
-  const key = FRIEND_CATEGORIES[friend.category]?.key
-  const art = friendArt(key)
-  const width = friendSize(key, SCENE_BASE)
-  const height = art ? (width * art.viewBox.h) / art.viewBox.w : width
-  return { width, height }
+function sceneBox(friend) {
+  return friendBox(FRIEND_CATEGORIES[friend.category]?.key, SCENE_BASE)
 }
 
 // How much two friends' boxes overlap, in square pixels (0 = clear).
@@ -196,7 +192,7 @@ function overlapArea(a, b) {
 const FORMATION_ATTEMPTS = 60
 
 function rollFormation(friends) {
-  const sized = friends.map((friend) => ({ friend, ...friendBox(friend) }))
+  const sized = friends.map((friend) => ({ friend, ...sceneBox(friend) }))
   const biggestFirst = [...sized].sort(
     (a, b) => b.width * b.height - a.width * a.height,
   )

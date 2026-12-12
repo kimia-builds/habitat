@@ -7,7 +7,8 @@
 
 import { describe, expect, it } from 'vitest'
 import { FRIEND_CATEGORIES } from '../game/constants.js'
-import { friendArt } from './tracedFriends.js'
+import { friendSize } from './friendCanon.js'
+import { friendArt, friendBox } from './tracedFriends.js'
 
 const KEYS = FRIEND_CATEGORIES.map(({ key }) => key)
 
@@ -47,6 +48,27 @@ describe('the traced friends', () => {
       '09',
       '10',
     ])
+  })
+
+  it('keeps every body at its canonical scale, however much it was trimmed', () => {
+    // A cleaned drawing with shorter limbs takes less room; it is not blown
+    // back up to the old width, which would swell its body.
+    for (const key of KEYS) {
+      const { viewBox, frame } = friendArt(key)
+      expect(friendBox(key, 10).width / frame.w).toBeCloseTo(
+        friendSize(key, 10) / viewBox.w,
+        8,
+      )
+    }
+  })
+
+  it('paints every shade a drawing has, in the colour it was dealt', () => {
+    for (const key of KEYS) {
+      const { ramp, glow, shades } = friendArt(key).paint({ hue: 200 })
+      for (const fill of [...ramp, glow, ...shades]) {
+        expect(fill).toMatch(/^#[0-9a-f]{6}$/i)
+      }
+    }
   })
 
   it('knows nothing about a key that is not one of the ten', () => {

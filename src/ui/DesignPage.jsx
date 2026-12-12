@@ -54,14 +54,11 @@ import Curiosity, { CuriosityDefs, curiosityCanonKey } from './Curiosity.jsx'
 import { OBJECT_CANON, objectSize } from './objectCanon.js'
 import { baseWhereSmallestIs } from './friendCanon.js'
 import { TEXTURES, TextureDefs, pumicePits } from './textures.jsx'
-import { CLEANED_FRIENDS } from './cleanedFriends.js'
-import { Eye, eyeToneFor } from './eye.jsx'
+import { eyeToneFor } from './eye.jsx'
 import { FLORA_SILHOUETTES } from './floraSilhouettes.js'
 import { floraHeight } from './floraCanon.js'
-import { friendSize } from './friendCanon.js'
 import { FRIEND_COLOURS } from './friendColours.js'
-import { paletteForTone } from './friendPalettes.js'
-import { friendArt } from './tracedFriends.js'
+import { friendArt, friendBox } from './tracedFriends.js'
 import PaintedFlora from './PaintedFlora.jsx'
 import { PAINTED_FLORA } from './paintedFlora.js'
 
@@ -197,8 +194,7 @@ function CuriosityShelf() {
 /*
  * ONE RECIPE FOR FRIENDS AND FLORA (opened 2026-11-15). Kimia's question: the
  * two families she likes best are each consistent inside themselves and not
- * with each other. This shelf shows the proposed answer beside what the game
- * draws today, so the two can be judged as a pair:
+ * with each other. This shelf shows the proposed answer beside the proposed flora, so the two can be judged as a pair:
  *
  *   - the krupengk and the zala CLEANED (cleanedFriends.js) — no specks, no
  *     holes under the eyes, glowing their own colour;
@@ -214,24 +210,24 @@ function CuriosityShelf() {
  * friends were approved for now on 2026-12-12.
  *
  * Everything stands at its canonical size on one base (design-bible §9c: the
- * canon holds on the workbench too). Nothing here is in the game yet.
+ * canon holds on the workbench too). The cleaned friends are in the game
+ * since 2026-12-12; the painted flora are not yet.
  */
 const PAIR_BASE = 300 // px — how much room the largest friend would get here
 
 // Colours 4 and 7 of the ten friend colours: baby pink and violet.
 // The chitu wears colour 1, gold.
 const PAIR_FRIENDS = [
-  { key: 'krupengk', colour: FRIEND_COLOURS[3], cleaned: true },
-  { key: 'zala', colour: FRIEND_COLOURS[6], cleaned: true },
-  { key: 'chitu', colour: FRIEND_COLOURS[0], cleaned: true },
-  { key: 'hamdi-bulo', colour: FRIEND_COLOURS[6], cleaned: true },
-  { key: 'liwi-bi-jiji', colour: FRIEND_COLOURS[4], cleaned: true },
-  { key: 'woigolp', colour: FRIEND_COLOURS[2], cleaned: true },
-  { key: 'rassatt', colour: FRIEND_COLOURS[8], cleaned: true },
-  { key: 'meuhy', colour: FRIEND_COLOURS[5], cleaned: true },
-  { key: 'plip', colour: FRIEND_COLOURS[1], cleaned: true },
-  // The baluhm's trace needed no cleaning: the game's own drawing.
-  { key: 'baluhm', colour: FRIEND_COLOURS[7], cleaned: false },
+  { key: 'krupengk', colour: FRIEND_COLOURS[3] },
+  { key: 'zala', colour: FRIEND_COLOURS[6] },
+  { key: 'chitu', colour: FRIEND_COLOURS[0] },
+  { key: 'hamdi-bulo', colour: FRIEND_COLOURS[6] },
+  { key: 'liwi-bi-jiji', colour: FRIEND_COLOURS[4] },
+  { key: 'woigolp', colour: FRIEND_COLOURS[2] },
+  { key: 'rassatt', colour: FRIEND_COLOURS[8] },
+  { key: 'meuhy', colour: FRIEND_COLOURS[5] },
+  { key: 'plip', colour: FRIEND_COLOURS[1] },
+  { key: 'baluhm', colour: FRIEND_COLOURS[7] },
 ]
 
 // Two flora shapes — one fat-bodied, one mostly tendrils — and the pastel
@@ -242,38 +238,24 @@ const PAIR_FLORA = [
   { key: '1', tone: { hue: 205, saturation: 55, lift: 40 } },
 ]
 
-// A friend on this shelf: the game's own drawing, or the cleaned candidate.
-// Built like Friend.jsx (body svg + eyes svg) but takes its colour directly,
-// so both versions can be shown in the same pastel.
-function PairFriend({ speciesKey, colour, cleaned, idPrefix }) {
+// A friend on this shelf: the game's drawing, but in a colour named here and
+// without the stylesheet's extra halo, so it glows as much as a flora does.
+function PairFriend({ speciesKey, colour, idPrefix }) {
   const art = friendArt(speciesKey)
-  const { Body, BodyDefs, Eyes, EyeDefs, viewBox, greys } = art
-  const clean = CLEANED_FRIENDS[speciesKey]
-  // A cleaned drawing may bring its own greys, one per layer (the hamdi
-  // bulo's layers are restacked, so they are not in the game's paint order).
-  const ramp = (cleaned && clean.greys) || greys.ramp
-  const palette = paletteForTone(ramp, colour, greys.base)
-  const prefix = `${idPrefix}${speciesKey}-${cleaned ? 'clean' : 'raw'}-`
-  // A cleaned drawing whose tendrils were shortened says which part of its
-  // canvas it still fills. Cropping to that at the SAME scale keeps the body
-  // its canonical size and leaves no empty margin round it.
-  const crop = (cleaned && clean.box) || [0, 0, viewBox.w, viewBox.h]
-  const box = crop.join(' ')
-  const scale = friendSize(speciesKey, PAIR_BASE) / viewBox.w
-  const shades = paletteForTone(['#494949', '#606060'], colour).ramp
+  const { Body, BodyDefs, Eyes, EyeDefs, frame } = art
+  const palette = art.paint(colour)
+  const prefix = `${idPrefix}${speciesKey}-`
+  const box = `${frame.x} ${frame.y} ${frame.w} ${frame.h}`
   return (
     <span
       className="friend-art"
       style={{
-        width: `${crop[2] * scale}px`,
-        aspectRatio: `${crop[2]} / ${crop[3]}`,
+        width: `${friendBox(speciesKey, PAIR_BASE).width}px`,
+        aspectRatio: `${frame.w} / ${frame.h}`,
       }}
       aria-hidden="true"
     >
       <svg
-        // No `friend-art-body` here: that class adds the stylesheet's halo
-        // on top of the drawing's own aura. Left off, a friend glows exactly
-        // as much as a flora on this shelf does.
         className="friend-art-layer"
         viewBox={box}
         style={{ color: palette.glow }}
@@ -281,43 +263,13 @@ function PairFriend({ speciesKey, colour, cleaned, idPrefix }) {
         <defs>
           <BodyDefs prefix={prefix} />
         </defs>
-        {cleaned ? (
-          <g>
-            <path
-              d={clean.silhouette}
-              fill={palette.glow}
-              opacity="0.8"
-              filter={`url(#${prefix}friend${art.num}-glow)`}
-            />
-            <path d={clean.silhouette} fill={palette.base} />
-            {clean.shades.map((d, i) => (
-              <path key={`s${i}`} d={d} fill={shades[i]} />
-            ))}
-            {clean.layers.map((d, i) => (
-              <path key={i} d={d} fillRule="evenodd" fill={palette.ramp[i]} />
-            ))}
-          </g>
-        ) : (
-          <Body palette={palette} prefix={prefix} />
-        )}
+        <Body palette={palette} prefix={prefix} />
       </svg>
       <svg className="friend-art-layer" viewBox={box}>
         <defs>
           <EyeDefs prefix={prefix} tone={eyeToneFor(colour)} />
         </defs>
-        {/* a cleaned drawing may carry its own eyes (the chitu: two, on
-            its body); otherwise the game's own eyes are used */}
-        {cleaned && clean.eyes ? (
-          <g>
-            {clean.eyes.map((eye, i) => (
-              <g key={i} className="friend-eye-blink">
-                <Eye cx={eye.cx} cy={eye.cy} r={eye.r} prefix={prefix} />
-              </g>
-            ))}
-          </g>
-        ) : (
-          <Eyes prefix={prefix} />
-        )}
+        <Eyes prefix={prefix} />
       </svg>
     </span>
   )
@@ -350,7 +302,6 @@ function OneRecipeShelf() {
                 key={`${key}-${cleaned}`}
                 speciesKey={key}
                 colour={colour}
-                cleaned={cleaned}
                 idPrefix={`pair-${row.id}-`}
               />
             ))}

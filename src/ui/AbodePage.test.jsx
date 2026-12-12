@@ -11,7 +11,7 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH } from './worldCanvas.js'
 import { ABODE_SKIES, DEFAULT_ABODE_SKY } from '../game/abode.js'
 import { FLORA_CANON } from './floraCanon.js'
 import { floraIdentity } from './floraDeal.js'
-import { FRIEND_CANON } from './friendCanon.js'
+import { friendBox } from './tracedFriends.js'
 
 afterEach(cleanup)
 
@@ -694,14 +694,17 @@ describe('the real flora on the ground', () => {
     // A plip against a chitu, at whatever base this scene chose: the character
     // sheet's own proportion, unbent.
     const [plip, chitu] = widths
-    expect(chitu / plip).toBeCloseTo(FRIEND_CANON.chitu / FRIEND_CANON.plip, 5)
+    expect(chitu / plip).toBeCloseTo(
+      friendBox('chitu', 1).width / friendBox('plip', 1).width,
+      5,
+    )
     // …and the flora is in the SAME scale, not merely true to its own family:
     // a small flora is 0.28 where the chitu's width is 1.
     const floraHeight = Number(
       floraOnGround(container)[0].getAttribute('height'),
     )
     expect(floraHeight / chitu).toBeCloseTo(
-      FLORA_CANON.small / FRIEND_CANON.chitu,
+      FLORA_CANON.small / friendBox('chitu', 1).width,
       5,
     )
   })

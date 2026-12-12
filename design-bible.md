@@ -486,7 +486,7 @@ so it holds for any species that turns up gold, in the game as well as
 on the workbench.
 
 **The chitu has two eyes (Kimia, 2026-11-16; on the workbench's
-cleaned chitu, not yet the game's).** They sit on its body, on the
+cleaned chitu; in the game since 2026-12-12).** They sit on its body, on the
 light underbelly in its bottom-right quadrant. (Earlier the same day
 it had nine, first on the bulbs at the tendril tips and then scattered
 on the body; she kept two of the scattered ones, where they were:
@@ -909,7 +909,8 @@ friend", 2026-12-12).
 
 **All the friends are approved for now** (Kimia, 2026-12-12), the liwi
 bi-jiji and the chitu included. This settles the "waiting" and "parked"
-notes above.
+notes above. **The cleaned friends are in the game since 2026-12-12**; the
+painted flora are not.
 
 **ONE FLORA SIZE: SMALL** (Kimia, 2026-11-15). The large collectible
 class is retired: a flora in the Abode is always the small size (0.28 in

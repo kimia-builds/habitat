@@ -14,7 +14,7 @@ import {
   setSpeciesName,
 } from '../test/nameFixture.js'
 import FriendReveal from './FriendReveal.jsx'
-import { FRIEND_CANON } from './friendCanon.js'
+import { friendBox } from './tracedFriends.js'
 
 afterEach(cleanup)
 
@@ -159,7 +159,7 @@ describe('the friend arrival reveal', () => {
     renderReveal({ arrival: arrival(8, 1) }) // the chitu, the largest
     const chituArt = screen.getByRole('dialog').querySelector('.friend-art')
     expect(widthOf(chituArt) / widthOf(plipArt)).toBeCloseTo(
-      FRIEND_CANON.chitu / FRIEND_CANON.plip,
+      friendBox('chitu', 1).width / friendBox('plip', 1).width,
       5,
     )
   })

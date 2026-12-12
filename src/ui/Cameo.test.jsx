@@ -19,7 +19,7 @@ import {
   setNarrationSlot,
 } from '../test/narrationFixture.js'
 import Cameo from './Cameo.jsx'
-import { FRIEND_CANON } from './friendCanon.js'
+import { friendBox } from './tracedFriends.js'
 
 // A fixture name, never Kimia's real one (src/test/nameFixture.js).
 const zala = 'test species name'
@@ -107,7 +107,7 @@ describe('the cameo visit (T4.6)', () => {
       cleanup()
       const chitu = widthOf(visitBy(8))
       expect(chitu / plip).toBeCloseTo(
-        FRIEND_CANON.chitu / FRIEND_CANON.plip,
+        friendBox('chitu', 1).width / friendBox('plip', 1).width,
         5,
       )
     })

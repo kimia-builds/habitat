@@ -10,7 +10,7 @@ import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { FRIEND_CATEGORIES } from '../game/constants.js'
 import Friend from './Friend.jsx'
-import { FRIEND_CANON } from './friendCanon.js'
+import { friendBox } from './tracedFriends.js'
 
 afterEach(cleanup)
 
@@ -38,7 +38,7 @@ describe('a friend', () => {
     for (const [index, { key }] of FRIEND_CATEGORIES.entries()) {
       const container = draw({ category: index, individual: 1 })
       const width = container.querySelector('.friend-art').style.width
-      expect(parseFloat(width)).toBeCloseTo(FRIEND_CANON[key] * 10, 5)
+      expect(parseFloat(width)).toBeCloseTo(friendBox(key, 10).width, 5)
       cleanup()
     }
   })

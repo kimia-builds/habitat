@@ -6,7 +6,8 @@
 // which was settled on its own and lives in its own file:
 //
 //   the DRAWING   — Kimia's traced archetype for this species
-//                   (tracedFriends.js → friendNN.jsx)
+//                   (tracedFriends.js → friendNN.jsx, with the
+//                   cleaned bodies of cleanedFriends.js laid over it)
 //   the SIZE      — its place in the one scale the cast shares
 //                   (friendCanon.js), never a number typed in by hand
 //   the COLOUR    — the pastel this individual was dealt in this save
@@ -34,10 +35,8 @@
 
 import { FRIEND_CATEGORIES } from '../game/constants.js'
 import { eyeToneFor } from './eye.jsx'
-import { friendSize } from './friendCanon.js'
 import { individualColour } from './friendColours.js'
-import { paletteForTone } from './friendPalettes.js'
-import { friendArt } from './tracedFriends.js'
+import { friendArt, friendBox } from './tracedFriends.js'
 
 /**
  * `category`   which species, as the game counts them (friend.category)
@@ -77,24 +76,22 @@ function Friend({
   // something wrong being drawn.
   if (!art) return null
 
-  const { Body, BodyDefs, Eyes, EyeDefs, viewBox, greys } = art
+  const { Body, BodyDefs, Eyes, EyeDefs, frame } = art
   const colour = individualColour(key, individual, worldSeed)
-  // The trace's own greys re-painted in this individual's colour. `greys.base`
-  // is the reconstructed darkest shade the banded traces carry and the stacked
-  // ones do not — passing undefined for those is exactly right.
-  const ownPalette = paletteForTone(greys.ramp, colour, greys.base)
+  // The drawing's greys re-painted in this individual's colour.
+  const ownPalette = art.paint(colour)
   // The aura is painted inside the drawing from `palette.glow`, and the CSS
   // drop-shadow reads the same colour, so one override recolours both.
   const palette = glow ? { ...ownPalette, glow } : ownPalette
   const prefix = `${idPrefix}${key}-${individual}-`
-  const box = `0 0 ${viewBox.w} ${viewBox.h}`
+  const box = `${frame.x} ${frame.y} ${frame.w} ${frame.h}`
 
   return (
     <span
       className={`friend-art ${className}`.trim()}
       style={{
-        width: `${friendSize(key, base)}${unit}`,
-        aspectRatio: `${viewBox.w} / ${viewBox.h}`,
+        width: `${friendBox(key, base).width}${unit}`,
+        aspectRatio: `${frame.w} / ${frame.h}`,
       }}
       aria-hidden="true"
     >

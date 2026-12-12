@@ -317,8 +317,8 @@ tracker. Everything after this is delight, informed by real use.
             the friends' way, with an interior an image generator paints
             inside her silhouette; friend traces are cleaned; one flora
             size, small. On the shelf now: krupengk, zala and chitu
-            cleaned, two flora painted (keys `6` and `1`). NOTHING IS IN
-            THE GAME YET. As ever, one visible slice at a time, each
+            cleaned, two flora painted (keys `6` and `1`). The cleaned friends
+            are in the game (2026-12-12); no painted flora is yet. As ever, one visible slice at a time, each
             judged by Kimia on the workbench before the next.
         - [x] **p1 The chitu, judged** _(approved for now 2026-12-12)_
         - [x] **p2 Clean the other friends** _(all approved 2026-12-12;
@@ -336,9 +336,10 @@ tracker. Everything after this is delight, informed by real use.
         - [ ] **p5 Rougher flora edges?** — she prefers the friends'
               messier edge. Try nicks, bumps and a few wisps on one
               flora and let her judge; drop it if she says no.
-        - [ ] **p6 Into the game** — only after p1–p4. `Flora.jsx` paints
-              the painted layers in a pastel; `Friend.jsx` draws the
-              cleaned traces; both families take the same glow; the
+        - [x] **p6a The cleaned friends into the game** _(done 2026-12-12,
+              ahead of the flora on Kimia's call)_
+        - [ ] **p6 The flora into the game** — only after p3–p4. `Flora.jsx` paints
+              the painted layers in a pastel; both families take the same glow; the
               Abode's friends glow their own colour again (undo the
               black of 2026-11-12). Fold §9d into §9a and §9c so the
               bible describes one present, and retire the workbench

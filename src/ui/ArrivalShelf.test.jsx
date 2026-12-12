@@ -16,6 +16,7 @@ import { blankAllNames, restoreNames } from '../test/nameFixture.js'
 import { FLORA_CANON } from './floraCanon.js'
 import { floraIdentity } from './floraDeal.js'
 import { baseWhereSmallestIs } from './friendCanon.js'
+import { friendBox } from './tracedFriends.js'
 
 afterEach(() => {
   cleanup()
@@ -215,10 +216,9 @@ describe('the real flora and friends on the shelf (T5.3i)', () => {
     const flora = container.querySelector('.arrival-flora-art')
     const friend = container.querySelector('.friend-art')
     const { sizeClass } = floraIdentity('c1', 'seed')
-    // The chitu's canon number is 1 — the scale's own anchor — so the base
-    // this shelf chose IS its width, and the flora must be its canon share
-    // of exactly that.
-    const base = rem(friend.style.width)
+    // The chitu is the scale's own anchor, so its width gives back the base
+    // this shelf chose, and the flora must be its canon share of that.
+    const base = rem(friend.style.width) / friendBox('chitu', 1).width
     expect(rem(flora.getAttribute('height'))).toBeCloseTo(
       FLORA_CANON[sizeClass] * base,
       5,
