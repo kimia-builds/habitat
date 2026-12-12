@@ -1751,8 +1751,8 @@ const STORY_DECK = {
     fa: '',
   },
   'story.newFlora.title': {
-    note: 'DRAFT by Claude, yours to rewrite. Big line when a region’s new plant is announced.',
-    en: 'a new plant lives here',
+    note: 'Big line when a region’s new plant is announced.',
+    en: "you've discovered a new plant that lives here",
     fa: '',
   },
   'story.newFlora.line': {

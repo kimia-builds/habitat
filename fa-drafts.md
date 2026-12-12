@@ -182,7 +182,7 @@ letter by letter, like the other N-Z-D names.
 ### story.keepsakes.things.bumyaab
 - **English:** juicy treats
 - **Where it shows:** The keepsake the bumyaab mother tree yields.
-- **Draft:** خوشمزه‌های آبدار
+- **Draft:** ترشیجات آبدار
 - **Notes:**
 
 ### story.keepsakes.things.zecht
@@ -246,9 +246,9 @@ letter by letter, like the other N-Z-D names.
 - **Notes:**
 
 ### story.newFlora.title
-- **English:** a new plant lives here
-- **Where it shows:** DRAFT by Claude, yours to rewrite. Big line when a region’s new plant is announced.
-- **Draft:** یک گیاه تازه اینجا زندگی می‌کند
+- **English:** you've discovered a new plant that lives here
+- **Where it shows:** Big line when a region’s new plant is announced.
+- **Draft:** یک گیاه جدید را کشف کردی که اینجا زندگی می‌کند
 - **Notes:**
 
 ### story.newFlora.line
@@ -260,11 +260,11 @@ letter by letter, like the other N-Z-D names.
 ### story.motherTree.title
 - **English:** you found a mother tree
 - **Where it shows:** DRAFT by Claude, yours to rewrite. Big line when a mother tree is found.
-- **Draft:** یک درخت مادر پیدا کردی
+- **Draft:** یک مادر‌درخت پیدا کردی
 - **Notes:**
 
 ### story.motherTree.line
 - **English:** the {species} mother tree is too big to carry. it stays where it grows.
 - **Where it shows:** DRAFT by Claude, yours to rewrite. Line under it. {species} is the plant.
-- **Draft:** درخت مادرِ {species} بزرگ‌تر از آن است که بشود بردش. همان‌جا که می‌روید می‌ماند.
+- **Draft:** مادر‌درختِ {species} بزرگ‌تر از آن است که بشود حملش کرد. همان‌جا که می‌روید می‌ماند.
 - **Notes:**
