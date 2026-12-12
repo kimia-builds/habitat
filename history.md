@@ -16,6 +16,11 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia, v1 scope): (1) the book texts still unwritten and
+  all remaining Farsi (in-book translations and the last interface
+  lines) are outside v1; (2) in v1 party mode turns every object, flora
+  or not, the flora's charcoal, with no neon; (3) the Library is
+  accepted as complete for v1.
 - 2026-12-12 (Kimia, reviewing Farsi batch 9): mother tree is «مادر‌درخت»;
   a treat is «ترشیجات»; made-up names show a short a, e or o with its
   vowel mark; the new-plant line reads "you've discovered a new plant

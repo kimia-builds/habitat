@@ -375,7 +375,9 @@ opening its own growing world:
   phase (T6.1).
 - **Translation.** The in-book texts are translated for the Farsi
   version like everything else, as the **lowest-priority** translation
-  work in the game.
+  work in the game. **Outside v1** (Kimia 2026-12-12), as are the
+  English texts still unwritten; a book whose slot is blank opens to its
+  cover mark and name, with no pages.
 - **AI never writes the texts** — human-written by Kimia only (the
   standing content rule); Claude Code builds the empty, keyed slots. The texts
   written so far live in `reading-texts.md`. **No day words** (today,
@@ -904,8 +906,10 @@ quiet mode and party mode.
   flat charcoal shape (`#242424`) with no glow, in the same place, and
   the sky is drained of colour at about 30% brightness. The friends keep
   their own glow, so they are what the eye finds. Quiet mode is as ever;
-  nothing is moved and nothing is stored. What the curiosities do in
-  party mode is still open; until it is decided they look as usual.
+  nothing is moved and nothing is stored. **Every other object goes the
+  same charcoal, with no neon** — curiosities included (decided
+  2026-12-12; the curiosities' part is not built yet). Friends are the
+  exception: they keep their glow.
 - Party mode is **greyed out and inactive until at least one friend has
   been found**. (Decided as "ship visible-but-dead in T4.5, alive in
   T4.4" — but T4.4 landed first, so the toggle shipped whole in T4.4:

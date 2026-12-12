@@ -360,8 +360,8 @@ tracker. Everything after this is delight, informed by real use.
               and simplify or load lazily if needed. (The painted flora's
               share of this is parked for v2 with p3.)
         - [x] **p10 Party mode goes dark** _(done 2026-12-12; see
-              history.md)_ — still to ask: the curiosities (neon in party
-              mode?).
+              history.md)_ — answered 2026-12-12: the curiosities go
+              charcoal too (the unticked box under T5.6).
 - [ ] **T5.4 The gameplay-page canvas** _(opened 2026-08-21, Kimia's
       call)_ — the Abode, the Map, the Library and the Market are the four
       places you go to LOOK at what you have, and they are now one fixed
@@ -396,7 +396,8 @@ tracker. Everything after this is delight, informed by real use.
             stands centred, the shelf fills the frame like the Abode's
             ground, the stall stands at the top of it. Build notes in
             history.md)_
-      - [ ] **What FILLS the three new frames** — the frame is settled;
+      - [ ] **What FILLS the three new frames** — _the Library's is
+            accepted for v1 (2026-12-12)._ The frame is settled;
             what stands in it is not, and it is Kimia's eye that decides.
             Two known questions: a book now reaches about half its plank
             gap rather than seven tenths, because the canvas is a wider
@@ -421,9 +422,11 @@ tracker. Everything after this is delight, informed by real use.
       - [ ] First-time explanations, for compost, sell and donate (split
             off 2026-12-12; Kimia writes the words).
       - [x] Donate books below the bookshelf.
+      - [ ] Party mode: the curiosities turn the flora's charcoal too, no
+            neon (decided 2026-12-12).
 
-- [ ] **T5.7 The bookshelf rework** _(Kimia's brief, 2026-12-12; details
-      not yet agreed — settle each with her before building it)_
+- [x] **T5.7 The bookshelf rework** _(Kimia's brief, 2026-12-12; the
+      Library accepted as complete for v1 the same day)_
       - [x] The books update (design-bible §10b) _(done 2026-12-12: new
             books, plain shelf lines, the cover crack replaces the eye)_
       - [x] Books snap like magnets _(done 2026-12-12)_
@@ -638,6 +641,13 @@ out of v1).
 **Parked for v2 (2026-12-12, Kimia):** the flora's painted SVG layers —
 T5.3p p3, p5 and p6v2, and the flora's part of p9. v1 flora are flat
 shapes in the six new pastels.
+
+**Also outside v1 (2026-12-12, Kimia):** the book texts still unwritten
+(four in stage 4, all of stages 5 and 6), and all remaining Farsi: the
+in-book translations and the last interface lines (bookcase keep, read
+and donate; the plain keepsake name). **The Library is accepted as
+complete for v1** (2026-12-12): no further look or behaviour work on it
+is owed before the release.
 
 **Moved out of v1 (2026-10-09, Kimia):** T6.8 (more field-notes graphs)
 and T6.4c (automatic export to a file); they stay in M6 above, marked,
