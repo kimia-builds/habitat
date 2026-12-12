@@ -730,6 +730,10 @@ the game still draws §9a's neon outline flora and the uncleaned traces
 until plan.md **T5.3p** builds this. Where this section and §9a or §9c
 disagree, this section is the newer decision.
 
+**Scope (2026-12-12):** the painted grey interior for FLORA is parked for
+v2. In v1 the flora take the new pastels on their flat shapes; the friends
+keep their layers.
+
 **Why.** Each family was consistent inside itself and not with the
 others, because the bible fixed what things ARE and never how paint goes
 on. Friends were soft, shaded and pastel; flora were flat neon outlines.

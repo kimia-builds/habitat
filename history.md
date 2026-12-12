@@ -71,6 +71,7 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   collectibles not 192; mother trees unchanged. (5) Friends' Abode glow
   is to return from black to their own colour when the flora stop being
   neon. Open: rougher flora edges, the six flora pastels, keepsakes.
+- 2026-12-12: The flora's painted SVG layers are parked for v2 and out of v1 scope (Kimia). The six new flora colours are still v1, on the flat shapes.
 - 2026-12-12: The one flora size is built now, ahead of the painted flora (Kimia).
 - 2026-12-12: The cleaned friends go into the game now, ahead of the painted flora (Kimia).
 - 2026-12-12: All the friends are approved for now, including the liwi bi-jiji and the chitu (Kimia; design-bible §9d). Rassatt, meuhy and plip as cleaned, the baluhm as drawn.

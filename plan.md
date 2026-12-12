@@ -320,47 +320,55 @@ tracker. Everything after this is delight, informed by real use.
             inside her silhouette; friend traces are cleaned; one flora
             size, small. On the shelf now: krupengk, zala and chitu
             cleaned, two flora painted (keys `6` and `1`). The cleaned friends
-            are in the game (2026-12-12); no painted flora is yet. As ever, one visible slice at a time, each
+            are in the game (2026-12-12); no painted flora is yet. **The
+            painted SVG layers for flora are parked for v2 (Kimia,
+            2026-12-12): p3 and p5 wait, and in v1 the flora stay one flat
+            shape in their new pastels.** As ever, one visible slice at a time, each
             judged by Kimia on the workbench before the next.
         - [x] **p1 The chitu, judged** _(approved for now 2026-12-12)_
         - [x] **p2 Clean the other friends** _(all approved 2026-12-12;
               build notes in history.md)_
-        - [ ] **p3 Paint the other fourteen flora** — the silhouette
+        - [ ] **p3 Paint the other fourteen flora** _(PARKED for v2,
+              2026-12-12)_ — the silhouette
               pictures are ready in `tools/art-pipeline/silhouettes/`.
               Kimia runs each through ChatGPT with the fixed prompt and
               saves it to `paintings/`; `export_flora.py` does the rest.
               Show them in batches on the shelf. Redo any whose overlap
               score is poor or whose painting looks unlike the others.
-        - [ ] **p4 The six flora pastels** — chosen by eye on the shelf,
+        - [ ] **p4 The six flora pastels** — NEXT. Chosen by eye,
               greens to blues, by the friends' hue / saturation / lift.
               The shelf's two (hue 150 and 205, saturation 55, lift 40)
-              are placeholders.
-        - [ ] **p5 Rougher flora edges?** — she prefers the friends'
-              messier edge. Try nicks, bumps and a few wisps on one
-              flora and let her judge; drop it if she says no.
+              are placeholders. Judged on the flat shapes.
+        - [ ] **p5 Rougher flora edges?** _(PARKED for v2, 2026-12-12)_ —
+              she prefers the friends' messier edge. Try nicks, bumps and
+              a few wisps on one flora and let her judge; drop it if she
+              says no.
         - [x] **p6a The cleaned friends into the game** _(done 2026-12-12,
               ahead of the flora on Kimia's call)_
-        - [ ] **p6 The flora into the game** — only after p3–p4. `Flora.jsx` paints
-              the painted layers in a pastel; both families take the same glow; the
-              Abode's friends glow their own colour again (undo the
-              black of 2026-11-12). Fold §9d into §9a and §9c so the
-              bible describes one present, and retire the workbench
-              shelf.
+        - [ ] **p6 The flora pastels into the game** — after p4.
+              `Flora.jsx` wears the six pastels; the Abode's friends glow
+              their own colour again (undo the black of 2026-11-12). Fold
+              the colour parts of §9d into §9a and §9c.
+        - [ ] **p6v2 The painted flora into the game** _(PARKED for v2,
+              2026-12-12)_ — after p3: `Flora.jsx` paints the painted
+              layers in a pastel, and the workbench shelf is retired.
         - [x] **p7 One flora size** _(done 2026-12-12, ahead of the painted
               flora on Kimia's call; build notes in history.md)_
         - [ ] **p8 Keepsakes** — decide with Kimia whether the sixteen
               take the same recipe, and their size.
         - [ ] **p9 Weight** — the layered artwork is heavy: three
-              friends are 300 KB and two flora 110 KB of source. Before
-              all 26 ship, simplify the shapes or load them lazily, and
-              check the built app's size.
+              friends are 300 KB of source. Check the built app's size
+              and simplify or load lazily if needed. (The painted flora's
+              share of this is parked for v2 with p3.)
         - [ ] **p10 Party mode goes dark** _(decided 2026-11-15,
-              design-notes §12e)_ — after p6, since it is the painted
-              flora that turn charcoal. In party mode only: flora tones
+              design-notes §12e)_ — after p6, since it is the flora's
+              new colours that turn charcoal. In party mode only: flora tones
               squeezed into 6%–22% lightness with no glow, the sky in
               greyscale at about 30% brightness, friends glowing their
               own colour. Show her the real Abode before calling it
               done. Then ask about the curiosities (neon in party mode?).
+              In v1 the flora are flat shapes, so each is one dark
+              charcoal tone; the seven-tone shading waits for p6v2.
 - [ ] **T5.4 The gameplay-page canvas** _(opened 2026-08-21, Kimia's
       call)_ — the Abode, the Map, the Library and the Market are the four
       places you go to LOOK at what you have, and they are now one fixed
@@ -607,6 +615,10 @@ Added 2026-10-09 on Kimia's request. **v1 = M0–M6 finished** — sync (M7)
 and the phone version (M8) come after, as v1.x / v2. Do this only once
 every box in M0–M6 above is ticked (or Kimia has explicitly moved it
 out of v1).
+
+**Parked for v2 (2026-12-12, Kimia):** the flora's painted SVG layers —
+T5.3p p3, p5 and p6v2, and the flora's part of p9. v1 flora are flat
+shapes in the six new pastels.
 
 **Moved out of v1 (2026-10-09, Kimia):** T6.8 (more field-notes graphs)
 and T6.4c (automatic export to a file); they stay in M6 above, marked,
