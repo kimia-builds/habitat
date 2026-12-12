@@ -37,12 +37,13 @@
 
 import { useState } from 'react'
 import { ARRIVAL_LINGER_MS } from '../game/constants.js'
-import { arrivalLabel } from './arrivalText.js'
+import { arrivalLabel, keepsakeLine } from './arrivalText.js'
 import Blob from './blob.jsx'
 import BookFigure from './BookFigure.jsx'
 import DropGlyph from './DropGlyph.jsx'
 import Flora from './Flora.jsx'
 import Friend from './Friend.jsx'
+import Keepsake from './Keepsake.jsx'
 import { baseWhereSmallestIs } from './friendCanon.js'
 import StarShimmer, { SHIMMER_STAGGER_MS } from './shimmer.jsx'
 import { useText } from './language.jsx'
@@ -77,6 +78,7 @@ const SHELF_BOOK_REM_PER_UNIT = 0.22 / 16
 // Which stream's colour an arrival wears.
 const STREAM_OF = {
   flora: 'flora',
+  keepsake: 'flora',
   magazine: 'reading',
   novel: 'reading',
   dictionary: 'reading',
@@ -110,9 +112,10 @@ function ShelfItem({
   // somebody to see them.
   const shimmering = !arrival.awaitingReveal
   const fading = !held && !arrival.awaitingReveal
-  // The choice belongs to a held, still-undecided flora find only.
-  const deciding =
-    held && arrival.key === 'flora' && arrival.status === 'pending'
+  // The choice belongs to a held, still-undecided find only.
+  const isFind = arrival.key === 'flora' || arrival.key === 'keepsake'
+  const findId = arrival.findId ?? arrival.completionId
+  const deciding = held && isFind && arrival.status === 'pending'
   // Held reading material always offers its choice — nothing is ever
   // decided or stored about reading, so there is no state to check.
   const reading = held && STREAM_OF[arrival.key] === 'reading'
@@ -173,6 +176,16 @@ function ShelfItem({
             idPrefix={`arrival-${arrival.id}-`}
             className="arrival-flora-art"
           />
+        ) : arrival.key === 'keepsake' ? (
+          <Keepsake
+            findId={findId}
+            region={arrival.region}
+            worldSeed={worldSeed}
+            base={SHELF_BASE_REM}
+            unit="rem"
+            idPrefix={`arrival-${arrival.id}-`}
+            className="arrival-flora-art"
+          />
         ) : STREAM_OF[arrival.key] === 'reading' ? (
           <BookFigure
             type={arrival.key}
@@ -187,13 +200,17 @@ function ShelfItem({
             to hear (T5.2e): it arrives with the object and stays as
             long as it does. Inside the same pressable group, so the
             two read as one thing. */}
-        <span className="arrival-caption">{arrivalLabel(arrival, t)}</span>
+        <span className="arrival-caption">
+          {(arrival.key === 'keepsake' &&
+            keepsakeLine(arrival.region, arrival.first)) ||
+            arrivalLabel(arrival, t)}
+        </span>
       </button>
       {deciding && (
         <>
           <button
             className="pebble arrival-choice"
-            onClick={() => onDecide(arrival.completionId, 'gathered')}
+            onClick={() => onDecide(findId, 'gathered')}
           >
             {t('arrivals.gather')}
           </button>
@@ -201,7 +218,7 @@ function ShelfItem({
             className="pebble arrival-choice"
             onClick={() => {
               // Composted, so it goes: it leaves the shelf at once.
-              onDecide(arrival.completionId, 'left')
+              onDecide(findId, 'left')
               onExpire(arrival.id)
             }}
           >
@@ -225,7 +242,7 @@ function ShelfItem({
           </button>
         </>
       )}
-      {held && arrival.key === 'flora' && arrival.status === 'gathered' && (
+      {held && isFind && arrival.status === 'gathered' && (
         <span className="arrival-caption habit-meta">· {arrival.status}</span>
       )}
     </div>

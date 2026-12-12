@@ -10,10 +10,13 @@
 // lives here — presentation, not story.
 
 import { narrationSlot } from '../content/narration.js'
+import { keepsakeLine, regionSpecies } from './arrivalText.js'
 import BookFigure from './BookFigure.jsx'
 import DropGlyph from './DropGlyph.jsx'
 import Flora from './Flora.jsx'
 import { floraBaseWhereSmallestIs } from './floraCanon.js'
+import { REGION_FLORA_SHAPES } from '../game/floraShapes.js'
+import Keepsake from './Keepsake.jsx'
 import { useText } from './language.jsx'
 
 // HOW BIG THE FIRST FLORA IS (T5.3i, 2026-08-21). This screen shows one drop
@@ -28,7 +31,14 @@ const REVEAL_BASE_REM = floraBaseWhereSmallestIs(4)
 // option sheet — a magazine about 4rem tall, the others a little taller.
 const REVEAL_BOOK_REM_PER_UNIT = 0.6 / 16
 
+// A MOTHER TREE stands 300px tall (design-bible §9a) and looks exactly like
+// its ordinary flora, so it is the same drawing at that height.
+const TREE_BASE_PX = floraBaseWhereSmallestIs(300)
+
 const STREAMS = {
+  newFlora: 'flora',
+  motherTree: 'flora',
+  keepsake: 'flora',
   flora: 'flora',
   magazine: 'reading',
   novel: 'reading',
@@ -36,10 +46,27 @@ const STREAMS = {
   fungi: 'fungi',
 }
 
+function wordsFor(arrival) {
+  if (arrival.key === 'keepsake') {
+    return { title: keepsakeLine(arrival.region, true), line: null }
+  }
+  if (arrival.key === 'newFlora' || arrival.key === 'motherTree') {
+    const species = regionSpecies(arrival.region)
+    return {
+      title: narrationSlot(`${arrival.key}.title`),
+      line: species ? narrationSlot(`${arrival.key}.line`, { species }) : null,
+    }
+  }
+  return {
+    title: narrationSlot(`firstReveals.${arrival.key}.title`),
+    line: narrationSlot(`firstReveals.${arrival.key}.line`),
+  }
+}
+
 function FirstReveal({ arrival, worldSeed, onDismiss }) {
   const { t } = useText()
-  const title = narrationSlot(`firstReveals.${arrival.key}.title`)
-  const line = narrationSlot(`firstReveals.${arrival.key}.line`)
+  const { title, line } = wordsFor(arrival)
+  const discovery = arrival.key === 'newFlora' || arrival.key === 'motherTree'
   return (
     <div
       className="reveal-overlay"
@@ -47,7 +74,32 @@ function FirstReveal({ arrival, worldSeed, onDismiss }) {
       aria-label={title ?? t('reveal.firstArrival')}
     >
       <div className={`reveal reveal-${STREAMS[arrival.key]}`}>
-        {arrival.key === 'flora' ? (
+        {discovery ? (
+          <Flora
+            // The same id the Map will use, so one tree keeps one colour.
+            completionId={`region-flora-${arrival.region}`}
+            worldSeed={worldSeed}
+            shape={REGION_FLORA_SHAPES[arrival.region]}
+            base={arrival.key === 'motherTree' ? TREE_BASE_PX : REVEAL_BASE_REM}
+            unit={arrival.key === 'motherTree' ? 'px' : 'rem'}
+            idPrefix="first-reveal-"
+            className={
+              arrival.key === 'motherTree'
+                ? 'reveal-tree-art'
+                : 'reveal-flora-art'
+            }
+          />
+        ) : arrival.key === 'keepsake' ? (
+          <Keepsake
+            findId={arrival.findId}
+            region={arrival.region}
+            worldSeed={worldSeed}
+            base={REVEAL_BASE_REM}
+            unit="rem"
+            idPrefix="first-reveal-"
+            className="reveal-flora-art"
+          />
+        ) : arrival.key === 'flora' ? (
           <Flora
             completionId={arrival.completionId}
             worldSeed={worldSeed}

@@ -45,7 +45,23 @@ const ALLOWED_NEXT = {
   composted: [],
 }
 
-// The status of one find, by its completion's id.
+// A KEEPSAKE is a find too (T5.3l): gathered, composted and arranged the
+// same way. One completion can bring a flora AND a keepsake, so the
+// keepsake's id carries a suffix. Everywhere a find is keyed by
+// `completionId`, that is the find's id in this sense.
+const KEEPSAKE_SUFFIX = ':keepsake'
+
+export function keepsakeFindId(completionId) {
+  return `${completionId}${KEEPSAKE_SUFFIX}`
+}
+
+function completionIdOf(findId) {
+  return findId.endsWith(KEEPSAKE_SUFFIX)
+    ? findId.slice(0, -KEEPSAKE_SUFFIX.length)
+    : findId
+}
+
+// The status of one find, by its id.
 export function floraStatus(decisions, completionId) {
   return decisions[completionId] ?? 'pending'
 }
@@ -56,15 +72,20 @@ export function floraStatus(decisions, completionId) {
 export function floraFinds(completions, decisions) {
   const finds = []
   for (const [stepIndex, completion] of completions.entries()) {
-    const drop = completion.drops.find((d) => d.kind === 'flora')
-    if (!drop) continue
-    finds.push({
-      completionId: completion.id,
-      habitId: completion.habitId,
-      dayKey: completion.dayKey,
-      status: floraStatus(decisions, completion.id),
-      shape: floraShapeOf(drop, stepIndex),
-    })
+    for (const drop of completion.drops) {
+      if (drop.kind !== 'flora' && drop.kind !== 'keepsake') continue
+      const id =
+        drop.kind === 'keepsake' ? keepsakeFindId(completion.id) : completion.id
+      finds.push({
+        completionId: id,
+        habitId: completion.habitId,
+        dayKey: completion.dayKey,
+        status: floraStatus(decisions, id),
+        ...(drop.kind === 'keepsake'
+          ? { keepsakeRegion: drop.region }
+          : { shape: floraShapeOf(drop, stepIndex) }),
+      })
+    }
   }
   return finds
 }
@@ -79,8 +100,10 @@ export function decideFlora(decisions, completions, completionId, decision) {
         FLORA_DECISIONS.join(', '),
     )
   }
-  const completion = completions.find((c) => c.id === completionId)
-  if (!completion || !completion.drops.some((d) => d.kind === 'flora')) {
+  const ownerId = completionIdOf(completionId)
+  const kind = ownerId === completionId ? 'flora' : 'keepsake'
+  const completion = completions.find((c) => c.id === ownerId)
+  if (!completion || !completion.drops.some((d) => d.kind === kind)) {
     throw new Error('No flora find belongs to this completion.')
   }
   const status = floraStatus(decisions, completionId)
@@ -104,7 +127,7 @@ export function pruneFloraDecisions(decisions, completions) {
   const alive = new Set(completions.map((c) => c.id))
   const pruned = {}
   for (const [completionId, decision] of Object.entries(decisions)) {
-    if (alive.has(completionId)) pruned[completionId] = decision
+    if (alive.has(completionIdOf(completionId))) pruned[completionId] = decision
   }
   return pruned
 }

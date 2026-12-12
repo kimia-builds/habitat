@@ -292,7 +292,10 @@ tracker. Everything after this is delight, informed by real use.
                   `src/ui/keepsakeColours.js`; the shelf came down)_
             - [x] **The 16 keepsake drawings** _(done 2026-10-11 — final shapes in
                   `src/ui/keepsakeShapes.js`; not yet dropped. See history.md)_
-            - [ ] The Map pictures, and the five-step arrival logic.
+            - [x] **Arrival logic** _(done 2026-12-12 — new-plant and mother
+                  tree messages, keepsakes drop. See history.md)_
+            - [ ] The Map pictures and mother tree marker.
+            - [ ] A keepsake size, by eye.
       - [ ] **T5.3m The 48 curiosities** _(opened 2026-10-09 on Kimia's call —
             AFTER T5.3l)_ — the 48-item Market pool (3 per region) mostly
             **recycles things already drawn or about to be**: charms, smoke,

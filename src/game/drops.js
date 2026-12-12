@@ -31,6 +31,7 @@ import {
   FRIEND_CATEGORIES,
   FUNGUS_CLUSTER_WEIGHTS,
   FUNGUS_DROP_CHANCE,
+  MAP_REGION_COUNT,
   READING_DROP_CHANCES,
   READING_TYPES,
 } from './constants.js'
@@ -183,6 +184,8 @@ export function rollFungi(tapFacts) {
 //     publicationId: 's3-magazine-07' }   (T6.24 — which text the book
 //   holds; absent on books received before then)
 //   { kind: 'fungi', amount: 1.. }
+//   { kind: 'newFlora' | 'motherTree' | 'keepsake', region: 0..15 }
+//   (game/discoveries.js)
 //   { kind: 'friend', category: 0..9, individual: 1.. }  (T4.4 — the
 //   category's index in FRIEND_CATEGORIES; which friend of that
 //   category, counting from 1)
@@ -197,6 +200,17 @@ export function validateDrop(drop) {
       (typeof drop.shape !== 'string' || drop.shape === '')
     ) {
       throw new Error('A flora drop’s shape must be the name of a drawing.')
+    }
+    return
+  }
+  // Mother trees and keepsakes (game/discoveries.js).
+  if (['newFlora', 'motherTree', 'keepsake'].includes(drop.kind)) {
+    if (
+      !Number.isInteger(drop.region) ||
+      drop.region < 0 ||
+      drop.region >= MAP_REGION_COUNT
+    ) {
+      throw new Error(`A ${drop.kind} drop must name its Map region.`)
     }
     return
   }

@@ -2,7 +2,29 @@
 // arrival shelf, the quiet by-the-habit notes, and the first reveals.
 
 import { FRIEND_CATEGORIES } from '../game/constants.js'
-import { friendDisplayName } from '../content/names.js'
+import { floraName, friendDisplayName } from '../content/names.js'
+import { narrationSlot } from '../content/narration.js'
+import { KEEPSAKE_SHAPES } from './keepsakeShapes.js'
+
+// The words for one region's flora and keepsake, or null where blank.
+export function regionSpecies(region) {
+  return floraName(KEEPSAKE_SHAPES[region].flora)
+}
+
+export function keepsakeThing(region) {
+  return narrationSlot(`keepsakes.things.${KEEPSAKE_SHAPES[region].flora}`)
+}
+
+// The sentence a keepsake arrives with: the fuller one the first time that
+// plant yields, the plain one after.
+export function keepsakeLine(region, first) {
+  const thing = keepsakeThing(region)
+  const species = regionSpecies(region)
+  if (!thing) return null
+  return first && species
+    ? narrationSlot('keepsakes.firstLine', { species, thing })
+    : narrationSlot('keepsakes.foundLine', { thing })
+}
 
 // One arrival, named: "a flora find", "a novel", "2 fungi", "a plip"…
 // `t` is the translator (useText), so the words come from the copy deck.
@@ -10,6 +32,8 @@ export function arrivalLabel(arrival, t) {
   switch (arrival.key) {
     case 'flora':
       return t('arrival.flora')
+    case 'keepsake':
+      return keepsakeThing(arrival.region) ?? t('arrival.keepsake')
     case 'magazine':
       return t('arrival.magazine')
     case 'novel':

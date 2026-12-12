@@ -17,6 +17,7 @@
 
 import { countOn } from './completions.js'
 import { EXPEDITION_STEPS_PER_COMPLETION } from './constants.js'
+import { discoveryForStep, keepsakeForStep } from './discoveries.js'
 import { floraShapeForNewFind } from './floraShapes.js'
 import { rollDrops } from './drops.js'
 import { literacyPoints } from './meters.js'
@@ -48,25 +49,29 @@ export function dropKey(drop) {
 // as the rest of the roll.
 export function deliverDrops(completion, habit, existing, worldSeed) {
   const tapIndex = countOn(existing, completion.habitId, completion.dayKey)
+  const stepIndex = existing.length * EXPEDITION_STEPS_PER_COMPLETION
   const drops = rollDrops({
     worldSeed,
     habitId: completion.habitId,
     dayKey: completion.dayKey,
     tapIndex,
-    stepIndex: existing.length * EXPEDITION_STEPS_PER_COMPLETION,
+    stepIndex,
     difficulty: habit.difficulty,
   })
+  // Added at the END, so the places of the other drops never shift.
+  const extras = [
+    discoveryForStep(existing, stepIndex),
+    keepsakeForStep(existing, stepIndex, worldSeed),
+  ].filter(Boolean)
   const shaped = drops.map((drop) =>
     drop.kind === 'flora'
       ? {
           ...drop,
-          shape: floraShapeForNewFind(
-            existing.length * EXPEDITION_STEPS_PER_COMPLETION,
-            worldSeed,
-          ),
+          shape: floraShapeForNewFind(stepIndex, worldSeed),
         }
       : drop,
   )
+  shaped.push(...extras)
   if (!shaped.some((drop) => drop.kind === 'reading')) {
     return { ...completion, drops: shaped }
   }

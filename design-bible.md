@@ -283,12 +283,9 @@ different sizes and colours, and the arithmetic is exact.
   its curls and dots. Size is still undecided.
   **Its copy (written by Kimia).** The first time one is found, the line
   is "[flora species name] has yielded …", then thereafter "you found a
-  tendril" / "you found a peace branch". Her sixteen, complete as of
-  2026-10-09 but NOT yet bound to a species or region: nutritious
-  edibles · fresh berries · colourful leaves · seasonal blossoms · a
-  peace branch · a tendril · reproductive baubles · juicy treats ·
-  tropical mist · barbed decoratives · magical seeds · an organic ribbon
-  · fragrant spawn · scented biomes · protective thorns · fruit.
+  tendril" / "you found a peace branch". Which plant yields which is
+  recorded in `nzd-regions.xlsx` (column "Yield"); the words the game
+  shows are in `src/content/ui.js` (`story.keepsakes.things.*`).
 
 **A region's flora arrives in five steps, in this order:** (1) a picture
 or symbol of it on the newly discovered region of the Map; (2) a

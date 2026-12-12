@@ -272,9 +272,22 @@ opening its own growing world:
   that region. _(Built 2026-12-12: a find's shape follows its region. Flora
   found before then, which had no stored shape, **take the local flora of
   the region they were found in** — Kimia's call 2026-12-12, replacing her
-  2026-10-09 "keep the look they have now". The reveals, the mother tree
-  and the keepsake are not built yet.)_ **A flora drop stores its shape** (one of the 16, from the
+  2026-10-09 "keep the look they have now". The new-plant message, the
+  mother tree message and the keepsakes are built too (2026-12-12); only
+  step 1 and the Map marker wait for the Map work.)_ **A flora drop stores its shape** (one of the 16, from the
   regions discovered so far); size and colour are dealt.
+
+- **How the arrival plays out (built 2026-12-12).** A completion brings at
+  most one of the two messages: the plant of the region we are in, if not
+  yet announced, else the earliest mother tree already walked past — so
+  nothing is skipped, and catching up goes one completion at a time, in
+  region order. The mother tree shows 300px tall in its message.
+  Keepsakes drop once per 88 expedition steps (provisional), only from
+  trees already found, usually the local one; colour is dealt from four.
+  A keepsake is gathered or composted like a flora and, until its size is
+  decided, its longest side matches a small flora's height. Its first
+  arrival per plant reads "[plant] has yielded …", later ones "you found
+  …". All of these are stored drops, so **undo takes them back**.
 
 ### Stream 2 — Literacy & society: earning our place
 

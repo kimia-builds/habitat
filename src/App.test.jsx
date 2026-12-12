@@ -12,6 +12,7 @@ import {
   within,
 } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { keepsakeForStep } from './game/discoveries.js'
 import App from './App'
 import {
   ARCHIVE_FAREWELL_MS,
@@ -2208,6 +2209,10 @@ function seedWorld(worldSeed, overrides = {}) {
 
 describe('drop arrival + first-occurrence reveals (T3.2)', () => {
   const stored = () => JSON.parse(localStorage.getItem('habitat-data'))
+  // A brand-new world tells of the first region's plant before anything
+  // else (T5.3l), so its message is dismissed first.
+  const dismissNewPlant = () =>
+    fireEvent.click(screen.getByRole('button', { name: 'onward' }))
 
   it('the first flora POPs, sits on the shelf, notes itself by the habit — and undo takes it all back', () => {
     seedWorld(findSeed('2026-07-16', 'flora'))
@@ -2218,7 +2223,9 @@ describe('drop arrival + first-occurrence reveals (T3.2)', () => {
     // The drop was rolled at tap time and STORED on the completion.
     expect(stored().completions[0].drops).toEqual([
       { kind: 'flora', shape: 'n10' },
+      { kind: 'newFlora', region: 0 },
     ])
+    dismissNewPlant()
 
     // A first: the neon reveal is up, and only its button dismisses it.
     expect(
@@ -2251,6 +2258,7 @@ describe('drop arrival + first-occurrence reveals (T3.2)', () => {
     expect(wallet()).toBe('0')
 
     fireEvent.click(row('walk').getByRole('button', { name: '+1' }))
+    dismissNewPlant()
     expect(
       screen.getByRole('dialog', { name: revealTitle('fungi') }),
     ).toBeDefined()
@@ -2277,6 +2285,7 @@ describe('drop arrival + first-occurrence reveals (T3.2)', () => {
     expect(screen.queryByRole('region', { name: 'arrivals' })).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'done' }))
+    dismissNewPlant()
     // Now everything arrives together — the reveal first, the shelf
     // and the quiet note behind it.
     expect(
@@ -2754,8 +2763,10 @@ describe('friendships (T4.4)', () => {
 
     // Rolled at tap time and STORED on the completion, like every drop.
     expect(stored().completions.at(-1).drops).toEqual([
+      { kind: 'newFlora', region: 0 },
       { kind: 'friend', category: 0, individual: 1 },
     ])
+    fireEvent.click(screen.getByRole('button', { name: 'onward' }))
 
     // Every friend arrival is a neon reveal — dismissed by its button.
     expect(
@@ -4004,5 +4015,71 @@ describe('the default view (T6.23e)', () => {
         .getByRole('button', { name: 'cherry' })
         .getAttribute('aria-pressed'),
     ).toBe('false')
+  })
+})
+
+describe('mother trees and keepsakes (T5.3l)', () => {
+  const stored = () => JSON.parse(localStorage.getItem('habitat-data'))
+  const past = (count, drops = () => []) =>
+    Array.from({ length: count }, (_, i) => ({
+      id: `p${i}`,
+      habitId: 'walk',
+      recordedAt: 1000 + i,
+      dayKey: '2026-07-01',
+      drops: drops(i),
+    }))
+  const onward = () =>
+    fireEvent.click(screen.getByRole('button', { name: 'onward' }))
+
+  it('tells of a mother tree already walked past — and undo takes it back', () => {
+    seedWorld('tree-seed', {
+      completions: past(250, (i) =>
+        i === 0 ? [{ kind: 'newFlora', region: 0 }] : [],
+      ),
+    })
+    render(<App />)
+    fireEvent.click(row('walk').getByRole('button', { name: '+1' }))
+
+    expect(stored().completions.at(-1).drops).toContainEqual({
+      kind: 'motherTree',
+      region: 0,
+    })
+    expect(document.querySelector('.reveal-tree-art')).not.toBeNull()
+
+    fireEvent.click(row('walk').getByRole('button', { name: '-1' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(stored().completions).toHaveLength(250)
+  })
+
+  it('a keepsake is revealed, gathered, and stands in the Abode', () => {
+    const known = (i) =>
+      i === 0
+        ? [
+            { kind: 'newFlora', region: 0 },
+            { kind: 'motherTree', region: 0 },
+          ]
+        : []
+    // A seed whose keepsake falls on this very step.
+    let seed = null
+    for (let i = 0; !seed; i++) {
+      if (keepsakeForStep(past(250, known), 250, `k-${i}`)) seed = `k-${i}`
+    }
+    seedWorld(seed, { completions: past(250, known) })
+    render(<App />)
+    fireEvent.click(row('walk').getByRole('button', { name: '+1' }))
+    expect(stored().completions.at(-1).drops).toContainEqual({
+      kind: 'keepsake',
+      region: 0,
+    })
+    while (screen.queryByRole('button', { name: 'onward' })) onward()
+
+    const shelf = within(screen.getByRole('region', { name: 'arrivals' }))
+    const art = document.querySelector('.arrival .keepsake')
+    fireEvent.click(art.closest('button'))
+    fireEvent.click(shelf.getByRole('button', { name: 'gather' }))
+
+    const id = `${stored().completions.at(-1).id}:keepsake`
+    expect(stored().floraDecisions[id]).toBe('gathered')
+    expect(stored().abodeLayout[id]).toBeDefined()
   })
 })

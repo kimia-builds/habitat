@@ -1375,6 +1375,11 @@ const DECK = {
     en: 'a flora find',
     fa: 'یک یافتهٔ گیاهی',
   },
+  'arrival.keepsake': {
+    note: 'Plain name of a keepsake, if its own words are blank.',
+    en: 'a keepsake',
+    fa: '',
+  },
   'arrival.magazine': {
     note: 'Plain name of an arriving magazine.',
     en: 'a magazine',
@@ -1574,6 +1579,197 @@ const DECK = {
 // ═══════════════════════════════════════════════════════════════════════
 
 const STORY_DECK = {
+  // ── Native flora, mother trees and keepsakes (T5.3l) ────────────────────
+  'name.flora.unif': {
+    note: 'What the native plant unif is called on screen.',
+    en: 'unif',
+    fa: '',
+  },
+  'name.flora.gaba': {
+    note: 'What the native plant gaba is called on screen.',
+    en: 'gaba',
+    fa: '',
+  },
+  'name.flora.simeen': {
+    note: 'What the native plant simeen is called on screen.',
+    en: 'simeen',
+    fa: '',
+  },
+  'name.flora.toom': {
+    note: 'What the native plant toom is called on screen.',
+    en: 'toom',
+    fa: '',
+  },
+  'name.flora.jembesh': {
+    note: 'What the native plant jembesh is called on screen.',
+    en: 'jembesh',
+    fa: '',
+  },
+  'name.flora.siki': {
+    note: 'What the native plant siki is called on screen.',
+    en: 'siki',
+    fa: '',
+  },
+  'name.flora.honima': {
+    note: 'What the native plant honima is called on screen.',
+    en: 'honima',
+    fa: '',
+  },
+  'name.flora.bumyaab': {
+    note: 'What the native plant bumyaab is called on screen.',
+    en: 'bumyaab',
+    fa: '',
+  },
+  'name.flora.zecht': {
+    note: 'What the native plant zecht is called on screen.',
+    en: 'zecht',
+    fa: '',
+  },
+  'name.flora.pataya': {
+    note: 'What the native plant pataya is called on screen.',
+    en: 'pataya',
+    fa: '',
+  },
+  'name.flora.budir': {
+    note: 'What the native plant budir is called on screen.',
+    en: 'budir',
+    fa: '',
+  },
+  'name.flora.hayunti': {
+    note: 'What the native plant hayunti is called on screen.',
+    en: 'hayunti',
+    fa: '',
+  },
+  'name.flora.duripila': {
+    note: 'What the native plant duripila is called on screen.',
+    en: 'duripila',
+    fa: '',
+  },
+  'name.flora.gubl': {
+    note: 'What the native plant gubl is called on screen.',
+    en: 'gubl',
+    fa: '',
+  },
+  'name.flora.dalat': {
+    note: 'What the native plant dalat is called on screen.',
+    en: 'dalat',
+    fa: '',
+  },
+  'name.flora.kiyajong-ha': {
+    note: 'What the native plant kiyajong-ha is called on screen.',
+    en: 'kiyajong-ha',
+    fa: '',
+  },
+  'story.keepsakes.things.unif': {
+    note: 'The keepsake the unif mother tree yields.',
+    en: 'fragrant spawn',
+    fa: '',
+  },
+  'story.keepsakes.things.gaba': {
+    note: 'The keepsake the gaba mother tree yields.',
+    en: 'nutritious edibles',
+    fa: '',
+  },
+  'story.keepsakes.things.simeen': {
+    note: 'The keepsake the simeen mother tree yields.',
+    en: 'colourful leaves',
+    fa: '',
+  },
+  'story.keepsakes.things.toom': {
+    note: 'The keepsake the toom mother tree yields.',
+    en: 'an organic ribbon',
+    fa: '',
+  },
+  'story.keepsakes.things.jembesh': {
+    note: 'The keepsake the jembesh mother tree yields.',
+    en: 'magical seeds',
+    fa: '',
+  },
+  'story.keepsakes.things.siki': {
+    note: 'The keepsake the siki mother tree yields.',
+    en: 'protective thorns',
+    fa: '',
+  },
+  'story.keepsakes.things.honima': {
+    note: 'The keepsake the honima mother tree yields.',
+    en: 'a peace branch',
+    fa: '',
+  },
+  'story.keepsakes.things.bumyaab': {
+    note: 'The keepsake the bumyaab mother tree yields.',
+    en: 'juicy treats',
+    fa: '',
+  },
+  'story.keepsakes.things.zecht': {
+    note: 'The keepsake the zecht mother tree yields.',
+    en: 'scented biomes',
+    fa: '',
+  },
+  'story.keepsakes.things.pataya': {
+    note: 'The keepsake the pataya mother tree yields.',
+    en: 'seasonal blossoms',
+    fa: '',
+  },
+  'story.keepsakes.things.budir': {
+    note: 'The keepsake the budir mother tree yields.',
+    en: 'barbed decoratives',
+    fa: '',
+  },
+  'story.keepsakes.things.hayunti': {
+    note: 'The keepsake the hayunti mother tree yields.',
+    en: 'fruit',
+    fa: '',
+  },
+  'story.keepsakes.things.duripila': {
+    note: 'The keepsake the duripila mother tree yields.',
+    en: 'a tendril',
+    fa: '',
+  },
+  'story.keepsakes.things.gubl': {
+    note: 'The keepsake the gubl mother tree yields.',
+    en: 'reproductive baubles',
+    fa: '',
+  },
+  'story.keepsakes.things.dalat': {
+    note: 'The keepsake the dalat mother tree yields.',
+    en: 'tropical mist',
+    fa: '',
+  },
+  'story.keepsakes.things.kiyajong-ha': {
+    note: 'The keepsake the kiyajong-ha mother tree yields.',
+    en: 'fresh berries',
+    fa: '',
+  },
+  'story.keepsakes.firstLine': {
+    note: 'The first time a keepsake of one plant is found. {species} is the plant, {thing} its keepsake.',
+    en: '{species} has yielded {thing}',
+    fa: '',
+  },
+  'story.keepsakes.foundLine': {
+    note: 'Every later time a keepsake is found.',
+    en: 'you found {thing}',
+    fa: '',
+  },
+  'story.newFlora.title': {
+    note: 'DRAFT by Claude, yours to rewrite. Big line when a region’s new plant is announced.',
+    en: 'a new plant lives here',
+    fa: '',
+  },
+  'story.newFlora.line': {
+    note: 'DRAFT by Claude, yours to rewrite. Line under it. {species} is the plant.',
+    en: '{species} grows in this region.',
+    fa: '',
+  },
+  'story.motherTree.title': {
+    note: 'DRAFT by Claude, yours to rewrite. Big line when a mother tree is found.',
+    en: 'you found a mother tree',
+    fa: '',
+  },
+  'story.motherTree.line': {
+    note: 'DRAFT by Claude, yours to rewrite. Line under it. {species} is the plant.',
+    en: 'the {species} mother tree is too big to carry. it stays where it grows.',
+    fa: '',
+  },
   // ── First discoveries ───────────────────────────────────────────────────
   'story.firstReveals.flora.title': {
     note:

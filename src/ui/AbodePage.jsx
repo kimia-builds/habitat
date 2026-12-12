@@ -57,7 +57,7 @@ import Curiosity, {
   curiosityCanonKey,
   curiosityColour,
 } from './Curiosity.jsx'
-import Flora, { floraBox, floraColour } from './Flora.jsx'
+import Find, { findBox, findColour } from './Find.jsx'
 import Friend from './Friend.jsx'
 import {
   Crumble,
@@ -70,6 +70,7 @@ import {
 } from './GivingBack.jsx'
 import ObjectGlyph from './ObjectGlyph.jsx'
 import { floraBaseWhereSmallestIs } from './floraCanon.js'
+import { keepsakeThing } from './arrivalText.js'
 import { FRIEND_CATEGORIES } from '../game/constants.js'
 import { baseWhereSmallestIs } from './friendCanon.js'
 import { friendBox } from './tracedFriends.js'
@@ -227,6 +228,12 @@ function prefersReducedMotion() {
   return (
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
   )
+}
+
+// What a find is called: a keepsake by Kimia's words for it.
+function findName(find, t) {
+  if (find.keepsakeRegion === undefined) return t('abode.floraFind')
+  return keepsakeThing(find.keepsakeRegion) ?? t('arrival.keepsake')
 }
 
 function AbodePage({
@@ -469,7 +476,7 @@ function AbodePage({
   // placeholder glyph with no canon to ask.
   function boxOf(item) {
     if (item.kind !== 'object')
-      return floraBox(item.id, worldSeed, item.shape, SCENE_BASE)
+      return findBox(item, item.id, worldSeed, SCENE_BASE)
     const drawn = DRAWN_CURIOSITIES[item.objectKey]
     if (drawn) {
       const { w, h } = objectSize(curiosityCanonKey(drawn), SCENE_BASE)
@@ -481,8 +488,7 @@ function AbodePage({
   // The light a thing gives off, for the soil to glow in and the specks to
   // be made of.
   function colourOf(item) {
-    if (item.kind !== 'object')
-      return floraColour(item.id, worldSeed, item.shape)
+    if (item.kind !== 'object') return findColour(item, item.id, worldSeed)
     return curiosityColour(DRAWN_CURIOSITIES[item.objectKey])
   }
 
@@ -493,10 +499,10 @@ function AbodePage({
     const drawn = DRAWN_CURIOSITIES[item.objectKey]
     if (item.kind !== 'object') {
       return (
-        <Flora
-          completionId={item.id}
+        <Find
+          find={item}
+          findId={item.id}
           worldSeed={worldSeed}
-          shape={item.shape}
           base={SCENE_BASE}
           idPrefix={idPrefix}
           className="abode-flora-art"
@@ -739,15 +745,15 @@ function AbodePage({
             <ul className="abode-list" aria-label={t('abode.waitingToDecide')}>
               {pending.map((find) => (
                 <li key={find.completionId} className="abode-row arrival-flora">
-                  <Flora
-                    completionId={find.completionId}
+                  <Find
+                    find={find}
+                    findId={find.completionId}
                     worldSeed={worldSeed}
-                    shape={find.shape}
                     base={DOORSTEP_BASE}
                     unit="rem"
                     idPrefix={`doorstep-${find.completionId}-`}
                   />
-                  <span className="abode-name">{t('abode.floraFind')}</span>
+                  <span className="abode-name">{findName(find, t)}</span>
                   <button
                     className="pebble arrival-choice"
                     onClick={() => onDecide(find.completionId, 'gathered')}
@@ -823,7 +829,7 @@ function AbodePage({
                       aria-label={
                         item.kind === 'object'
                           ? t('abode.curiosity')
-                          : t('abode.floraFind')
+                          : findName(item, t)
                       }
                       className="abode-flora-hold"
                       transform={

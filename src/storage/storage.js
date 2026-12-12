@@ -55,6 +55,9 @@
 //                              // — see game/market.js, added in T4.3b
 //   }
 //
+// Since v17 (T5.3l) a completion may hold 'newFlora', 'motherTree' and
+// 'keepsake' drops, which an older app would refuse to read, hence the bump.
+//
 // Since v14 (T5.6) the envelope carries `donatedBooks` — books given
 // away. An older app would put them back on the shelf, hence the bump.
 //
@@ -114,7 +117,7 @@ const STORAGE_KEY = 'habitat-data'
 // Exported so tests can assert "the upgrade chain reaches the CURRENT
 // version" rather than hard-coding a number that has to be edited in
 // nine places on every schema bump.
-export const SCHEMA_VERSION = 16
+export const SCHEMA_VERSION = 17
 
 // The world seed: the one random act in the whole drops system —
 // everything after it is a pure function of this string (T3.1's
@@ -157,9 +160,18 @@ export function emptyData() {
 // upgrade moment stands in. Anything malformed is left untouched for
 // validateData to complain about properly.
 function upgradeData(data, now = Date.now()) {
-  return upgradeV15toV16(
-    upgradeV14toV15(upgradeV13toV14(upgradeToV13(data, now))),
+  return upgradeV16toV17(
+    upgradeV15toV16(
+      upgradeV14toV15(upgradeV13toV14(upgradeToV13(data, now))),
+    ),
   )
+}
+
+// v16 -> v17 (T5.3l): new drop kinds; nothing already stored changes.
+function upgradeV16toV17(data) {
+  if (typeof data !== 'object' || data === null) return data
+  if (data.schemaVersion !== 16) return data
+  return { ...data, schemaVersion: 17 }
 }
 
 function upgradeToV13(data, now) {

@@ -2357,6 +2357,11 @@ body {
   margin: 0 auto;
 }
 
+.reveal-tree-art {
+  max-width: 80vw;
+  max-height: 45vh;
+}
+
 .reveal-flora-art {
   filter: drop-shadow(0 0 var(--glow-bright) currentColor);
 }

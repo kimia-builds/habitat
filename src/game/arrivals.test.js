@@ -33,7 +33,8 @@ describe('deliverDrops', () => {
       [],
       SEED,
     )
-    expect(delivered.drops).toEqual(
+    // A brand-new world also announces the first region's plant (T5.3l).
+    expect(delivered.drops.filter((d) => d.kind !== 'newFlora')).toEqual(
       rollDrops({
         worldSeed: SEED,
         habitId: habit.id,
@@ -64,9 +65,9 @@ describe('deliverDrops', () => {
     )
     // Same roll as the engine's — a reading drop only gains the text
     // its book holds (T6.24), which has its own tests in reading.test.js.
-    const withoutText = delivered.drops.map(
-      ({ publicationId, ...drop }) => drop,
-    )
+    const withoutText = delivered.drops
+      .filter((drop) => drop.kind !== 'newFlora')
+      .map(({ publicationId, ...drop }) => drop)
     expect(withoutText).toEqual(
       rollDrops({
         worldSeed: SEED,

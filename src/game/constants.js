@@ -330,6 +330,18 @@ export const LANDMARK_FLORA = new Set([])
 // is Claude's placeholder, to be tuned in play.
 export const FLORA_LOCAL_SHARE = 0.6
 
+// ───────────────────────── T5.3l: mother trees and keepsakes ──────
+
+// How many expedition steps into a region its mother tree is found —
+// "about midway through the region" (spec §5).
+export const MOTHER_TREE_STEPS_IN = MAP_REGION_STEPS / 2
+
+// KEEPSAKES: an EXTRA find, on top of the flora. Every window of this many
+// steps holds one, once any mother tree has been found (Kimia's call
+// 2026-10-09: about one keepsake for every 3–4 flora finds).
+//   25 steps per flora × 3.5 = 88 steps ≈ 25 days at 3.5 taps a day
+export const KEEPSAKE_WINDOW_STEPS = Math.round(FLORA_WINDOW_STEPS * 3.5)
+
 // ───────────────────────── T3.2: drop arrival ─────────────────────────
 
 // How long an arriving drop sits at the top of the page before fading

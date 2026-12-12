@@ -55,8 +55,10 @@ import {
   decideFlora,
   floraFinds,
   floraStatus,
+  keepsakeFindId,
   pruneFloraDecisions,
 } from './game/flora.js'
+import { regionsWith } from './game/discoveries.js'
 import { friendsFrom, withFriendDrop } from './game/friends.js'
 import {
   buyObject,
@@ -593,6 +595,26 @@ function AppBody({ data, setData }) {
           ),
         }
       }
+      // Mother trees and keepsakes (T5.3l). The two discoveries are
+      // messages only; a keepsake is a find, revealed the first time its
+      // plant ever yields one.
+      if (['newFlora', 'motherTree', 'keepsake'].includes(drop.kind)) {
+        const isKeepsake = drop.kind === 'keepsake'
+        const first =
+          isKeepsake && !regionsWith(before, 'keepsake').has(drop.region)
+        return {
+          id: `${completion.id}:${index}`,
+          completionId: completion.id,
+          habitId: completion.habitId,
+          key: drop.kind,
+          region: drop.region,
+          amount: null,
+          findId: isKeepsake ? keepsakeFindId(completion.id) : null,
+          discovery: !isKeepsake,
+          first,
+          reveal: !isKeepsake,
+        }
+      }
       return {
         id: `${completion.id}:${index}`,
         completionId: completion.id,
@@ -605,6 +627,8 @@ function AppBody({ data, setData }) {
         first: !seen.has(dropKey(drop)),
       }
     })
+    // A discovery is told before anything that came with it.
+    items.sort((a, b) => Number(!!b.discovery) - Number(!!a.discovery))
     const append = (list) => [...list, ...items]
     if (deferred) setPendingArrivals(append)
     else setArrivals(append)
@@ -1650,7 +1674,7 @@ function AppBody({ data, setData }) {
               key={habit.id}
               habit={habit}
               arrivalNote={arrivalNote(
-                arrivals.filter((a) => a.habitId === habit.id),
+                arrivals.filter((a) => a.habitId === habit.id && !a.discovery),
                 t,
               )}
               todayCount={countOn(data.completions, habit.id, today)}
@@ -1894,16 +1918,18 @@ function AppBody({ data, setData }) {
       <ArrivalShelf
         worldSeed={data.worldSeed}
         headerHeight={headerHeight}
-        arrivals={arrivals.map((a) => ({
-          ...a,
-          awaitingReveal: (a.first || a.reveal) && !seenRevealIds.has(a.id),
-          // A flora arrival knows its decision state, so the shelf can
-          // offer gather / compost exactly while it's still pending.
-          status:
-            a.key === 'flora'
-              ? floraStatus(data.floraDecisions, a.completionId)
-              : null,
-        }))}
+        arrivals={arrivals
+          .filter((a) => !a.discovery)
+          .map((a) => ({
+            ...a,
+            awaitingReveal: (a.first || a.reveal) && !seenRevealIds.has(a.id),
+            // A flora arrival knows its decision state, so the shelf can
+            // offer gather / compost exactly while it's still pending.
+            status:
+              a.key === 'flora' || a.key === 'keepsake'
+                ? floraStatus(data.floraDecisions, a.findId ?? a.completionId)
+                : null,
+          }))}
         onExpire={(id) =>
           setArrivals((list) => list.filter((a) => a.id !== id))
         }

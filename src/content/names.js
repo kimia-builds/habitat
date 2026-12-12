@@ -50,6 +50,11 @@ export function speciesName(key) {
   return filled(NAMES.species?.[key])
 }
 
+// What this native plant is called, or null while its slot is blank.
+export function floraName(key) {
+  return filled(NAMES.flora?.[key])
+}
+
 // What more than one of this species are called (the Guest Book's
 // subheadings), or null while its slot is blank. A slot of its own, never
 // the singular with a letter added: languages make plurals differently.

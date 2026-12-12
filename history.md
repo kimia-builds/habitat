@@ -16,6 +16,12 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia, asked before building keepsakes and mother trees):
+  mother trees already walked past are met after the update, one per
+  completion, in region order; keepsake size is the small flora's for now;
+  Claude puts in short marked drafts for the two new messages, hers to
+  rewrite; "you found …" takes her phrase as written; undo takes these
+  drops back like any other.
 - 2026-07-12: schedule shapes include N-per-day (N≥2; each completion
   counts, day fulfilled at N; extras kept).
 - 2026-07-12: habit list manually re-orderable (persists) and
@@ -8182,3 +8188,17 @@ The donated id is stored in `donatedBooks` (storage v14); the drop stays
 on its completion, so literacy is untouched. The other books keep their
 default slots. The Farsi slot `bookcase.donate` is blank, so Farsi shows
 the English word for now. No first-time warning yet (its own task).
+
+## T5.3l build notes — mother trees and keepsakes in the game (2026-12-12)
+
+- Three new stored drop kinds, `newFlora`, `motherTree` and `keepsake`,
+  each naming its region (`game/discoveries.js`); storage v17.
+- A keepsake's find id is `<completionId>:keepsake`, so gathering,
+  composting and arranging reuse the flora machinery (`game/flora.js`).
+- `ui/Keepsake.jsx` draws it by the flora recipe; `ui/Find.jsx` picks
+  between flora and keepsake for the Abode.
+- Checked in the browser pane with a seeded save: mother tree message,
+  first keepsake message, gather, and the keepsake standing in the Abode.
+- Not built: the Map pictures and mother tree marker; Farsi for the new
+  slots; a decided keepsake size.
+
