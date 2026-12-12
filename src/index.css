@@ -736,6 +736,13 @@ body {
   inset: 0;
 }
 
+/* PARTY MODE GOES DARK (Kimia, 2026-11-15; design-notes §12e): the stage dims
+   so the guests are what the eye finds — the sky drained of colour at about
+   30% brightness, the flora plain charcoal with no glow. */
+.abode-scene.party .abode-sky-layer {
+  filter: grayscale(1) brightness(0.3);
+}
+
 /* The ground drawing sits ON the sky, filling the same box exactly, so a
    coordinate in the scene means the same thing in both layers. */
 .abode-scene .abode-ground-svg {
@@ -822,6 +829,10 @@ body {
    reveal below keeps its brighter POP, which comes later in this file. */
 .flora {
   filter: drop-shadow(0 0 var(--glow-lifted) currentColor);
+}
+
+.flora.flora-dark {
+  filter: none;
 }
 
 /* The held item's words. These used to be 7px and 6px in a 240-unit
@@ -2426,7 +2437,12 @@ body {
   bottom: 0;
   left: calc(50% - 10px);
   width: 20px;
-  background: linear-gradient(90deg, transparent, var(--book-fold), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--book-fold),
+    transparent
+  );
   pointer-events: none;
 }
 

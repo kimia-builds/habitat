@@ -1639,14 +1639,14 @@ place you could summon them at will, which is exactly why it must not
 spend them. Idle presence only; any life they show here should be far
 below the signature register.
 
-**Party mode goes dark (decided 2026-11-15, not yet built — plan T5.3p
-p10).** The friends were struggling to show up against colourful flora,
-so in party mode the stage dims and the guests are lit: every flora
-keeps its shape, shading and place but is drawn in dark charcoal greys
-(its seven tones squeezed into 6%–22% lightness, `#0f0f0f` to `#383838`,
-no glow), the nebula sky is drained of colour and darkened to about 30%
-brightness, and the friends keep their own-colour glow. Quiet mode is unchanged. Kimia chose this by eye over a
-step-lighter version (10%–34%, sky 45%). **Open:** the curiosities —
+**Party mode goes dark (decided 2026-11-15, built 2026-12-12).** The
+friends were struggling to show up against colourful flora, so in party
+mode the stage dims and the guests are lit: every flora keeps its shape
+and place but is one flat charcoal (`#242424`, no glow), the nebula sky
+is drained of colour and darkened to about 30% brightness, and the
+friends keep their own-colour glow. Quiet mode is unchanged. Her chosen
+band for the flora is 6%–22% lightness; the seven-tone shading inside it
+waits for the painted flora (plan p6v2). **Open:** the curiosities —
 bought on purpose with hard-earned fungi, so less "background" than the
 flora; her first thought is neon shades in party mode.
 

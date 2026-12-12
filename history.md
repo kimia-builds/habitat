@@ -71,6 +71,7 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   collectibles not 192; mother trees unchanged. (5) Friends' Abode glow
   is to return from black to their own colour when the flora stop being
   neon. Open: rougher flora edges, the six flora pastels, keepsakes.
+- 2026-12-12: Party mode's dark stage is built (Kimia, judged on the Abode): flora one flat charcoal `#242424` with no glow, sky greyscale at 30% brightness. The curiosities are unchanged, still open.
 - 2026-12-12: The flora wear six soft pastels as solid shapes with no outline (Kimia, picked from a sheet of three options; hexes in design-bible §9a). Each find keeps its place in the green-to-blue order. In the same build the Abode's party friends went back from a black glow to their own colour, as decided 2026-11-15. Keepsakes are unchanged.
 - 2026-12-12: The flora's painted SVG layers are parked for v2 and out of v1 scope (Kimia). The six new flora colours are still v1, on the flat shapes.
 - 2026-12-12: The one flora size is built now, ahead of the painted flora (Kimia).
@@ -8090,3 +8091,10 @@ The large class is gone from `floraCanon.js`, so every find deals small and
 flora already gathered as large are now small. Nothing in the save changed.
 Shapes and colours are as they were. 24 collectibles today (4 shapes × 6
 colours), 96 when all sixteen shapes drop. Mother trees untouched.
+
+## T5.3p p10 build notes — party mode goes dark (2026-12-12)
+
+`Flora.jsx` takes a `dark` prop (one solid charcoal path, no aura, no
+halo); the Abode passes it while party mode is on and marks the scene
+`party`, which greys and dims the sky layer in `index.css`. Curiosities
+and the flora waiting on the doorstep are untouched.

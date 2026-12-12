@@ -314,6 +314,26 @@ const friend = (category, individual, completionId) => ({
 })
 
 describe('party mode (T4.4)', () => {
+  it('dims the stage while friends visit and lights it again after', () => {
+    const { container } = render(
+      <AbodePage
+        finds={[find('c1', 'gathered')]}
+        items={[{ id: 'c1', kind: 'flora', shape: 'n10', x: 0.5, y: 0.8 }]}
+        friends={[friend(0, 1, 'f1')]}
+        {...defaults()}
+        worldSeed="seed"
+      />,
+    )
+    const scene = container.querySelector('.abode-scene')
+    const toggle = screen.getByRole('switch', { name: 'party mode' })
+    fireEvent.click(toggle)
+    expect(scene.classList.contains('party')).toBe(true)
+    expect(container.querySelector('.flora-dark')).not.toBeNull()
+    fireEvent.click(toggle)
+    expect(scene.classList.contains('party')).toBe(false)
+    expect(container.querySelector('.flora-dark')).toBeNull()
+  })
+
   // Kimia's call 2026-08-12: all three parts of the toggle name
   // themselves on hover. The switch's ACCESSIBLE name stays "party
   // mode" — a switch has to say what it turns on — while its hover

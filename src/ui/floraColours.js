@@ -29,3 +29,9 @@
 const HEXES = ['#94e094', '#94e0b8', '#94e0d3', '#94d6e0', '#94bfe0', '#94a8e0']
 
 export const FLORA_COLOURS = HEXES.map((hex) => ({ id: hex.slice(1), hex }))
+
+// PARTY MODE'S CHARCOAL (Kimia, 2026-11-15; design-notes §12e). Every flora
+// goes this one grey while friends visit — the middle of the 6%–22% lightness
+// band she chose. The seven-tone version of that band waits for the painted
+// flora (plan p6v2).
+export const FLORA_PARTY_DARK = '#242424'

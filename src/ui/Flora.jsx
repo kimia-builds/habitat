@@ -30,6 +30,7 @@
  */
 
 import { floraHeight, floraWidth } from './floraCanon.js'
+import { FLORA_PARTY_DARK } from './floraColours.js'
 import { floraFillKey, floraIdentity } from './floraDeal.js'
 
 // The blur that makes the aura, as a fraction of the drawing's own width — the
@@ -66,6 +67,7 @@ export function floraBox(completionId, worldSeed, shape, base) {
  *                other's clip or glow, so every caller passes something that
  *                says where on the page this one is.
  * `className`    extra classes for the svg
+ * `dark`         party mode: one charcoal shape, no aura and no glow
  *
  * Nothing is drawn rather than something wrong being drawn: an unknown find
  * cannot happen (floraDeal.js refuses an unknown shape), so there is no empty
@@ -81,11 +83,13 @@ function Flora({
   y,
   idPrefix = '',
   className = '',
+  dark = false,
   ...rest
 }) {
   const identity = floraIdentity(completionId, worldSeed, shape)
   const { silhouette, sizeClass, fill } = identity
   const { viewBox, d, transform } = silhouette
+  const paint = dark ? FLORA_PARTY_DARK : fill.hex
   const id = `flora-${idPrefix}${floraFillKey(identity)}`.replace(/\|/g, '-')
   // Kimia's trace, never redrawn — the transform is Inkscape's own and is kept
   // rather than folded into the coordinates, because folding it in would mean
@@ -98,30 +102,42 @@ function Flora({
       y={y}
       width={`${floraWidth(sizeClass, silhouette, base)}${unit}`}
       height={`${floraHeight(sizeClass, base)}${unit}`}
-      className={`flora ${className}`.trim()}
+      className={`flora ${dark ? 'flora-dark' : ''} ${className}`
+        .replace(/\s+/g, ' ')
+        .trim()}
       // A FLORA CARRIES ITS OWN COLOUR as currentColor, so a stylesheet can
       // light one — a held plant's lift, say — in the plant's own light without
       // knowing which of the four it was dealt. §3: a living thing's glow is
       // its body colour, never a colour applied on top.
-      style={{ color: fill.hex }}
+      style={{ color: paint }}
       aria-hidden="true"
       {...rest}
     >
-      <defs>
-        <filter id={`${id}-glow`} x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation={viewBox.w * GLOW_FRACTION} />
-        </filter>
-      </defs>
-      {/* 1. the aura: her shape, blurred, in the fill's own colour */}
-      <path
-        d={d}
-        transform={transform ?? undefined}
-        fill={fill.hex}
-        opacity="0.8"
-        filter={`url(#${id}-glow)`}
-      />
+      {!dark && (
+        <>
+          <defs>
+            <filter
+              id={`${id}-glow`}
+              x="-40%"
+              y="-40%"
+              width="180%"
+              height="180%"
+            >
+              <feGaussianBlur stdDeviation={viewBox.w * GLOW_FRACTION} />
+            </filter>
+          </defs>
+          {/* 1. the aura: her shape, blurred, in the fill's own colour */}
+          <path
+            d={d}
+            transform={transform ?? undefined}
+            fill={fill.hex}
+            opacity="0.8"
+            filter={`url(#${id}-glow)`}
+          />
+        </>
+      )}
       {/* 2. the body: the same shape, solid */}
-      <path d={d} transform={transform ?? undefined} fill={fill.hex} />
+      <path d={d} transform={transform ?? undefined} fill={paint} />
     </svg>
   )
 }

@@ -668,7 +668,7 @@ function AbodePage({
           inside one another is a maze, and the page already scrolls. */}
         <div className="world-canvas-window">
           <div
-            className={`abode-scene world-canvas${turning ? ' turning' : ''}`}
+            className={`abode-scene world-canvas${party ? ' party' : ''}${turning ? ' turning' : ''}`}
           >
             {/* The surfaces the drawn curiosities on the ground wear. */}
             <CuriosityDefs
@@ -806,6 +806,7 @@ function AbodePage({
                           base={SCENE_BASE}
                           idPrefix={`${item.id}-`}
                           className={floraClass}
+                          dark={party}
                           x={cx - box.width / 2}
                           y={base - box.height}
                         />

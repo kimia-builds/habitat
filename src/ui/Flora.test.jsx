@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import Flora, { floraBox } from './Flora.jsx'
 import { floraHeight, floraWidth } from './floraCanon.js'
+import { FLORA_PARTY_DARK } from './floraColours.js'
 import { floraIdentity } from './floraDeal.js'
 
 afterEach(cleanup)
@@ -37,6 +38,14 @@ describe('a flora drawn for real', () => {
     expect(svg.getAttribute('viewBox')).toBe(
       `0 0 ${silhouette.viewBox.w} ${silhouette.viewBox.h}`,
     )
+  })
+
+  it('goes one charcoal shape with no aura when dark (party mode)', () => {
+    const svg = draw('c1', { dark: true })
+    const paths = svg.querySelectorAll('path')
+    expect(paths).toHaveLength(1)
+    expect(paths[0].getAttribute('fill')).toBe(FLORA_PARTY_DARK)
+    expect(svg.querySelector('filter')).toBeNull()
   })
 
   it('is one solid shape in its own colour, with no outline', () => {

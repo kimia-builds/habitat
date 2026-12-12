@@ -842,13 +842,12 @@ quiet mode and party mode.
   remembered: a **refresh** re-rolls the formation. Nothing about a
   party is stored. **No two friends ever overlap** in the formation, and
   every friend glows its own colour, as on every other screen.
-- **Decided 2026-11-15, not yet built (plan T5.3p p10): party mode goes
-  dark.** While party mode is on, every flora is drawn in dark charcoal
-  greys — same shape, shading and place — the sky is drained to
-  near-black, and the friends keep their own glow, so
-  the friends are what the eye finds. Quiet mode looks as it always did;
+- **Party mode goes dark.** While party mode is on, every flora is one
+  flat charcoal shape (`#242424`) with no glow, in the same place, and
+  the sky is drained of colour at about 30% brightness. The friends keep
+  their own glow, so they are what the eye finds. Quiet mode is as ever;
   nothing is moved and nothing is stored. What the curiosities do in
-  party mode is still open.
+  party mode is still open; until it is decided they look as usual.
 - Party mode is **greyed out and inactive until at least one friend has
   been found**. (Decided as "ship visible-but-dead in T4.5, alive in
   T4.4" — but T4.4 landed first, so the toggle shipped whole in T4.4:
