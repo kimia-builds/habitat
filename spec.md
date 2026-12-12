@@ -574,8 +574,12 @@ region discovery expands what the Market can offer.
   does not become an oval to fill a wide window. Titled **map of N-Z-D**.
 - **Bookcase** (via literacy meter or the rail's _library_): one
   **constant bookshelf** (T4.2) holding every publication ever received
-  — floating, draggable books, each spine or face-out, the arrangement
-  remembered; the right side of a face-out cover opens its double-page spread for
+  — draggable books, each spine or face-out, the arrangement
+  remembered. **A book let go of snaps like a magnet (T5.7, 2026-12-12):**
+  onto the nearest shelf, and sideways against the nearest book or shelf
+  end, never on top of another; a full shelf passes it to the next
+  nearest. It moves as a habit tile does (floats after the hand, lifted
+  and lit, glides into place); the right side of a face-out cover opens its double-page spread for
   (re-)reading (T3.5). Bare shelves when empty — no prose, no count, no
   dates. Titled **readers library**.
 - **Market** (via fungus meter or the rail): the rotating stall; buy and

@@ -1,8 +1,9 @@
 // The Bookcase (T4.2): ONE CONSTANT BOOKSHELF — the same frame and
 // planks whether it holds one publication or a hundred, bare shelves
 // with no prose and no count when empty (Kimia's decisions 2026-07-19).
-// Publications are floating objects: drag them anywhere on the shelf
-// and arrange them freely; the arrangement is remembered (storage v5,
+// Drag books to arrange them: one let go of snaps like a magnet onto the
+// nearest shelf and against the nearest book or end (T5.7), moving as a
+// habit tile does. The arrangement is remembered (storage v5,
 // game/bookcase.js — and an undo of the dropping completion quietly
 // takes the book and its place with it).
 //
@@ -24,6 +25,8 @@
 // dates anywhere (Kimia's call, 2026-07-19).
 
 import { useEffect, useRef, useState } from 'react'
+import { DROP_SETTLE_MS } from '../game/constants.js'
+import { snapPlace } from '../game/bookcase.js'
 import { arrivalLabel } from './arrivalText.js'
 import { Book, bookLook, bookSize } from './bookArt.jsx'
 import {
@@ -61,11 +64,17 @@ const MIN_HIT_WIDTH = 14
 // A press becomes a drag once the pointer travels this many pixels;
 // anything shorter is a click (the spine ↔ front toggle).
 const DRAG_THRESHOLD_PX = 4
+// Neighbouring books stand this far apart, so their edges just meet.
+const BOOK_GAP_PX = 1.5
 // Room round the dragged book for its edge.
 const GHOST_MARGIN = 8
 
 function clampUnit(value) {
   return Math.min(1, Math.max(0, value))
+}
+
+function widthOf(item) {
+  return bookSize(item.type, item.facing, bookLook(item.id).height).width
 }
 
 function BookcasePage({ items, onMove, onFace, onRead, onDonate, onBack }) {
@@ -78,6 +87,14 @@ function BookcasePage({ items, onMove, onFace, onRead, onDonate, onBack }) {
   // The book currently being dragged, at its live position — plain
   // component state; the place is committed to storage on pointer-up.
   const [drag, setDrag] = useState(null)
+  // The book just let go of: still lifted and lit while it glides into
+  // its snapped place, as a dropped habit tile is.
+  const [settling, setSettling] = useState(null)
+  useEffect(() => {
+    if (!settling) return
+    const timer = setTimeout(() => setSettling(null), DROP_SETTLE_MS)
+    return () => clearTimeout(timer)
+  }, [settling])
   // The book that has just been turned, so only a turn animates — never
   // the shelf opening. Cleared when its animation ends.
   const [turned, setTurned] = useState(null)
@@ -94,6 +111,31 @@ function BookcasePage({ items, onMove, onFace, onRead, onDonate, onBack }) {
     }
   }
 
+  // Where the book is DRAWN, which trails the hand: as with the habit
+  // tiles, the landing follows what the eye sees. Null when nothing can
+  // be measured (jsdom).
+  function drawnPlace(element) {
+    const shelf = svgRef.current?.getBoundingClientRect()
+    const book = element?.getBoundingClientRect()
+    if (!shelf?.width || !book?.width) return null
+    return {
+      x: (book.left + book.width / 2 - shelf.left) / shelf.width,
+      y: (book.bottom - shelf.top) / shelf.height,
+    }
+  }
+
+  // The dragged book's snapped place among all the others.
+  function snapped(id, point) {
+    const self = items.find((item) => item.id === id)
+    const others = items
+      .filter((item) => item.id !== id)
+      .map((item) => ({ x: item.x, y: item.y, width: widthOf(item) / WIDTH }))
+    return snapPlace(point, widthOf(self) / WIDTH, others, {
+      inset: PLANK_INSET / WIDTH,
+      gap: BOOK_GAP_PX / WIDTH,
+    })
+  }
+
   // One press on one book: watch the pointer on the WINDOW (so a drag
   // can leave the book and still track), decide at release whether it
   // was a drag or a click. Closures, not effects — no stale state, and
@@ -102,6 +144,14 @@ function BookcasePage({ items, onMove, onFace, onRead, onDonate, onBack }) {
   function handlePointerDown(item, event, tap) {
     if (event.button) return // left / primary only
     event.preventDefault() // a drag across the page never selects its text
+    // The book's hit area — the read zone's presses start there too.
+    const hit = event.currentTarget.closest('.book')?.querySelector('.book-hit')
+    // How far from the book's foot it was taken hold of, so picking it
+    // up never makes it jump to the pointer.
+    const start = pointToFraction(event)
+    const grab = start
+      ? { x: start.x - item.x, y: start.y - item.y }
+      : { x: 0, y: 0 }
     const press = {
       id: item.id,
       startX: event.clientX,
@@ -116,8 +166,8 @@ function BookcasePage({ items, onMove, onFace, onRead, onDonate, onBack }) {
     function show() {
       const point = pointToFraction(press)
       if (point) {
-        press.x = point.x
-        press.y = point.y
+        press.x = point.x - grab.x
+        press.y = point.y - grab.y
       }
       setDrag({
         id: press.id,
@@ -125,6 +175,8 @@ function BookcasePage({ items, onMove, onFace, onRead, onDonate, onBack }) {
         y: press.y,
         clientX: press.clientX,
         clientY: press.clientY,
+        // By the pointer, not the book's foot: the pointer is what
+        // reaches the donate space.
         outside:
           !!point && (point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1),
         over: isOverZone(zoneRef.current, press.clientX, press.clientY),
@@ -146,6 +198,7 @@ function BookcasePage({ items, onMove, onFace, onRead, onDonate, onBack }) {
       if (!press.dragging) {
         if (distance < DRAG_THRESHOLD_PX) return
         press.dragging = true
+        setSettling(null)
         scrollTimer = setInterval(edgeScroll, EDGE_SCROLL_EVERY_MS)
       }
       show()
@@ -167,7 +220,19 @@ function BookcasePage({ items, onMove, onFace, onRead, onDonate, onBack }) {
       ) {
         onDonate(press.id)
       } else {
-        onMove(press.id, { x: clampUnit(press.x), y: clampUnit(press.y) })
+        const point = pointToFraction(upEvent)
+        const inside =
+          !!point &&
+          point.x >= 0 &&
+          point.x <= 1 &&
+          point.y >= 0 &&
+          point.y <= 1
+        const letGo = (inside && drawnPlace(hit)) || {
+          x: clampUnit(press.x),
+          y: clampUnit(press.y),
+        }
+        setSettling(press.id)
+        onMove(press.id, snapped(press.id, letGo))
       }
     }
     // A press the browser cancels changes nothing at all.
@@ -202,11 +267,15 @@ function BookcasePage({ items, onMove, onFace, onRead, onDonate, onBack }) {
   // Render order is the only z-index: spines first, face-out covers
   // after them, the dragged book on top of everything. Nothing about
   // order is ever stored.
-  const idle = items.filter((item) => !drag || item.id !== drag.id)
+  // A book just dropped stays on top until it has landed — moving it in
+  // the drawing order mid-glide would cut the glide short.
+  const onTop = drag?.id ?? settling
+  const idle = items.filter((item) => item.id !== onTop)
   const spines = idle.filter((item) => item.facing === 'spine')
   const fronts = idle.filter((item) => item.facing === 'front')
   const dragged = drag ? items.find((item) => item.id === drag.id) : null
-  const ordered = [...spines, ...fronts, ...(dragged ? [dragged] : [])]
+  const top = items.find((item) => item.id === onTop)
+  const ordered = [...spines, ...fronts, ...(top ? [top] : [])]
   // Outside the frame the scene clips the book, so it is drawn again on
   // the pointer.
   const ghost = dragged && drag.outside ? dragged : null
@@ -253,24 +322,40 @@ function BookcasePage({ items, onMove, onFace, onRead, onDonate, onBack }) {
               return (
                 <g
                   key={item.id}
-                  className={`book book-${item.type}`}
+                  className={[
+                    'book',
+                    `book-${item.type}`,
+                    dragged === item && 'book--dragging',
+                    settling === item.id && 'book--settling',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
                   role="button"
                   tabIndex={0}
                   aria-label={label}
-                  transform={`translate(${place.x * WIDTH} ${place.y * HEIGHT})`}
+                  style={{
+                    transform: `translate(${place.x * WIDTH}px, ${place.y * HEIGHT}px)`,
+                    '--book-lit': bookLook(item.id).colour,
+                  }}
                   visibility={ghost === item ? 'hidden' : undefined}
                   onPointerDown={(event) =>
                     handlePointerDown(item, event, () => turn(item))
                   }
                   onKeyDown={(event) => handleKeyDown(event, () => turn(item))}
                 >
-                  {/* Keyed by facing so each turn starts the motion afresh. */}
-                  <g
-                    key={item.facing}
-                    className={turned === item.id ? 'book-turn' : undefined}
-                    onAnimationEnd={() => setTurned(null)}
-                  >
-                    <Book type={item.type} facing={item.facing} id={item.id} />
+                  <g className="book-lift">
+                    {/* Keyed by facing so each turn starts the motion afresh. */}
+                    <g
+                      key={item.facing}
+                      className={turned === item.id ? 'book-turn' : undefined}
+                      onAnimationEnd={() => setTurned(null)}
+                    >
+                      <Book
+                        type={item.type}
+                        facing={item.facing}
+                        id={item.id}
+                      />
+                    </g>
                   </g>
                   <rect
                     className="book-hit"

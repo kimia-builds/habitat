@@ -155,17 +155,21 @@ describe('the turning motion', () => {
 })
 
 describe('dragging', () => {
-  it('commits the place as shelf fractions on pointer-up, clamped to the interior', () => {
+  it('commits a snapped place on pointer-up: on a shelf, against its end', () => {
     const spies = handlers()
     render(<BookcasePage items={[item('c1:0')]} {...spies} />)
     const book = screen.getByRole('button', { name: 'a magazine' })
     fireEvent.pointerDown(book, { clientX: 72, clientY: 150 })
     // A wiggle below the threshold is not a drag yet.
     fireEvent.pointerMove(window, { clientX: 73, clientY: 150 })
-    // Then a real move: three quarters across, halfway down.
-    fireEvent.pointerMove(window, { clientX: 180, clientY: 90 })
-    fireEvent.pointerUp(window, { clientX: 180, clientY: 90 })
-    expect(spies.onMove).toHaveBeenCalledWith('c1:0', { x: 0.75, y: 0.5 })
+    // Then a real move, towards the right end of the middle shelf.
+    fireEvent.pointerMove(window, { clientX: 235, clientY: 110 })
+    fireEvent.pointerUp(window, { clientX: 235, clientY: 110 })
+    const [id, place] = spies.onMove.mock.calls[0]
+    expect(id).toBe('c1:0')
+    expect(place.y).toBe(2 / 3)
+    expect(place.x).toBeGreaterThan(0.9)
+    expect(place.x).toBeLessThan(1)
     expect(spies.onFace).not.toHaveBeenCalled()
   })
 
@@ -176,7 +180,9 @@ describe('dragging', () => {
     fireEvent.pointerDown(book, { clientX: 72, clientY: 150 })
     fireEvent.pointerMove(window, { clientX: 400, clientY: -50 })
     fireEvent.pointerUp(window, { clientX: 400, clientY: -50 })
-    expect(spies.onMove).toHaveBeenCalledWith('c1:0', { x: 1, y: 0 })
+    const [, place] = spies.onMove.mock.calls[0]
+    expect(place.y).toBe(1 / 3)
+    expect(place.x).toBeLessThan(1)
   })
 })
 

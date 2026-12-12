@@ -2664,6 +2664,39 @@ body {
   outline: none;
   /* Each face-out book names its own glow (bookArt.jsx). */
   --lift-glow: none;
+  /* …and the colour it is lit while in hand, set by BookcasePage. */
+  --book-lit: transparent;
+}
+
+/* Picking a book up and putting it down (T5.7, 2026-12-12) moves like a
+   habit tile (.habit-row--dragging): it floats after the hand on the same
+   easing, sits a touch larger and lit with a shadow under it, glides into
+   its snapped place, then fades back over 600ms. */
+.book--dragging,
+.book--settling {
+  cursor: grabbing;
+  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.book-lift {
+  transition:
+    transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 600ms ease;
+}
+
+.book--dragging .book-lift,
+.book--settling .book-lift {
+  transform: scale(1.04);
+  filter: drop-shadow(var(--shadow-lifted))
+    drop-shadow(0 0 var(--glow-lifted) var(--book-lit));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book--dragging,
+  .book--settling,
+  .book-lift {
+    transition: none;
+  }
 }
 
 /* Turning between spine and cover: the new side swings out from the middle

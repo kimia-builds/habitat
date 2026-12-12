@@ -20,6 +20,11 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   counts, day fulfilled at N; extras kept).
 - 2026-07-12: habit list manually re-orderable (persists) and
   filterable by symbols (temporary, resets each visit).
+- 2026-12-12: **Books snap like magnets** (Kimia's T5.7 brief: onto a shelf,
+  against the nearest book or edge, with the feel of the habit tiles).
+  Built. A book snaps to the nearest shelf, above or below, and is measured
+  where it is drawn, as a habit tile is. Untouched books and new arrivals
+  keep their spaced default places until moved.
 - 2026-12-12: **The Guest Book is as wide as the Abode** (Kimia; the frame
   was too small and the words under each heading crowded to the left).
 - 2026-12-12: **Giving-back built without the first-time explanations**

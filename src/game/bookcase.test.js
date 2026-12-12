@@ -12,6 +12,7 @@ import {
   SHELF_BASELINES,
   SLOTS_PER_ROW,
   validateBookcaseLayout,
+  snapPlace,
 } from './bookcase.js'
 
 // A completion carrying the given drops (defaults to one magazine).
@@ -234,5 +235,56 @@ describe('donating a book', () => {
     expect(() => validateDonatedBooks([])).not.toThrow()
     expect(() => validateDonatedBooks({})).toThrow()
     expect(() => validateDonatedBooks([''])).toThrow()
+  })
+})
+
+describe('magnet snapping', () => {
+  const [top, middle] = SHELF_BASELINES
+  const WIDE = 0.04
+  const at = (x, y = top) => ({ x, y, width: WIDE })
+
+  it('stands a book on the nearest shelf, against the nearer end', () => {
+    expect(snapPlace({ x: 0.2, y: 0.45 }, WIDE, [])).toEqual({
+      x: WIDE / 2,
+      y: top,
+    })
+    const right = snapPlace({ x: 0.8, y: 0.6 }, WIDE, [])
+    expect(right.y).toBe(middle)
+    expect(right.x).toBeCloseTo(1 - WIDE / 2)
+  })
+
+  it('keeps the shelf inset from the ends', () => {
+    const place = snapPlace({ x: 0, y: top }, WIDE, [], { inset: 0.01 })
+    expect(place.x).toBeCloseTo(0.01 + WIDE / 2)
+  })
+
+  it('pulls a book against the side of its nearest neighbour', () => {
+    const others = [at(0.5)]
+    const after = snapPlace({ x: 0.6, y: top }, WIDE, others, { gap: 0.002 })
+    expect(after.x).toBeCloseTo(0.5 + WIDE + 0.002)
+    const before = snapPlace({ x: 0.45, y: top }, WIDE, others)
+    expect(before.x).toBeCloseTo(0.5 - WIDE)
+  })
+
+  it('never lands on top of another book', () => {
+    const others = [at(0.5), at(0.54)]
+    const place = snapPlace({ x: 0.52, y: top }, WIDE, others)
+    for (const book of others) {
+      expect(Math.abs(place.x - book.x)).toBeGreaterThanOrEqual(WIDE - 1e-6)
+    }
+  })
+
+  it('ignores books on other shelves', () => {
+    const place = snapPlace({ x: 0.5, y: top }, WIDE, [at(0.5, middle)])
+    expect(place.x).toBeCloseTo(WIDE / 2)
+  })
+
+  it('passes a book on when its shelf is full', () => {
+    const full = [0.125, 0.375, 0.625, 0.875].map((x) => ({
+      x,
+      y: top,
+      width: 0.25,
+    }))
+    expect(snapPlace({ x: 0.5, y: top }, WIDE, full).y).toBe(middle)
   })
 })

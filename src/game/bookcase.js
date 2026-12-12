@@ -79,6 +79,48 @@ export function defaultSlot(index) {
   }
 }
 
+// ── Magnet snapping (T5.7, 2026-12-12) ──────────────────────────────
+// A book let go of stands on the shelf nearest it, pulled sideways
+// against the nearest book or shelf end. Everything here is a fraction
+// of the shelf interior; the caller knows how wide the books are drawn.
+//
+//   point      where the book was let go {x, y}
+//   width      the dropped book's width
+//   others     the rest of the books, {x, y, width}
+//   inset      where the shelf lines stop, in from each side
+//   gap        the hair left between two neighbours' edges
+//
+// A shelf with no room passes the book on to the next nearest; with no
+// room anywhere it stays where it was aimed, on the nearest shelf.
+const ON_SHELF = 0.01
+const TOUCH_SLACK = 1e-6
+
+export function snapPlace(point, width, others, { inset = 0, gap = 0 } = {}) {
+  const lowest = inset + width / 2
+  const highest = 1 - inset - width / 2
+  const shelves = [...SHELF_BASELINES].sort(
+    (a, b) => Math.abs(a - point.y) - Math.abs(b - point.y),
+  )
+  for (const y of shelves) {
+    const row = others.filter((book) => Math.abs(book.y - y) < ON_SHELF)
+    const apart = (book) => (width + book.width) / 2 + gap
+    const seats = [
+      lowest,
+      highest,
+      ...row.flatMap((book) => [book.x - apart(book), book.x + apart(book)]),
+    ].filter(
+      (x) =>
+        x >= lowest - TOUCH_SLACK &&
+        x <= highest + TOUCH_SLACK &&
+        row.every((book) => Math.abs(x - book.x) >= apart(book) - TOUCH_SLACK),
+    )
+    if (seats.length === 0) continue
+    seats.sort((a, b) => Math.abs(a - point.x) - Math.abs(b - point.x))
+    return { x: clampUnit(seats[0]), y }
+  }
+  return { x: clampUnit(point.x), y: shelves[0] }
+}
+
 // Every publication on the bookshelf, in arrival order, with its place
 // resolved: the stored place when Kimia has given it one, its default
 // slot otherwise. Layout entries whose publication no longer exists
