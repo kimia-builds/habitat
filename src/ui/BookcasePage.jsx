@@ -61,6 +61,9 @@ function BookcasePage({ items, onMove, onFace, onRead, onBack }) {
   // The book currently being dragged, at its live position — plain
   // component state; the place is committed to storage on pointer-up.
   const [drag, setDrag] = useState(null)
+  // The book that has just been turned, so only a turn animates — never
+  // the shelf opening. Cleared when its animation ends.
+  const [turned, setTurned] = useState(null)
 
   // Where the pointer sits in shelf-interior fractions, or null when
   // the frame can't be measured (jsdom in tests) — clicks must still
@@ -117,6 +120,7 @@ function BookcasePage({ items, onMove, onFace, onRead, onBack }) {
   }
 
   function turn(item) {
+    setTurned(item.id)
     onFace(item.id, item.facing === 'spine' ? 'front' : 'spine')
   }
 
@@ -191,7 +195,14 @@ function BookcasePage({ items, onMove, onFace, onRead, onBack }) {
                   }
                   onKeyDown={(event) => handleKeyDown(event, () => turn(item))}
                 >
-                  <Book type={item.type} facing={item.facing} id={item.id} />
+                  {/* Keyed by facing so each turn starts the motion afresh. */}
+                  <g
+                    key={item.facing}
+                    className={turned === item.id ? 'book-turn' : undefined}
+                    onAnimationEnd={() => setTurned(null)}
+                  >
+                    <Book type={item.type} facing={item.facing} id={item.id} />
+                  </g>
                   <rect
                     className="book-hit"
                     x={-hitWidth / 2}

@@ -1147,7 +1147,8 @@ separately.
 - **Reading (Kimia, 2026-12-12, option C of five played):** no eye. On a
   face-out cover, pointing at the right 30% lifts the cover a crack to show
   pages, with a glow in the book's colour thrown to its right, and a click there reads; a click on the left 70% turns the book
-  back to its spine.
+  back to its spine. Either turn is animated: the new side swings out from
+  the middle in under a fifth of a second.
 
 ### 11. Environment assets
 

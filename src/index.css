@@ -2666,6 +2666,28 @@ body {
   --lift-glow: none;
 }
 
+/* Turning between spine and cover: the new side swings out from the middle
+   (Kimia, 2026-12-12). */
+.book-turn {
+  transform-origin: 0 0;
+  animation: book-turn 0.18s ease-out;
+}
+
+@keyframes book-turn {
+  from {
+    transform: scaleX(0.3);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-turn {
+    animation: none;
+  }
+}
+
 .book-edge {
   stroke-width: 1.5;
 }

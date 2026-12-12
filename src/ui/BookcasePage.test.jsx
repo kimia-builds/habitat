@@ -133,6 +133,26 @@ describe('spine ↔ front', () => {
   })
 })
 
+describe('the turning motion', () => {
+  it('plays on the book just turned, and not when the shelf opens', () => {
+    const spies = handlers()
+    const { container, rerender } = render(
+      <BookcasePage items={[item('c1:0')]} {...spies} />,
+    )
+    expect(container.querySelector('.book-turn')).toBeNull()
+    fireEvent.keyDown(screen.getByRole('button', { name: 'a magazine' }), {
+      key: 'Enter',
+    })
+    rerender(
+      <BookcasePage
+        items={[item('c1:0', 'magazine', { facing: 'front' })]}
+        {...spies}
+      />,
+    )
+    expect(container.querySelector('.book-turn')).not.toBeNull()
+  })
+})
+
 describe('dragging', () => {
   it('commits the place as shelf fractions on pointer-up, clamped to the interior', () => {
     const spies = handlers()
