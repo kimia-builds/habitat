@@ -69,11 +69,13 @@ export const SKY_TOKENS = {
   // KEYED BY game/abode.js's ABODE_SKIES (T5.4): that file is the roster of
   // names a save may hold, this is the paint each one wears. skyRoster.test
   // fails if a name here has no paint or a paint here has no name.
+  // The nebula and cloud colours are at 65% of their first brightness, same
+  // hues (Kimia, 2026-12-12: too bright). The two base colours did not change.
   abodePalettes: {
-    ember: ['#1a0f14', '#0a0608', '#7a4450', '#835231', '#4a3350', '#2a2430'],
-    teal: ['#08161a', '#04090c', '#245f5f', '#2f6f5b', '#2b4c66', '#24343a'],
-    violet: ['#150f22', '#08060e', '#4f3a76', '#71406b', '#363363', '#2a2740'],
-    ash: ['#12161b', '#070a0d', '#3d4855', '#4e4a44', '#323d48', '#2e353c'],
+    ember: ['#1a0f14', '#0a0608', '#4f2c34', '#553520', '#302134', '#1b171f'],
+    teal: ['#08161a', '#04090c', '#173e3e', '#1f483b', '#1c3142', '#172226'],
+    violet: ['#150f22', '#08060e', '#33264d', '#492a46', '#232140', '#1b192a'],
+    ash: ['#12161b', '#070a0d', '#282f37', '#33302c', '#20282f', '#1e2227'],
   },
 }
 
