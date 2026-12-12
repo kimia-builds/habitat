@@ -16,6 +16,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia, reviewing Farsi batch 9): mother tree is «مادر‌درخت»;
+  a treat is «ترشیجات»; made-up names show a short a, e or o with its
+  vowel mark; the new-plant line reads "you've discovered a new plant
+  that lives here".
 - 2026-12-12 (Kimia): the story and names follow the language now, even
   though the slots with no Farsi yet (plant names, keepsake names, the
   keepsake, new-plant and mother-tree lines) show nothing in Farsi mode
@@ -8222,3 +8226,8 @@ language was on; T6.19 filled the Farsi slots but nothing read them.
 - Checked in the browser pane: Guest Book and width gate in Farsi.
 - Still to write: the Farsi for the 38 mother-tree and keepsake slots
   (16 plant names, 16 keepsake names, 6 lines). Silent in Farsi until then.
+
+## Farsi batch 9 goes live (2026-12-12)
+
+The 38 plant, keepsake and mother-tree slots are filled in the copy deck;
+no story or name slot is blank in Farsi.
