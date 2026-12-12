@@ -579,7 +579,13 @@ region discovery expands what the Market can offer.
   onto the nearest shelf, and sideways against the nearest book or shelf
   end, never on top of another; a full shelf passes it to the next
   nearest. It moves as a habit tile does (floats after the hand, lifted
-  and lit, glides into place); the right side of a face-out cover opens its double-page spread for
+  and lit, glides into place).
+  **A new book waits above the shelf (2026-12-12),** glowing, as a new
+  flora waits above the Abode, with **keep** and **read**. Read opens the
+  spread and leaves it waiting. Keep glides it, still glowing, spine out,
+  to the free space nearest the top of the shelf; the glow settles once it
+  has. Only kept books can be moved, turned or donated. Books received
+  before this were stood on the shelves, snug (storage v15); the right side of a face-out cover opens its double-page spread for
   (re-)reading (T3.5). Bare shelves when empty — no prose, no count, no
   dates. Titled **readers library**.
 - **Market** (via fungus meter or the rail): the rotating stall; buy and

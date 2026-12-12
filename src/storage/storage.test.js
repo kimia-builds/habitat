@@ -426,7 +426,7 @@ describe('the v3 → v4 upgrade (T3.3)', () => {
 })
 
 describe('the v4 → v5 upgrade (T4.2)', () => {
-  it('a v4 save gains an empty bookcase layout — every book still in its default slot, spine out', () => {
+  it('a v4 save gains a bookcase layout — the book it holds standing on a shelf', () => {
     // A hand-written v4 record, exactly as T3.3–T4.1-era Habitat stored
     // it — floraDecisions present, no bookcaseLayout anywhere.
     localStorage.setItem(
@@ -452,7 +452,9 @@ describe('the v4 → v5 upgrade (T4.2)', () => {
 
     const data = loadData()
     expect(data.schemaVersion).toBe(SCHEMA_VERSION)
-    expect(data.bookcaseLayout).toEqual({})
+    expect(Object.values(data.bookcaseLayout)).toEqual([
+      { x: expect.any(Number), y: expect.any(Number), facing: 'spine' },
+    ])
     // And the upgraded shape passes full validation on the next save.
     saveData(data)
     expect(loadData()).toEqual(data)
@@ -1242,5 +1244,26 @@ describe('the v12 → v13 upgrade (T6.15)', () => {
     const broken = { ...emptyData() }
     broken.settings = { ...broken.settings, weekShape: 'fri' }
     expect(() => saveData(broken)).toThrow(/week/i)
+  })
+})
+
+describe('v14 to v15: books already received go on the shelf', () => {
+  it('gives every earlier book a place', () => {
+    saveData(emptyData())
+    const old = JSON.parse(localStorage.getItem('habitat-data'))
+    old.schemaVersion = 14
+    old.completions = [
+      {
+        id: 'c1',
+        habitId: 'h1',
+        recordedAt: 1,
+        dayKey: '2026-07-16',
+        drops: [{ kind: 'reading', readingType: 'novel' }],
+      },
+    ]
+    localStorage.setItem('habitat-data', JSON.stringify(old))
+    const data = loadData()
+    expect(data.schemaVersion).toBe(SCHEMA_VERSION)
+    expect(data.bookcaseLayout['c1:0'].facing).toBe('spine')
   })
 })

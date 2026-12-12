@@ -14,6 +14,7 @@ const item = (id, type = 'magazine', over = {}) => ({
   x: 0.3,
   y: 0.99,
   facing: 'spine',
+  shelved: true,
   ...over,
 })
 
@@ -22,6 +23,7 @@ const handlers = () => ({
   onFace: vi.fn(),
   onRead: vi.fn(),
   onDonate: vi.fn(),
+  onKeep: vi.fn(),
   onBack: vi.fn(),
 })
 
@@ -183,6 +185,29 @@ describe('dragging', () => {
     const [, place] = spies.onMove.mock.calls[0]
     expect(place.y).toBe(1 / 3)
     expect(place.x).toBeLessThan(1)
+  })
+})
+
+describe('a new book waiting', () => {
+  const waiting = item('c1:0', 'novel', { shelved: false })
+
+  it('waits above the shelf, not on it, with two choices', () => {
+    const { container } = render(
+      <BookcasePage items={[waiting]} {...handlers()} />,
+    )
+    expect(container.querySelector('.book')).toBeNull()
+    expect(container.querySelectorAll('.book-waiting button')).toHaveLength(2)
+  })
+
+  it('keep sends it to the shelf; read opens it and keeps nothing', () => {
+    const spies = handlers()
+    const { container } = render(<BookcasePage items={[waiting]} {...spies} />)
+    const [keep, read] = container.querySelectorAll('.book-waiting button')
+    fireEvent.click(read)
+    expect(spies.onRead).toHaveBeenCalledWith(waiting)
+    expect(spies.onKeep).not.toHaveBeenCalled()
+    fireEvent.click(keep)
+    expect(spies.onKeep).toHaveBeenCalledWith('c1:0', expect.any(Number))
   })
 })
 

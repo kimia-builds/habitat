@@ -36,6 +36,7 @@ import {
   bookcaseItems,
   donateBook,
   faceBook,
+  keepBook,
   placeBook,
   pruneBookcaseLayout,
   pruneDonatedBooks,
@@ -757,6 +758,20 @@ function AppBody({ data, setData }) {
         data.completions,
         publicationId,
         facing,
+      ),
+    })
+  }
+
+  // Keeping a waiting book (T5.7): it moves onto the shelf.
+  function handleBookKeep(publicationId, x) {
+    save({
+      ...data,
+      bookcaseLayout: keepBook(
+        data.bookcaseLayout,
+        played,
+        publicationId,
+        x,
+        data.donatedBooks,
       ),
     })
   }
@@ -2063,6 +2078,7 @@ function AppBody({ data, setData }) {
               data.donatedBooks,
             )}
             onDonate={handleBookDonate}
+            onKeep={handleBookKeep}
             onMove={handleBookMove}
             onFace={handleBookFace}
             onRead={setReadingItem}

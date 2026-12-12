@@ -570,6 +570,16 @@ const DECK = {
     en: 'the bookshelf',
     fa: 'قفسهٔ کتاب',
   },
+  'bookcase.keep': {
+    note: 'Button on a new book waiting above the shelf: put it on the shelf.',
+    en: 'keep',
+    fa: '',
+  },
+  'bookcase.readNew': {
+    note: 'Button on a new book waiting above the shelf: open it to read.',
+    en: 'read',
+    fa: '',
+  },
   'bookcase.donate': {
     note: 'The soil below the bookshelf while a book is dragged: give it away.',
     en: 'donate',

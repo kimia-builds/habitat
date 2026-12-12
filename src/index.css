@@ -2668,6 +2668,12 @@ body {
   --book-lit: transparent;
 }
 
+/* A new book waiting above the shelf glows in its own colour. */
+.book-waiting-figure {
+  display: flex;
+  filter: drop-shadow(0 0 var(--glow-lifted) var(--book-lit));
+}
+
 /* Picking a book up and putting it down (T5.7, 2026-12-12) moves like a
    habit tile (.habit-row--dragging): it floats after the hand on the same
    easing, sits a touch larger and lit with a shadow under it, glides into

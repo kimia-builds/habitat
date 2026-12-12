@@ -2365,6 +2365,10 @@ describe('read now / read later + the spread popup (T3.5)', () => {
       ),
     )
     const shelfPage = screen.getByRole('group', { name: 'the bookshelf' })
+    // The new book waits above the shelf until it is kept (T5.7).
+    expect(within(shelfPage).queryByRole('button')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'keep' }))
+    expect(screen.queryByRole('button', { name: 'keep' })).toBeNull()
     const book = within(shelfPage).getByRole('button', { name: 'a magazine' })
 
     // …where a click turns the book face-out — and that is REMEMBERED

@@ -17,11 +17,10 @@
 //   - facing is 'spine' or 'front'. Kimia's call: the view is
 //     remembered per book, exactly like its position.
 //
-// A book with NO entry sits in its default slot (defaultSlot below),
-// facing 'spine' — an entry is written only once Kimia moves or turns
-// that book, so the map stays tiny. Entries are always COMPLETE
-// ({x, y, facing}): turning a book freezes its current position with
-// it, so a turned book never slides when another book vanishes.
+// A book with NO entry is WAITING (T5.7, 2026-12-12): it has dropped but
+// has not been kept, so it sits above the bookshelf rather than on it.
+// Keeping it (keepBook) writes its entry. Entries are always COMPLETE
+// ({x, y, facing}), so a book never slides when another book vanishes.
 //
 // Everything is derived from completion history + the map (the
 // always-derived principle, same as the meters and flora): undoing the
@@ -38,6 +37,7 @@
 // the spread popup and not a byte of that ever reaches this file.
 
 import { readingItemsFrom } from './arrivals.js'
+import { bookHeight, bookSize } from './bookSize.js'
 
 // The two ways a book can stand. 'spine' is the absence of an entry's
 // facing, never a missing field — stored entries are always complete.
@@ -49,6 +49,12 @@ export const BOOK_FACING = ['spine', 'front']
 // top plank left to right, then the next down — 8 per plank.
 export const SHELF_BASELINES = [1 / 3, 2 / 3, 0.99]
 export const SLOTS_PER_ROW = 8
+// The shelf drawing's width in its own units (the world canvas), how far
+// its lines stop short of each side, and the hair left between two books
+// so their edges just meet.
+export const SHELF_WIDTH = 1000
+export const SHELF_INSET = 10
+export const BOOK_GAP = 1.5
 
 const DEFAULT_CAPACITY = SHELF_BASELINES.length * SLOTS_PER_ROW
 
@@ -121,6 +127,74 @@ export function snapPlace(point, width, others, { inset = 0, gap = 0 } = {}) {
   return { x: clampUnit(point.x), y: shelves[0] }
 }
 
+// A book's drawn width, as a fraction of the shelf.
+function widthOf(book) {
+  return (
+    bookSize(book.type, book.facing, bookHeight(book.id)).width / SHELF_WIDTH
+  )
+}
+
+// Where one book ({id, type, facing}) comes to rest when let go at
+// `point`, among the other books on the shelf ({id, type, facing, x, y}).
+export function seatFor(shelved, book, point) {
+  const others = shelved
+    .filter((other) => other.id !== book.id)
+    .map((other) => ({ x: other.x, y: other.y, width: widthOf(other) }))
+  return snapPlace(point, widthOf(book), others, {
+    inset: SHELF_INSET / SHELF_WIDTH,
+    gap: BOOK_GAP / SHELF_WIDTH,
+  })
+}
+
+// Stand every book on a shelf, snug: the one-time tidy of books that
+// were here before snapping (storage v15). Each starts from where it was
+// and snaps in turn, left to right, shelf by shelf. Returns a NEW map.
+export function settleShelf(layout, completions, donated = []) {
+  const shelfOf = (y) =>
+    SHELF_BASELINES.reduce(
+      (best, line, row) =>
+        Math.abs(line - y) < Math.abs(SHELF_BASELINES[best] - y) ? row : best,
+      0,
+    )
+  const gone = new Set(donated)
+  const books = readingItemsFrom(completions)
+    .map((item, index) => ({
+      id: item.id,
+      type: item.type,
+      facing: 'spine',
+      ...defaultSlot(index),
+      ...layout[item.id],
+    }))
+    .filter((book) => !gone.has(book.id))
+    .sort((a, b) => shelfOf(a.y) - shelfOf(b.y) || a.x - b.x)
+  const settled = []
+  const next = { ...layout }
+  for (const book of books) {
+    const seat = seatFor(settled, book, book)
+    settled.push({ ...book, ...seat })
+    next[book.id] = { ...seat, facing: book.facing }
+  }
+  return next
+}
+
+// Keep a waiting book: it takes the free space nearest the top of the
+// shelf, `x` across (where it was waiting). Returns a NEW map.
+export function keepBook(layout, completions, publicationId, x, donated = []) {
+  findPublication(completions, publicationId)
+  if (layout[publicationId]) {
+    throw new Error('This book is already on the shelf.')
+  }
+  if (!Number.isFinite(x)) {
+    throw new Error('Keeping a book needs where it was waiting.')
+  }
+  const books = bookcaseItems(completions, layout, donated)
+  const book = books.find((item) => item.id === publicationId)
+  if (!book) throw new Error('This book has been donated.')
+  const shelved = books.filter((item) => item.shelved)
+  const seat = seatFor(shelved, book, { x: clampUnit(x), y: 0 })
+  return { ...layout, [publicationId]: { ...seat, facing: 'spine' } }
+}
+
 // Every publication on the bookshelf, in arrival order, with its place
 // resolved: the stored place when Kimia has given it one, its default
 // slot otherwise. Layout entries whose publication no longer exists
@@ -134,6 +208,8 @@ export function bookcaseItems(completions, layout, donated = []) {
       x: stored?.x ?? slot.x,
       y: stored?.y ?? slot.y,
       facing: stored?.facing ?? 'spine',
+      // False while it waits above the shelf to be kept.
+      shelved: !!stored,
     }
   })
   // Filtered after the slots are dealt, so giving one book away never

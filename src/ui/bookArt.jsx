@@ -16,7 +16,16 @@
  * =========================================================================== */
 
 import { useId } from 'react'
+import {
+  BOOK_HEIGHTS,
+  SPINE_WIDTHS,
+  bookHeight,
+  bookSize,
+  hashId,
+} from '../game/bookSize.js'
 import { COVER_ART, SPINE_ART } from './bookDesigns.jsx'
+
+export { BOOK_HEIGHTS, SPINE_WIDTHS, bookSize }
 
 // The six charm colours, by their names in tokens.css.
 export const BOOK_COLOURS = [
@@ -27,25 +36,10 @@ export const BOOK_COLOURS = [
   'var(--charm-shield)',
   'var(--charm-key)',
 ]
-export const BOOK_HEIGHTS = [92, 104, 112]
-export const SPINE_WIDTHS = { magazine: 8, novel: 15, dictionary: 27 }
-// A cover's width as a share of its height.
-export const COVER_RATIO = 0.66
-
 const CORNERS = {
   magazine: { spine: 0, front: 0 },
   novel: { spine: 3, front: 5 },
   dictionary: { spine: 10, front: 0 },
-}
-
-// A number from a book's id: the same id always gives the same number.
-function hashId(id) {
-  let h = 2166136261
-  for (const ch of String(id)) {
-    h ^= ch.charCodeAt(0)
-    h = Math.imul(h, 16777619)
-  }
-  return h >>> 0
 }
 
 // The artwork, colour and height one publication keeps for ever.
@@ -54,14 +48,7 @@ export function bookLook(id) {
   return {
     design: h % 6,
     colour: BOOK_COLOURS[(h >>> 8) % 6],
-    height: BOOK_HEIGHTS[(h >>> 16) % 3],
-  }
-}
-
-export function bookSize(type, facing, height) {
-  return {
-    width: facing === 'front' ? height * COVER_RATIO : SPINE_WIDTHS[type],
-    height,
+    height: bookHeight(id),
   }
 }
 

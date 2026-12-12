@@ -424,6 +424,8 @@ tracker. Everything after this is delight, informed by real use.
       - [x] The books update (design-bible §10b) _(done 2026-12-12: new
             books, plain shelf lines, the cover crack replaces the eye)_
       - [x] Books snap like magnets _(done 2026-12-12)_
+      - [x] New books wait above the shelf: keep or read; earlier books
+            tidied into place _(done 2026-12-12; more changes to come)_
       - [ ] Turning a book gently pushes its neighbours and re-snugs them.
       - [ ] The bookcase starts as one row and gains rows as books arrive.
       - [ ] Full shelf: turning a book to face out turns other face-out

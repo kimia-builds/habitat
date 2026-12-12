@@ -3,7 +3,7 @@
 // single key, wrapped in a versioned envelope:
 //
 //   {
-//     schemaVersion: 14,
+//     schemaVersion: 15,
 //     habits:      [...],   // since v2 each carries scheduleHistory
 //                           // and archivedAt — see game/habits.js
 //     completions: [...],   // see game/completions.js — since v3 each
@@ -83,6 +83,7 @@
 // The schemaVersion lets a future Habitat recognise and upgrade old
 // backups — upgradeData below does exactly that for v1.
 
+import { gameCompletions } from '../game/newgame.js'
 import { DEFAULT_LANGUAGE, isLanguage, translate } from '../content/ui.js'
 import {
   DEFAULT_ABODE_SKY,
@@ -92,6 +93,7 @@ import {
 import { validateCompletion } from '../game/completions.js'
 import { DEFAULT_DAY_CUTOFF_HOUR, SYMBOL_COUNT } from '../game/constants.js'
 import {
+  settleShelf,
   validateBookcaseLayout,
   validateDonatedBooks,
 } from '../game/bookcase.js'
@@ -110,7 +112,7 @@ const STORAGE_KEY = 'habitat-data'
 // Exported so tests can assert "the upgrade chain reaches the CURRENT
 // version" rather than hard-coding a number that has to be edited in
 // nine places on every schema bump.
-export const SCHEMA_VERSION = 14
+export const SCHEMA_VERSION = 15
 
 // The world seed: the one random act in the whole drops system —
 // everything after it is a pure function of this string (T3.1's
@@ -153,7 +155,7 @@ export function emptyData() {
 // upgrade moment stands in. Anything malformed is left untouched for
 // validateData to complain about properly.
 function upgradeData(data, now = Date.now()) {
-  return upgradeV13toV14(upgradeToV13(data, now))
+  return upgradeV14toV15(upgradeV13toV14(upgradeToV13(data, now)))
 }
 
 function upgradeToV13(data, now) {
@@ -381,6 +383,34 @@ function upgradeV13toV14(data) {
     ...data,
     schemaVersion: 14,
     donatedBooks: data.donatedBooks ?? [],
+  }
+}
+
+// v14 -> v15 (T5.7): a book with no place in `bookcaseLayout` now means
+// "waiting to be kept". Every book already received was on the shelf, so
+// each is given its place there, snapped snug.
+function upgradeV14toV15(data) {
+  if (typeof data !== 'object' || data === null) return data
+  if (data.schemaVersion !== 14) return data
+  const next = { ...data, schemaVersion: 15 }
+  // Anything malformed is left for validateData to complain about.
+  if (
+    !Array.isArray(data.completions) ||
+    !data.completions.every((c) => Array.isArray(c?.drops)) ||
+    typeof data.bookcaseLayout !== 'object' ||
+    data.bookcaseLayout === null ||
+    Array.isArray(data.bookcaseLayout) ||
+    !Array.isArray(data.donatedBooks)
+  ) {
+    return next
+  }
+  return {
+    ...next,
+    bookcaseLayout: settleShelf(
+      data.bookcaseLayout,
+      gameCompletions(data.completions),
+      data.donatedBooks,
+    ),
   }
 }
 

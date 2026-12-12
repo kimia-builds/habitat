@@ -13,7 +13,10 @@ import {
   SLOTS_PER_ROW,
   validateBookcaseLayout,
   snapPlace,
+  keepBook,
+  settleShelf,
 } from './bookcase.js'
+import { SPINE_WIDTHS } from './bookSize.js'
 
 // A completion carrying the given drops (defaults to one magazine).
 const completion = (
@@ -286,5 +289,38 @@ describe('magnet snapping', () => {
       width: 0.25,
     }))
     expect(snapPlace({ x: 0.5, y: top }, WIDE, full).y).toBe(middle)
+  })
+})
+
+describe('waiting books and the shelf', () => {
+  const drop = { kind: 'reading', readingType: 'novel' }
+  const completions = [completion('c1', [drop, drop, drop])]
+  const ids = ['c1:0', 'c1:1', 'c1:2']
+  const spine = SPINE_WIDTHS.novel / 1000
+
+  it('a book waits until kept', () => {
+    expect(bookcaseItems(completions, {}).map((b) => b.shelved)).toEqual([
+      false,
+      false,
+      false,
+    ])
+  })
+
+  it('keeping takes the top shelf, snug beside the books already there', () => {
+    const one = keepBook({}, completions, 'c1:0', 0)
+    const two = keepBook(one, completions, 'c1:1', 0)
+    expect(two['c1:1'].y).toBe(SHELF_BASELINES[0])
+    expect(two['c1:1'].x - two['c1:0'].x).toBeCloseTo(spine + 0.0015)
+    expect(() => keepBook(two, completions, 'c1:1', 0)).toThrow()
+  })
+
+  it('tidying shelves every book snug, keeping the way it faces', () => {
+    const layout = { 'c1:2': { x: 0.9, y: 0.5, facing: 'front' } }
+    const tidy = settleShelf(layout, completions, ['c1:1'])
+    expect(Object.keys(tidy).sort()).toEqual([ids[0], ids[2]])
+    for (const place of Object.values(tidy)) {
+      expect(SHELF_BASELINES).toContain(place.y)
+    }
+    expect(tidy['c1:2'].facing).toBe('front')
   })
 })
