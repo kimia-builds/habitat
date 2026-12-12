@@ -2662,6 +2662,8 @@ body {
 .book {
   cursor: grab;
   outline: none;
+  /* Each face-out book names its own glow (bookArt.jsx). */
+  --lift-glow: none;
 }
 
 .book-edge {
@@ -2678,7 +2680,7 @@ body {
 }
 
 /* The right side of a face-out cover opens the book: pointing at it lifts
-   the cover a crack to show the pages (Kimia, option C, 2026-12-12). */
+   the cover a crack to show the pages, with a glow (Kimia, option C, 2026-12-12). */
 .book-read-zone {
   cursor: pointer;
   outline: none;
@@ -2696,6 +2698,10 @@ body {
 
 .book:has(.book-read-zone:hover, .book-read-zone:focus-visible) .book-leaf {
   transform: scaleX(0.84) skewY(-3deg);
+}
+
+.book:has(.book-read-zone:hover, .book-read-zone:focus-visible) .book-cover {
+  filter: var(--lift-glow);
 }
 
 .book:has(.book-read-zone:hover, .book-read-zone:focus-visible) .book-pages {

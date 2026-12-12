@@ -130,33 +130,51 @@ export function Book({ type, facing, id }) {
       style={{ color: colour }}
     >
       {front && (
-        // The pages, seen only when the cover lifts.
-        <g className="book-pages">
+        // The light the lifted cover throws to its right.
+        <filter
+          id={`${clip}-glow`}
+          x="-50%"
+          y="-50%"
+          width="200%"
+          height="200%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feDropShadow dx="5" dy="0" stdDeviation="7" floodColor={colour} />
+        </filter>
+      )}
+      <g
+        className="book-cover"
+        style={front ? { '--lift-glow': `url(#${clip}-glow)` } : undefined}
+      >
+        {front && (
+          // The pages, seen only when the cover lifts.
+          <g className="book-pages">
+            <rect {...frame} fill="var(--bg)" />
+            <rect {...frame} fill="var(--text)" fillOpacity="0.12" />
+            <path
+              d={`M${w - 6} 6V${h - 6}M${w - 3} 8V${h - 8}`}
+              stroke="currentColor"
+            />
+          </g>
+        )}
+        <g className="book-leaf">
+          {/* Opaque underneath, so a book behind never shows through. */}
           <rect {...frame} fill="var(--bg)" />
-          <rect {...frame} fill="currentColor" fillOpacity="0.3" />
-          <path
-            d={`M${w - 6} 6V${h - 6}M${w - 3} 8V${h - 8}`}
+          <rect {...frame} fill="currentColor" fillOpacity="0.14" />
+          <clipPath id={clip}>
+            <rect {...frame} height={clipHeight} />
+          </clipPath>
+          <g clipPath={`url(#${clip})`}>
+            <g transform={artTransform(type, front, design, w, h)}>{art}</g>
+          </g>
+          {structure(type, front, w, h)}
+          <rect
+            className="book-edge"
+            {...frame}
+            fill="none"
             stroke="currentColor"
           />
         </g>
-      )}
-      <g className="book-leaf">
-        {/* Opaque underneath, so a book behind never shows through. */}
-        <rect {...frame} fill="var(--bg)" />
-        <rect {...frame} fill="currentColor" fillOpacity="0.14" />
-        <clipPath id={clip}>
-          <rect {...frame} height={clipHeight} />
-        </clipPath>
-        <g clipPath={`url(#${clip})`}>
-          <g transform={artTransform(type, front, design, w, h)}>{art}</g>
-        </g>
-        {structure(type, front, w, h)}
-        <rect
-          className="book-edge"
-          {...frame}
-          fill="none"
-          stroke="currentColor"
-        />
       </g>
     </g>
   )

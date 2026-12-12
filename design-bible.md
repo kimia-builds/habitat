@@ -1072,7 +1072,7 @@ is **independent of the reading pool** (Kimia 2026-10-08): the texts inside
 are a separate pool of 126 (spec §5 Stream 2), not one per cover.
 
 **Form, colour and light** are set out under "The C1 look" below (the
-"books update", built 2026-12-12). No glow. The same front cover arrives in
+"books update", built 2026-12-12). No resting glow. The same front cover arrives in
 the drop popups: small on the arrival shelf, large on the first-time reveal
 (`src/ui/BookFigure.jsx`). Drawn in `src/ui/bookArt.jsx`, artwork in
 `src/ui/bookDesigns.jsx`.
@@ -1121,7 +1121,7 @@ art cannot be relied on for that.
   about type. Cover width is 0.66 of height.
 - **Colour:** the six charm colours (`src/tokens.css`), any type any colour.
   Body at 14% fill with a 1.5 edge in the full colour; art is solid.
-- **Glow:** none. Publications lose their glow everywhere, drop popups
+- **Glow:** none at rest (the lifting cover glows, see "Reading"). Publications lose their glow everywhere, drop popups
   included (Kimia, 2026-12-12).
 - **Rejected:** ribbons, a folded paper corner, thumb notches ("cratering")
   on dictionaries.
@@ -1146,7 +1146,7 @@ separately.
   design" above; colour and height stay open to every type.
 - **Reading (Kimia, 2026-12-12, option C of five played):** no eye. On a
   face-out cover, pointing at the right 30% lifts the cover a crack to show
-  pages, and a click there reads; a click on the left 70% turns the book
+  pages, with a glow in the book's colour thrown to its right, and a click there reads; a click on the left 70% turns the book
   back to its spine.
 
 ### 11. Environment assets
