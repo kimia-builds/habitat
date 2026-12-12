@@ -280,7 +280,9 @@ different sizes and colours, and the arithmetic is exact.
   pad-edge strip with soft thorns, pataya's three ray-petals on a stalk,
   kiyajong-ha's berries with a skin, dalat's outer edge with the hole
   filled. Unif's spawn is three tiny unifs; zecht's biomes are flecks of
-  its curls and dots. Size is still undecided.
+  its curls and dots. **Size (Kimia, 2026-12-12):** the longest side is 2.5
+  times a small flora's height. The four colours above are being redone as
+  pastels to match the flora.
   **Its copy (written by Kimia).** The first time one is found, the line
   is "[flora species name] has yielded …", then thereafter "you found a
   tendril" / "you found a peace branch". Which plant yields which is
@@ -879,7 +881,7 @@ finer and closer to the friends' detail. Built 2026-12-12:
 - A find no longer rolls a size. Flora already gathered as large become
   small.
 - **Mother trees are untouched**: they stay super-sized on the Map and
-  never stood in the Abode. Keepsake size is still undecided.
+  never stood in the Abode. Keepsake size: 2.5 times a small flora (§9a).
 
 **What refining six friends taught about her eye** (session of
 2026-11-16: hamdi bulo, liwi bi-jiji, chitu, woigolp, rassatt). These

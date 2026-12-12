@@ -16,6 +16,7 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia, judged on the workbench): a keepsake's longest side is 2.5 times a small flora's height. Keepsakes stay a flat shape with a glow; their four colours move to pastels like the flora's, still reds, pinks and oranges (hexes to be picked).
 - 2026-12-12 (Kimia, v1 scope): (1) the book texts still unwritten and
   all remaining Farsi (in-book translations and the last interface
   lines) are outside v1; (2) in v1 party mode turns every object, flora

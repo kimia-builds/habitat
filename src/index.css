@@ -3892,22 +3892,19 @@ body {
   color: var(--text-quiet);
 }
 
-/* TEMPORARY (T5.3l): the keepsake-size shelf. Plant and keepsake share one
-   ground line, so their heights can be read against each other. */
+/* TEMPORARY (T5.3l): the keepsake-colour shelf. */
 .keepsake-shelf {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: center;
-  gap: var(--space-5);
+  gap: var(--space-4);
   list-style: none;
   padding: 0;
 }
 
-.keepsake-pair {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-2);
+.keepsake-option {
+  margin-bottom: var(--space-5);
 }
 
 /* TEMPORARY (T5.3, 2026-07-24): the texture-library swatches — the §8

@@ -295,7 +295,8 @@ tracker. Everything after this is delight, informed by real use.
             - [x] **Arrival logic** _(done 2026-12-12 — new-plant and mother
                   tree messages, keepsakes drop. See history.md)_
             - [ ] The Map pictures and mother tree marker.
-            - [ ] A keepsake size, by eye.
+            - [x] **A keepsake size, by eye** _(done 2026-12-12 — 2.5×)_
+            - [ ] Pastel keepsake colours (options on the workbench).
       - [ ] **T5.3m The 48 curiosities** _(opened 2026-10-09 on Kimia's call —
             AFTER T5.3l)_ — the 48-item Market pool (3 per region) mostly
             **recycles things already drawn or about to be**: charms, smoke,

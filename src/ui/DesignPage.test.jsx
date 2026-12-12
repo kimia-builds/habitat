@@ -8,7 +8,7 @@
 // filter textures and the abode sky — and the last test guards the
 // emptying itself, by failing if a settled family creeps back on.
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import DesignPage from './DesignPage.jsx'
 import { TEXTURES } from './textures.jsx'
@@ -64,8 +64,8 @@ describe('DesignPage workbench', () => {
       [
         ...waiting.map((f) => `textures — ${f}`),
         'curiosities',
-        // opened 2026-12-12: the size of the sixteen keepsakes, by eye
-        'keepsake size',
+        // opened 2026-12-12: pastel colours for the keepsakes
+        'keepsake colours',
         // opened 2026-11-15: cleaned friends beside shaded pastel flora
         'friends and flora, one recipe',
       ].sort(),
@@ -110,20 +110,16 @@ describe('DesignPage workbench', () => {
     expect(container.querySelector('#curio-pores-sunken')).not.toBeNull()
   })
 
-  it('stands all sixteen keepsakes beside their plants and grows them together', () => {
+  it('shows all sixteen keepsakes in each colour option', () => {
     render(<DesignPage onBack={vi.fn()} />)
-    const shelf = screen.getByLabelText('keepsake size')
-    const widths = () =>
-      [...shelf.querySelectorAll('svg.keepsake')].map((svg) =>
-        Number.parseFloat(svg.getAttribute('width')),
-      )
-    const before = widths()
-    expect(before).toHaveLength(16)
-    expect(shelf.querySelectorAll('svg.flora:not(.keepsake)')).toHaveLength(16)
-    fireEvent.change(shelf.querySelector('input[type="range"]'), {
-      target: { value: '2' },
-    })
-    widths().forEach((w, i) => expect(w).toBeCloseTo(before[i] * 2, 3))
+    const shelf = screen.getByLabelText('keepsake colours')
+    const options = [...shelf.querySelectorAll('.keepsake-option')]
+    expect(options).toHaveLength(3)
+    for (const option of options) {
+      const drawn = [...option.querySelectorAll('svg.keepsake')]
+      expect(drawn).toHaveLength(16)
+      expect(new Set(drawn.map((svg) => svg.style.color)).size).toBe(4)
+    }
   })
 
   it('leads back to the habits', () => {

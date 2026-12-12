@@ -88,6 +88,11 @@ export function landmarkHeight(base) {
   return LANDMARK_SCALE * base
 }
 
+// A KEEPSAKE (Kimia, 2026-12-12, judged on the workbench): its LONGEST side is
+// two and a half times a small flora's height, on every screen. Longest side,
+// so that a wide one cannot sprawl.
+export const KEEPSAKE_TIMES_FLORA = 2.5
+
 // The classes a find may be dealt: one, since 2026-12-12.
 export const FLORA_SIZE_CLASSES = ['small']
 

@@ -1,9 +1,11 @@
-import { describe, test, expect } from 'vitest'
+import { keepsakeBox } from './Keepsake.jsx'
+import { describe, test, expect, it } from 'vitest'
 import {
   FLORA_CANON,
   FLORA_SIZE_CLASSES,
   floraScale,
   floraHeight,
+  KEEPSAKE_TIMES_FLORA,
   floraWidth,
   LANDMARK_SCALE,
   landmarkHeight,
@@ -196,6 +198,18 @@ describe('the four silhouettes', () => {
       expect(s.viewBox.h).toBeGreaterThan(0)
       expect(typeof s.d).toBe('string')
       expect(s.d.length).toBeGreaterThan(100)
+    }
+  })
+})
+
+describe('the keepsakes', () => {
+  it('stand with their longest side a fixed multiple of a small flora', () => {
+    for (let region = 0; region < 16; region += 1) {
+      const { width, height } = keepsakeBox(region, 100)
+      expect(Math.max(width, height)).toBeCloseTo(
+        floraHeight('small', 100) * KEEPSAKE_TIMES_FLORA,
+        6,
+      )
     }
   })
 })

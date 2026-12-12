@@ -4,7 +4,7 @@
 // dealt from the save's seed (keepsakeColours.js).
 
 import { randomUnit } from '../game/drops.js'
-import { floraHeight } from './floraCanon.js'
+import { floraHeight, KEEPSAKE_TIMES_FLORA } from './floraCanon.js'
 import { FLORA_PARTY_DARK } from './floraColours.js'
 import { KEEPSAKE_COLOURS } from './keepsakeColours.js'
 import { KEEPSAKE_SHAPES } from './keepsakeShapes.js'
@@ -16,11 +16,10 @@ export function keepsakeColour(findId, worldSeed) {
   return KEEPSAKE_COLOURS[Math.floor(roll * KEEPSAKE_COLOURS.length)].hex
 }
 
-// A keepsake's size is not decided yet: for now its LONGEST side matches the
-// height of a small flora (Kimia, 2026-12-12), so a wide one cannot sprawl.
+// Its longest side is KEEPSAKE_TIMES_FLORA times a small flora's height.
 export function keepsakeBox(region, base) {
   const { w, h } = KEEPSAKE_SHAPES[region].viewBox
-  const longest = floraHeight('small', base)
+  const longest = floraHeight('small', base) * KEEPSAKE_TIMES_FLORA
   const scale = longest / Math.max(w, h)
   return { width: w * scale, height: h * scale }
 }
@@ -34,10 +33,11 @@ function Keepsake({
   idPrefix = '',
   className = '',
   dark = false,
+  colour, // the workbench's colour options only; the game deals its own
   ...rest
 }) {
   const { viewBox, d } = KEEPSAKE_SHAPES[region]
-  const hex = keepsakeColour(findId, worldSeed)
+  const hex = colour ?? keepsakeColour(findId, worldSeed)
   const paint = dark ? FLORA_PARTY_DARK : hex
   const box = keepsakeBox(region, base)
   const id = `keepsake-${idPrefix}${region}`

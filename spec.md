@@ -284,8 +284,8 @@ opening its own growing world:
   region order. The mother tree shows 300px tall in its message.
   Keepsakes drop once per 88 expedition steps (provisional), only from
   trees already found, usually the local one; colour is dealt from four.
-  A keepsake is gathered or composted like a flora and, until its size is
-  decided, its longest side matches a small flora's height. Its first
+  A keepsake is gathered or composted like a flora; its longest side is
+  2.5 times a small flora's height (Kimia, 2026-12-12). Its first
   arrival per plant reads "[plant] has yielded …", later ones "you found
   …". All of these are stored drops, so **undo takes them back**.
 
