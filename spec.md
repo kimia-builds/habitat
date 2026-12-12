@@ -595,6 +595,8 @@ region discovery expands what the Market can offer.
   design-notes §13e. **The phone's canvas is a different size and is
   deliberately not decided yet** — M8 settles it by eye on a real phone
   (§the phone, below); nothing may invent one meanwhile.
+  **The Guest Book's frame is the same width (2026-12-12),** and the words
+  under each species heading run across all of it; it keeps its own height.
 - **Abode** (via the rail): open ground under sky (T4.3). **Since T5.4
   (2026-08-21) the ground is one opaque nebula sky filling the whole
   canvas** — no soil, no horizon line — with everything standing cleanly

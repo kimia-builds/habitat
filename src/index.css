@@ -699,7 +699,9 @@ body {
    (and starts scrolling), the CANVAS never does. --world-canvas-margin holds
    the left rail's fixed column clear at both sides so the scene never slides
    underneath it. */
-/* All four gameplay pages, since 2026-08-21. */
+/* All four gameplay pages, since 2026-08-21, and the Guest Book with them
+   (Kimia's call): its frame is as wide as the Abode's. */
+.guestbook,
 .abode,
 .map-page,
 .bookcase-page,
@@ -1003,7 +1005,6 @@ body {
   color: var(--text);
   font-size: 0.9rem;
   line-height: 1.5;
-  max-width: 24rem;
 }
 
 .guestbook-list {

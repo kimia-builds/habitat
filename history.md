@@ -20,6 +20,8 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   counts, day fulfilled at N; extras kept).
 - 2026-07-12: habit list manually re-orderable (persists) and
   filterable by symbols (temporary, resets each visit).
+- 2026-12-12: **The Guest Book is as wide as the Abode** (Kimia; the frame
+  was too small and the words under each heading crowded to the left).
 - 2026-12-12: **Giving things back is a drag, below the frame** (Kimia,
   after playing a sketch; designed, not built). Flora are abundant and worth
   little, so select, deselect and the words under a held item go. Drag to
