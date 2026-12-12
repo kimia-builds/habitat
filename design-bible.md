@@ -1116,6 +1116,25 @@ versions of in-game objects, evenly simplified, a stylistic choice only.
 All of it is Kimia-made, never AI-generated (the standing content rule,
 CLAUDE.md). The cover is not canonically tied to the text inside.
 
+**C1 reading material, general (Kimia, 2026-12-12) — chosen, not built
+yet.** The next look for publications, brought in line with the cleaner
+lines of the habit sections. Everything above still describes what the app
+draws today. Reference sheet: `design/reading-material-c1.svg`.
+
+- **Shapes:** clean rounded rectangles, no wobble, beads or masthead band.
+  Covers have corner radius 5, spines 3. One **spine fold** line: 8 units in
+  from a cover's left edge, or 10 up from a spine's foot.
+- **Sizes (width x height):** covers 58x92, 66x104, 72x112; spines 13x92,
+  15x104, 19x112. **Any reading material can be any of the three sizes**,
+  so size no longer says which type it is.
+- **Colour:** the six charm colours (`src/tokens.css`). Body is that colour
+  at 14% fill with a 1.5 edge and fold in the full colour; cover art is
+  solid. Colour is not tied to type.
+- **Glow:** the sheet shows none. Not yet decided for the real app.
+- **Cover art on the sheet** (spine echo in brackets): a picture block over
+  two text lines (small block); an arch (dot); three horizontal bands (two
+  short lines). How the three types are told apart is still open.
+
 ### 11. Environment assets
 
 #### 11a. Sky

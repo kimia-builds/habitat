@@ -20,6 +20,9 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   counts, day fulfilled at N; extras kept).
 - 2026-07-12: habit list manually re-orderable (persists) and
   filterable by symbols (temporary, resets each visit).
+- 2026-12-12: **C1 is the chosen look for reading material** (Kimia, picked
+  off sketches; not built yet): habit-tile style with a spine fold, the six
+  charm colours, three sizes open to any type. design-bible §10b.
 - 2026-11-16: The cleaned chitu is good enough for now (Kimia). After
   the outline, shading and eye passes she stopped iterating: accepted as
   it stands on the workbench, not declared finished. It can be reopened
