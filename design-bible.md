@@ -225,10 +225,9 @@ silhouette, no shadow. Each family adds only what makes it itself.
 
 #### 9a. Flora
 
-**SUPERSEDED IN PART (2026-11-15) — read §9d with this section.** The
-flora's look (a neon outline over a faint fill) and its six neon colours
-are replaced by decisions in §9d that are not built yet. Everything below still describes what the game draws today, and the
-shapes, species, regions, landmarks and keepsakes are unchanged.
+**The look was changed on 2026-12-12** (six soft pastels, solid, no
+outline), as described below. §9d holds the fuller recipe; its painted
+interior for flora is parked for v2.
 
 **Form.** No stems or trunks. Reads like a floating lily pad, sunflower
 head, or seaweed, not an Earth plant. Growth radiates from a central
@@ -329,33 +328,22 @@ the names come from her.
 Abode scale, `LANDMARK_SCALE` in `floraCanon.js`, deliberately outside
 `FLORA_CANON` so a find can never be dealt one. See §9c's canon rule.
 
-**The six colours (Kimia, 2026-08-19, T5.3g; REPLACED 2026-10-08, T5.3k).**
-Bioluminescent: neon, electric, luminous. Chosen by eye off the design
-workbench, in `src/ui/floraColours.js` once built. **Since 2026-10-08 the
-flora wear these six, and none of the four colours before them survive**
-(emerald, leaf, sky and azure were judged too tame — "none of them have
-enough pop"):
+**The six colours (Kimia, 2026-12-12).** Soft pastels from green to blue,
+made with the friends' formula (saturation 55, lift 40) and held in
+`src/ui/floraColours.js`:
 
-| hex | what it is |
+| hex | hue |
 |---|---|
-| `#00ff00` | pure electric green |
-| `#50f7d0` | mint-aquamarine |
-| `#00ffff` | pure cyan |
-| `#73c0f7` | pale ice blue |
-| `#0ab9ee` | bright sky blue |
-| `#0080ff` | electric cobalt |
+| `#94e094` | 120 |
+| `#94e0b8` | 148 |
+| `#94e0d3` | 170 |
+| `#94d6e0` | 188 |
+| `#94bfe0` | 206 |
+| `#94a8e0` | 224 |
 
-The six are **not yet named** (Kimia names things; the old four were
-named by her picks). They run from green to blue with no fixed split —
-**two greens-ish, four blues-ish; she explicitly dropped the "three and
-three" target.** The count is set by the arithmetic: with textures gone a
-colour IS the whole fill, and 4 shapes × 6 colours makes the
-collectible total 24 today. The colours are rich and vivid where the friend
-pastels are soft (`friendColours.js`), which is also the other half of the
-friend/flora boundary. They came from four rounds on the workbench (a
-sweep of the range, finer cobalt / turquoise / aquamarine steps, and
-eleven hexes of her own), narrowed to a shortlist of eleven and then to
-these six.
+They are **not yet named** (Kimia names things). She picked them from three
+options on a sheet: soft outline, soft solid and deeper solid. The middle
+blues sit near the friends' teal and baby blue, which she saw and accepted.
 
 **ALL SIX COLOURS ARE EQUALLY COMMON (Kimia, 2026-10-08)** — as the four
 shapes are. A find's colour is rolled evenly from the six, so every
@@ -363,21 +351,11 @@ colour turns up one time in six. Because the deal is made from the save's
 seed, **every flora already gathered is re-dealt: some change colour.**
 Shapes and sizes do not move (they are separate rolls). Accepted.
 
-**A FLORA IS A PLAIN FILL, NOT A TEXTURE (Kimia, 2026-10-08, T5.3k).**
-The hair textures are retired from the flora. This reverses the
-2026-08-19 "a fill is a texture worn in a colour" rule and everything
-built on it: hair modes, the dense hair field cut from the middle, one fur
-at one size (all in history.md for the story). A flora is now drawn like a
-**frontier region on the Map**: a light fill and a stronger outline, both
-in the flora's own colour (about 16% fill and 85% outline), with one
-change she made on the spot — **the fill is OPAQUE.** Where a region on
-the Map lets the sky show through, a flora must not: **no star of the
-nebula behind may show through a flora's body.** The body is therefore the
-flora's near-black ground with the colour laid over it at about 16%,
-never a see-through tint. The outline's on-screen thickness is the same
-on every shape and both sizes (the four traces are different sizes, so
-the stroke is scaled to the drawing). The textures themselves stay in the
-library (§8) and on the workbench; only the flora stop wearing them.
+**A FLORA IS ONE SOLID SHAPE (Kimia, 2026-12-12).** One flat fill in the
+flora's own pastel, no outline and no texture, glowing in the same colour.
+The fill is opaque: **no star of the nebula behind may show through a
+flora's body.** (Keepsakes still wear the earlier outline recipe until
+T5.3p p8 decides.) The textures stay in the library (§8).
 
 **Leaves.** A species may have leaves or not. Leaf shape is **consistent
 within** a species and can vary **wildly between** species — with only
@@ -750,7 +728,7 @@ friends' way of painting, and keep their own shapes.
 3. **A pastel**, made from those greys by the friends' one formula
    (`friendPalettes.paletteForTone`: a hue, a saturation and a lift).
    Flora are pastels now too; the six neons of §9a are retired with the
-   outline. The six flora pastels are not chosen yet. Hue still keeps
+   outline. The six flora pastels were chosen on 2026-12-12 (§9a). Hue still keeps
    the families apart: greens and blues stay the flora's.
 4. **A glow** in the thing's own colour: the silhouette, blurred, inside
    the drawing. On the workbench both families wear exactly this and no
@@ -968,7 +946,7 @@ comment):
 - The flora's **edges are cleaner than the friends'**, and she prefers
   the friends' "messier, muddier" look. Roughening the flora edges was
   offered and not yet tried.
-- The six flora pastels; whether keepsakes take the same recipe and a
+- Whether keepsakes take the same recipe and a
   pastel of their own reds and pinks.
 - Whether curiosities and books are later pulled toward this recipe.
   She has said only that books feel furthest from the world.
@@ -1188,7 +1166,7 @@ than flora is what makes the family buildable at all — see §9a.
 | Family              | Count | Assets per unit                                        |
 | ------------------- | ----- | ------------------------------------------------------ |
 | Flora — silhouettes | 16    | 4 drawn, 12 new; one drawing each; 96 collectibles = 16 × 6 colours  |
-| Flora — colours     | 6     | green to blue, no fixed split; a plain fill, no drawing or texture of their own (becomes six pastels over a painted interior, §9d) |
+| Flora — colours     | 6     | six soft pastels, green to blue; one solid shape, no outline (painted interiors parked for v2, §9d) |
 | Flora — paintings   | 16    | one grey interior per silhouette (§9d); 2 made, 14 to go |
 | Flora — landmark    | 16    | each species' one mother tree, super-sized; body + Map marker |
 | Flora — keepsake    | 16    | one variety per region; its own drop, extra to the flora finds |

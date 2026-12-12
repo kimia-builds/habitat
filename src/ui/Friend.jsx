@@ -53,9 +53,6 @@ import { friendArt, friendBox } from './tracedFriends.js'
  *              on one page sharing an id would have one silently borrow the
  *              other's glow filter, so every caller passes something that says
  *              where on the page this one is.
- * `glow`       a colour to glow in INSTEAD of the friend's own. Left out,
- *              a friend glows its own body colour everywhere; only the
- *              Abode passes one (black, Kimia 2026-11-12).
  * `className`  extra classes for the wrapper — the signature category
  *              animation arrives this way in the moments allowed to play it.
  */
@@ -66,7 +63,6 @@ function Friend({
   base,
   unit = 'rem',
   idPrefix = '',
-  glow,
   className = '',
 }) {
   const key = FRIEND_CATEGORIES[category]?.key
@@ -78,11 +74,10 @@ function Friend({
 
   const { Body, BodyDefs, Eyes, EyeDefs, frame } = art
   const colour = individualColour(key, individual, worldSeed)
-  // The drawing's greys re-painted in this individual's colour.
-  const ownPalette = art.paint(colour)
-  // The aura is painted inside the drawing from `palette.glow`, and the CSS
-  // drop-shadow reads the same colour, so one override recolours both.
-  const palette = glow ? { ...ownPalette, glow } : ownPalette
+  // The drawing's greys re-painted in this individual's colour. The aura is
+  // painted inside the drawing from `palette.glow`, and the CSS drop-shadow
+  // reads the same colour.
+  const palette = art.paint(colour)
   const prefix = `${idPrefix}${key}-${individual}-`
   const box = `${frame.x} ${frame.y} ${frame.w} ${frame.h}`
 

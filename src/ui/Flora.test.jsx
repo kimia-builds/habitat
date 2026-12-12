@@ -39,35 +39,18 @@ describe('a flora drawn for real', () => {
     )
   })
 
-  it('is a plain fill in its own colour over an opaque dark ground', () => {
+  it('is one solid shape in its own colour, with no outline', () => {
     const svg = draw('c1')
     const { silhouette, fill } = floraIdentity('c1', SEED, 'n10')
     const paths = [...svg.querySelectorAll('path')]
-    // aura, ground, colour — and no hair, no clip: the textures are gone.
-    expect(paths).toHaveLength(3)
-    expect(svg.querySelector('clipPath')).toBeNull()
+    // aura and body — nothing else.
+    expect(paths).toHaveLength(2)
     for (const p of paths) expect(p.getAttribute('d')).toBe(silhouette.d)
-    const [, ground, body] = paths
-    // The ground is solid, so no star of the sky shows through the body.
-    expect(ground.getAttribute('fill-opacity')).toBeNull()
-    expect(ground.getAttribute('fill')).not.toBe(fill.hex)
-    // The body is the colour at a light strength with a stronger outline.
+    const body = paths[1]
     expect(body.getAttribute('fill')).toBe(fill.hex)
-    expect(body.getAttribute('stroke')).toBe(fill.hex)
-    expect(Number(body.getAttribute('fill-opacity'))).toBeLessThan(
-      Number(body.getAttribute('stroke-opacity')),
-    )
-  })
-
-  it('keeps its outline the same thickness on screen whatever its size', () => {
-    const small = draw('c1')
-    const body = (svg) => svg.querySelectorAll('path')[2]
-    expect(body(small).getAttribute('vector-effect')).toBe('non-scaling-stroke')
-    // Same fixed width on every flora: the property, not the drawing, scales.
-    const other = draw('c2')
-    expect(body(other).getAttribute('stroke-width')).toBe(
-      body(small).getAttribute('stroke-width'),
-    )
+    // Solid, so no star of the sky shows through.
+    expect(body.getAttribute('fill-opacity')).toBeNull()
+    expect(body.getAttribute('stroke')).toBeNull()
   })
 
   it('glows its own body colour, in the drawing rather than around it', () => {

@@ -923,7 +923,6 @@ function AbodePage({
                       base={SCENE_BASE}
                       unit="px"
                       idPrefix={`party-${friend.completionId}-`}
-                      glow="black"
                     />
                   </span>
                 ))}

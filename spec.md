@@ -251,8 +251,7 @@ opening its own growing world:
   arrives in five steps, in order: (1) a picture or symbol of it appears
   on the newly discovered region of the Map; (2) a **new-flora reveal**
   dialogue; (3) its **shape starts dropping**, in one size (small) and
-  six colours, as every flora does (**decided 2026-11-15, not yet built:
-  the six become pastels — design-bible §9d, plan T5.3p**); (4) about **midway through the region**, a
+  six soft pastels, as every flora does (design-bible §9a); (4) about **midway through the region**, a
   **discovery dialogue** for the region's **mother tree** — the same
   species at super-size, too big to carry — whose **marker is revealed on
   the Map and is permanent** (undoing the very completion that dropped it
@@ -842,12 +841,11 @@ quiet mode and party mode.
   Friends themselves are **not** draggable and their positions are not
   remembered: a **refresh** re-rolls the formation. Nothing about a
   party is stored. **No two friends ever overlap** in the formation, and
-  in the Abode every friend **glows black** instead of its own colour
-  (the glow is unchanged on every other screen).
+  every friend glows its own colour, as on every other screen.
 - **Decided 2026-11-15, not yet built (plan T5.3p p10): party mode goes
   dark.** While party mode is on, every flora is drawn in dark charcoal
   greys — same shape, shading and place — the sky is drained to
-  near-black, and the friends glow their own colour instead of black, so
+  near-black, and the friends keep their own glow, so
   the friends are what the eye finds. Quiet mode looks as it always did;
   nothing is moved and nothing is stored. What the curiosities do in
   party mode is still open.

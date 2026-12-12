@@ -1,17 +1,16 @@
 /*
  * floraColours.js — the flora palette (design-bible §9a)
  * =============================================================================
- * THE SIX COLOURS OF N-Z-D'S FLORA (Kimia, 2026-10-08, T5.3k). The ordinary
- * flora wear **six colours in total**, and a colour is the WHOLE fill now — the
- * hair textures are gone (4 silhouettes × 6 colours = 24 collectible
- * flora). They replace the four of 2026-08-19 (emerald, leaf, sky, azure),
- * which she judged too tame.
+ * THE SIX COLOURS OF N-Z-D'S FLORA (Kimia, 2026-12-12, T5.3p). Six soft
+ * pastels running from green to blue, and a colour is the WHOLE drawing: one
+ * solid shape, no outline (16 silhouettes × 6 colours = 96 collectible flora).
+ * They replace the six neons of 2026-10-08.
  *
- * CHOSEN BY EYE, NOT CALCULATED — the same way the friend palette was. Four
- * rounds of glowing squares on the workbench, down to a shortlist of eleven and
- * then to these six, bioluminescent and neon, running from green to blue with
- * no fixed split. They are not yet NAMED — Kimia names things — so each is
- * known by its hex until she does.
+ * CHOSEN BY EYE, from a sheet of three options. Each was made with the
+ * friends' own formula (friendPalettes.toneAtLightness: hues 120, 148, 170,
+ * 188, 206 and 224, saturation 55, lift 40, lightness 55) and is written down
+ * as the finished hex. They are not yet NAMED — Kimia names things — so each
+ * is known by its hex until she does.
  *
  * A FLORA GLOWS ITS OWN BODY COLOUR (design-bible §3), so each hex below is
  * both the body and the light it throws — there is no separate glow colour to
@@ -22,15 +21,11 @@
  * JavaScript that draws it — the same call friendColours.js, friendPalettes.js,
  * sky.jsx and textures.jsx all got.
  *
- * WHY THEY ARE RICH AND THE FRIENDS' ARE PASTEL. Blues and greens are the
- * flora's by rule (friendColours.js) — the friend palette keeps only one teal
- * and one baby blue so a friend is never mistaken for a plant. Saturation is
- * the second half of that boundary: flora glow deep and vivid, friends stay
- * soft, so the two families read apart even at a glance. That boundary matters
- * more than ever now the flora turn out to be greens and blues and nothing
- * else.
+ * KEEPING THE TWO FAMILIES APART. Greens and blues are the flora's by rule
+ * (friendColours.js): the friend palette keeps only one teal and one baby
+ * blue, which do sit near the flora's middle blues.
  * =========================================================================== */
 
-const HEXES = ['#00ff00', '#50f7d0', '#00ffff', '#73c0f7', '#0ab9ee', '#0080ff']
+const HEXES = ['#94e094', '#94e0b8', '#94e0d3', '#94d6e0', '#94bfe0', '#94a8e0']
 
 export const FLORA_COLOURS = HEXES.map((hex) => ({ id: hex.slice(1), hex }))

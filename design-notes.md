@@ -1645,8 +1645,7 @@ so in party mode the stage dims and the guests are lit: every flora
 keeps its shape, shading and place but is drawn in dark charcoal greys
 (its seven tones squeezed into 6%–22% lightness, `#0f0f0f` to `#383838`,
 no glow), the nebula sky is drained of colour and darkened to about 30%
-brightness, and the friends glow their own colour rather than the black
-of 2026-11-12. Quiet mode is unchanged. Kimia chose this by eye over a
+brightness, and the friends keep their own-colour glow. Quiet mode is unchanged. Kimia chose this by eye over a
 step-lighter version (10%–34%, sky 45%). **Open:** the curiosities —
 bought on purpose with hard-earned fungi, so less "background" than the
 flora; her first thought is neon shades in party mode.

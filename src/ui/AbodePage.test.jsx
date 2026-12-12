@@ -459,7 +459,7 @@ describe('party mode (T4.4)', () => {
     // 6s on 2026-11-16). The rolls and the assertion are unchanged.
   }, 30000)
 
-  it('friends at the party glow black', () => {
+  it('friends at the party glow their own colour', () => {
     const { container } = render(
       <AbodePage
         finds={[]}
@@ -471,7 +471,8 @@ describe('party mode (T4.4)', () => {
     )
     fireEvent.click(screen.getByRole('switch', { name: 'party mode' }))
     const body = container.querySelector('.abode-party-friend .friend-art-body')
-    expect(body.style.color).toMatch(/black|rgb\(0, 0, 0\)|#000/)
+    expect(body.style.color).not.toBe('')
+    expect(body.style.color).not.toMatch(/black|rgb\(0, 0, 0\)|#000/)
   })
 
   it('stores nothing: the ground underneath is left byte-identical', () => {

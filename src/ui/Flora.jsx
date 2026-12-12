@@ -20,32 +20,17 @@
  * a friend standing on the same ground are true to each other by construction
  * and there is no way to ask for a flora at a size of your own choosing.
  *
- * THE RECIPE (Kimia, 2026-10-08; design-bible §9a). A flora is drawn like a
- * frontier region on the Map — a light fill and a stronger outline, both in
- * its own colour — with one change she made on the spot: the fill is OPAQUE.
+ * THE RECIPE (Kimia, 2026-12-12; design-bible §9a): one solid shape in its
+ * own pastel, with no outline.
  *   1. the aura — her silhouette, blurred and painted the flora's OWN colour,
  *      because a living thing's light IS its body colour. It is SVG behind the
  *      shape, never a CSS halo around a box;
- *   2. a near-black ground in the shape, so no star of the nebula behind shows
- *      through the body;
- *   3. the colour laid over that ground at the Map's frontier strengths, with
- *      the outline on top.
+ *   2. the shape itself, filled solid, so no star of the nebula behind shows
+ *      through the body.
  */
 
 import { floraHeight, floraWidth } from './floraCanon.js'
 import { floraFillKey, floraIdentity } from './floraDeal.js'
-
-// The near-black ground under the colour — the same ground the fills were
-// judged on. Not a token: it is a value inside a drawing, which §11d leaves
-// beside the artwork.
-const FLORA_GROUND = '#0b0f14'
-
-// The Map's frontier region, which a flora is drawn like (index.css
-// .map-region-frontier): a light fill, a strong outline, and an outline 1.2px
-// thick. Values inside a drawing, so they stay beside it (§11d).
-const FILL_OPACITY = 0.16
-const OUTLINE_OPACITY = 0.85
-const OUTLINE_PX = 1.2
 
 // The blur that makes the aura, as a fraction of the drawing's own width — the
 // same fraction the friends use (friend04.jsx: 6.6 on a 391-wide canvas).
@@ -135,22 +120,8 @@ function Flora({
         opacity="0.8"
         filter={`url(#${id}-glow)`}
       />
-      {/* 2. the opaque dark ground: nothing behind shows through the body */}
-      <path d={d} transform={transform ?? undefined} fill={FLORA_GROUND} />
-      {/* 3. the colour over it, and the outline. The outline is a fixed
-          number of SCREEN pixels whatever the trace's size — the four
-          drawings are different sizes, so a drawing-unit width would be a
-          different line on each. */}
-      <path
-        d={d}
-        transform={transform ?? undefined}
-        fill={fill.hex}
-        fillOpacity={FILL_OPACITY}
-        stroke={fill.hex}
-        strokeOpacity={OUTLINE_OPACITY}
-        strokeWidth={OUTLINE_PX}
-        vectorEffect="non-scaling-stroke"
-      />
+      {/* 2. the body: the same shape, solid */}
+      <path d={d} transform={transform ?? undefined} fill={fill.hex} />
     </svg>
   )
 }

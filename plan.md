@@ -335,20 +335,16 @@ tracker. Everything after this is delight, informed by real use.
               saves it to `paintings/`; `export_flora.py` does the rest.
               Show them in batches on the shelf. Redo any whose overlap
               score is poor or whose painting looks unlike the others.
-        - [ ] **p4 The six flora pastels** — NEXT. Chosen by eye,
-              greens to blues, by the friends' hue / saturation / lift.
-              The shelf's two (hue 150 and 205, saturation 55, lift 40)
-              are placeholders. Judged on the flat shapes.
+        - [x] **p4 The six flora pastels** _(done 2026-12-12, soft and
+              solid; see history.md)_
         - [ ] **p5 Rougher flora edges?** _(PARKED for v2, 2026-12-12)_ —
               she prefers the friends' messier edge. Try nicks, bumps and
               a few wisps on one flora and let her judge; drop it if she
               says no.
         - [x] **p6a The cleaned friends into the game** _(done 2026-12-12,
               ahead of the flora on Kimia's call)_
-        - [ ] **p6 The flora pastels into the game** — after p4.
-              `Flora.jsx` wears the six pastels; the Abode's friends glow
-              their own colour again (undo the black of 2026-11-12). Fold
-              the colour parts of §9d into §9a and §9c.
+        - [x] **p6 The flora pastels into the game** _(done 2026-12-12; see
+              history.md)_
         - [ ] **p6v2 The painted flora into the game** _(PARKED for v2,
               2026-12-12)_ — after p3: `Flora.jsx` paints the painted
               layers in a pastel, and the workbench shelf is retired.

@@ -71,6 +71,7 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   collectibles not 192; mother trees unchanged. (5) Friends' Abode glow
   is to return from black to their own colour when the flora stop being
   neon. Open: rougher flora edges, the six flora pastels, keepsakes.
+- 2026-12-12: The flora wear six soft pastels as solid shapes with no outline (Kimia, picked from a sheet of three options; hexes in design-bible §9a). Each find keeps its place in the green-to-blue order. In the same build the Abode's party friends went back from a black glow to their own colour, as decided 2026-11-15. Keepsakes are unchanged.
 - 2026-12-12: The flora's painted SVG layers are parked for v2 and out of v1 scope (Kimia). The six new flora colours are still v1, on the flat shapes.
 - 2026-12-12: The one flora size is built now, ahead of the painted flora (Kimia).
 - 2026-12-12: The cleaned friends go into the game now, ahead of the painted flora (Kimia).
