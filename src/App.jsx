@@ -36,11 +36,10 @@ import {
   bookcaseItems,
   donateBook,
   keepBook,
-  placeBook,
   pruneBookcaseLayout,
   pruneDonatedBooks,
 } from './game/bookcase.js'
-import { turnBook } from './game/shelfTurn.js'
+import { moveBook, turnBook } from './game/shelfTurn.js'
 import { cameoWin } from './game/cameos.js'
 import {
   countFor,
@@ -741,11 +740,12 @@ function AppBody({ data, setData }) {
   function handleBookMove(publicationId, point) {
     save({
       ...data,
-      bookcaseLayout: placeBook(
+      bookcaseLayout: moveBook(
         data.bookcaseLayout,
-        data.completions,
+        played,
         publicationId,
         point,
+        data.donatedBooks,
       ),
     })
   }

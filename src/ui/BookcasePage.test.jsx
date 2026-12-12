@@ -157,7 +157,7 @@ describe('the turning motion', () => {
 })
 
 describe('dragging', () => {
-  it('commits a snapped place on pointer-up: on a shelf, against its end', () => {
+  it('sends where the book was let go, for the shelf to settle', () => {
     const spies = handlers()
     render(<BookcasePage items={[item('c1:0')]} {...spies} />)
     const book = screen.getByRole('button', { name: 'a magazine' })
@@ -169,9 +169,9 @@ describe('dragging', () => {
     fireEvent.pointerUp(window, { clientX: 235, clientY: 110 })
     const [id, place] = spies.onMove.mock.calls[0]
     expect(id).toBe('c1:0')
-    expect([0, 1]).toContain(place.row)
+    expect(Number.isFinite(place.row)).toBe(true)
     expect(place.x).toBeGreaterThan(0.9)
-    expect(place.x).toBeLessThan(1)
+    expect(place.x).toBeLessThanOrEqual(1)
     expect(spies.onFace).not.toHaveBeenCalled()
   })
 
@@ -183,8 +183,8 @@ describe('dragging', () => {
     fireEvent.pointerMove(window, { clientX: 400, clientY: -50 })
     fireEvent.pointerUp(window, { clientX: 400, clientY: -50 })
     const [, place] = spies.onMove.mock.calls[0]
-    expect([0, 1]).toContain(place.row)
-    expect(place.x).toBeLessThan(1)
+    expect(Number.isFinite(place.row)).toBe(true)
+    expect(place.x).toBeLessThanOrEqual(1)
   })
 })
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { turnBook } from './shelfTurn.js'
+import { moveBook, turnBook } from './shelfTurn.js'
 import { BOOK_GAP, SHELF_INSET, SHELF_WIDTH } from './bookcase.js'
 import { bookHeight, bookSize } from './bookSize.js'
 
@@ -128,5 +128,49 @@ describe('a full shelf', () => {
     expectTidy(out)
     expect(Object.values(out).some((place) => place.row === 3)).toBe(true)
     expect(Object.keys(out)).toHaveLength(FULL * 2)
+  })
+})
+
+describe('a book let go of between others', () => {
+  const completions = history(5)
+  const order = (layout, row) =>
+    Object.keys(layout)
+      .filter((id) => layout[id].row === row)
+      .sort((a, b) => layout[a].x - layout[b].x)
+  const layout = shelve([top, range(0, 4)], [middle, ['c:4']])
+  const between = (a, b) => (edges(layout, a)[1] + edges(layout, b)[0]) / 2
+
+  it('opens a space for itself, from another row', () => {
+    const x = between('c:1', 'c:2') / SHELF_WIDTH
+    const out = moveBook(layout, completions, 'c:4', { x, row: 0.2 })
+    expect(order(out, top)).toEqual(['c:0', 'c:1', 'c:4', 'c:2', 'c:3'])
+    expectTidy(out)
+    expect(gap(out, 'c:1', 'c:4')).toBeCloseTo(BOOK_GAP)
+    expect(gap(out, 'c:4', 'c:2')).toBeCloseTo(BOOK_GAP)
+  })
+
+  it('reorders within a row, closing the space it left', () => {
+    const x = between('c:0', 'c:1') / SHELF_WIDTH
+    const out = moveBook(layout, completions, 'c:3', { x, row: top })
+    expect(order(out, top)).toEqual(['c:0', 'c:3', 'c:1', 'c:2'])
+    expectTidy(out)
+    expect(edges(out, 'c:0')[0]).toBeCloseTo(SHELF_INSET)
+    expect(gap(out, 'c:1', 'c:2')).toBeCloseTo(BOOK_GAP)
+  })
+
+  it('closes up behind a book moved away', () => {
+    const out = moveBook(layout, completions, 'c:1', { x: 0.9, row: middle })
+    expect(gap(out, 'c:0', 'c:2')).toBeCloseTo(BOOK_GAP)
+    expect(order(out, middle)).toEqual(['c:4', 'c:1'])
+  })
+
+  it('pushes the far end book down when the row is full', () => {
+    const many = history(FULL + 1)
+    const full = shelve([top, range(0, FULL)], [middle, [`c:${FULL}`]])
+    const x = full['c:2'].x
+    const out = moveBook(full, many, `c:${FULL}`, { x, row: top })
+    expectTidy(out)
+    expect(out[`c:${FULL}`].row).toBe(top)
+    expect(out[`c:${FULL - 1}`].row).toBe(middle)
   })
 })

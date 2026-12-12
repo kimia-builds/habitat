@@ -577,8 +577,9 @@ region discovery expands what the Market can offer.
   — draggable books, each spine or face-out, the arrangement
   remembered. **A book let go of snaps like a magnet (T5.7, 2026-12-12):**
   onto the nearest shelf, and sideways against the nearest book or shelf
-  end, never on top of another; a full shelf passes it to the next
-  nearest. It moves as a habit tile does (floats after the hand, lifted
+  end. **Let go between books, it opens a space for itself (2026-12-12),**
+  as a habit tile does: the others shift aside and the space it left closes
+  up, with the full-shelf rules below if there is no room. It moves as a habit tile does (floats after the hand, lifted
   and lit, glides into place).
   **A new book waits above the shelf (2026-12-12),** glowing, as a new
   flora waits above the Abode, with **keep** and **read**. Read opens the

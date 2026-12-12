@@ -275,51 +275,13 @@ export function validateDonatedBooks(donated) {
   }
 }
 
-// The publication's place right now, stored or default — used when a
-// partial change (a turn without a move) must write a complete entry.
-function currentPlace(layout, item, index) {
-  const stored = layout[item.id]
-  const slot = defaultSlot(index)
-  return {
-    x: stored?.x ?? slot.x,
-    row: stored?.row ?? slot.row,
-    facing: stored?.facing ?? 'spine',
-  }
-}
-
-// Find the publication + its arrival index, or throw — a stale button
+// Find the publication, or throw — a stale button
 // must never write a place for a book that isn't there (the
 // decideFlora precedent in game/flora.js).
 function findPublication(completions, publicationId) {
   const items = readingItemsFrom(completions)
-  const index = items.findIndex((item) => item.id === publicationId)
-  if (index === -1) {
+  if (!items.some((item) => item.id === publicationId)) {
     throw new Error('No publication on the bookcase has this id.')
-  }
-  return { item: items[index], index }
-}
-
-// Record where one book was dragged to. x is clamped into the shelf; the
-// book's facing carries over. Returns a NEW map.
-export function placeBook(layout, completions, publicationId, point) {
-  const { item, index } = findPublication(completions, publicationId)
-  if (
-    typeof point !== 'object' ||
-    point === null ||
-    !Number.isFinite(point.x) ||
-    !Number.isInteger(point.row) ||
-    point.row < 0
-  ) {
-    throw new Error('A book place needs an x fraction and a row.')
-  }
-  const current = currentPlace(layout, item, index)
-  return {
-    ...layout,
-    [publicationId]: {
-      x: clampUnit(point.x),
-      row: point.row,
-      facing: current.facing,
-    },
   }
 }
 

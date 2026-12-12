@@ -1,9 +1,8 @@
 // The Bookcase (T4.2): a bookshelf that grows — one row to begin with,
 // always one empty spare below the lowest book (Kimia, 2026-12-12) — with
 // no prose and no count when empty.
-// Drag books to arrange them: one let go of snaps like a magnet onto the
-// nearest shelf and against the nearest book or end (T5.7), moving as a
-// habit tile does. The arrangement is remembered (storage v5,
+// Drag books to arrange them, moving as habit tiles do (T5.7): one let go
+// of takes the nearest row, and the others shift to make room for it. The arrangement is remembered (storage v5,
 // game/bookcase.js — and an undo of the dropping completion quietly
 // takes the book and its place with it).
 //
@@ -34,7 +33,6 @@ import {
   lineOf,
   ROW_HEIGHT,
   rowAt,
-  seatFor,
   SHELF_INSET,
   shelfRows,
 } from '../game/bookcase.js'
@@ -165,12 +163,6 @@ function BookcasePage({
     }
   }
 
-  // The dragged book's snapped place among all the others.
-  function snapped(id, point) {
-    const self = shelved.find((item) => item.id === id)
-    return seatFor(shelved, self, point)
-  }
-
   // One press on one book: watch the pointer on the WINDOW (so a drag
   // can leave the book and still track), decide at release whether it
   // was a drag or a click. Closures, not effects — no stale state, and
@@ -261,7 +253,7 @@ function BookcasePage({
           row: press.row,
         }
         setSettling(press.id)
-        onMove(press.id, snapped(press.id, letGo))
+        onMove(press.id, letGo)
       }
     }
     // A press the browser cancels changes nothing at all.

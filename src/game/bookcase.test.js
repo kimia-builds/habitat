@@ -5,7 +5,6 @@ import {
   pruneDonatedBooks,
   validateDonatedBooks,
   defaultSlot,
-  placeBook,
   pruneBookcaseLayout,
   compactRows,
   shelfRows,
@@ -107,36 +106,6 @@ describe('bookcaseItems — the shelf derived from history', () => {
     expect(items).toHaveLength(1)
     expect(items[0].id).toBe('c2:0')
     expect(items[0].facing).toBe('spine')
-  })
-})
-
-describe('placeBook', () => {
-  const completions = [completion('c1'), completion('c2')]
-
-  it('records where a book was dragged to, keeping its facing', () => {
-    const turned = { 'c1:0': { x: 0.5, row: 2, facing: 'front' } }
-    const moved = placeBook(turned, completions, 'c1:0', { x: 0.3, row: 1 })
-    expect(moved['c1:0']).toEqual({ x: 0.3, row: 1, facing: 'front' })
-  })
-
-  it('clamps the anchor into the shelf interior', () => {
-    const moved = placeBook({}, completions, 'c1:0', { x: -0.5, row: 2 })
-    expect(moved['c1:0']).toEqual({ x: 0, row: 2, facing: 'spine' })
-  })
-
-  it('returns a new map and leaves the original untouched', () => {
-    const before = { 'c2:0': { x: 0.9, row: 2, facing: 'spine' } }
-    placeBook(before, completions, 'c1:0', { x: 0.1, row: 0 })
-    expect(before).toEqual({ 'c2:0': { x: 0.9, row: 2, facing: 'spine' } })
-  })
-
-  it('refuses books that are not on the shelf, and broken points', () => {
-    expect(() =>
-      placeBook({}, completions, 'nope:0', { x: 0, row: 0 }),
-    ).toThrow('No publication on the bookcase has this id.')
-    expect(() =>
-      placeBook({}, completions, 'c1:0', { x: Number.NaN, y: 0 }),
-    ).toThrow()
   })
 })
 

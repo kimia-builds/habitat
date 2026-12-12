@@ -1,6 +1,9 @@
-// Turning a book between spine and cover, and what that does to the shelf
+// Turning a book, or moving one, and what that does to the books around it
 // (T5.7, Kimia's rules of 2026-12-12). Pure logic, like bookcase.js.
 //
+//   - A book let go of between others opens a space for itself, as a habit
+//     tile does, and the space it left closes up. Let go clear of every
+//     book, it snaps to the nearest neighbour or end.
 //   - A cover pushes its neighbours aside; a spine lets them slide back
 //     in snug. Books that were touching stay touching.
 //   - A full shelf: other covers turn to spine, furthest from the clicked
@@ -19,6 +22,7 @@ import {
   SHELF_INSET,
   SHELF_WIDTH,
   bookcaseItems,
+  seatFor,
   shelfRows,
 } from './bookcase.js'
 import { bookHeight, bookSize } from './bookSize.js'
@@ -62,9 +66,9 @@ function markRuns(shelf) {
   })
 }
 
-// Close each run up again, then push apart anything that overlaps, working
-// outwards from the book that stays put (`pivot`).
-function arrange(shelf, pivot) {
+// Close each run up again. A run leaning on an end stays against it; any
+// other stays about the book that is staying put, or else its own middle.
+function closeUp(shelf, pivot) {
   for (const run of new Set(shelf.map((book) => book.run))) {
     const books = shelf.filter((book) => book.run === run)
     const total = lengthOf(books)
@@ -81,7 +85,10 @@ function arrange(shelf, pivot) {
       start += book.width + BOOK_GAP
     }
   }
+}
 
+// Push apart anything that overlaps, working outwards from `pivot`.
+function pushApart(shelf, pivot) {
   const at = shelf.indexOf(pivot)
   if (at !== -1) {
     pivot.mid = Math.min(
@@ -108,6 +115,11 @@ function arrange(shelf, pivot) {
     book.mid = Math.max(book.mid, limit + book.width / 2)
     limit = rightOf(book) + BOOK_GAP
   }
+}
+
+function arrange(shelf, pivot) {
+  closeUp(shelf, pivot)
+  pushApart(shelf, pivot)
 }
 
 // Make a shelf fit: turn covers, then send end books away. `keep` are the
@@ -167,6 +179,58 @@ function land(shelf, arrivals) {
   return bySide.left[0] ?? bySide.right[bySide.right.length - 1]
 }
 
+// The shelved books, row by row, left to right.
+function readShelves(layout, completions, donated) {
+  const books = bookcaseItems(completions, layout, donated).filter(
+    (item) => item.shelved,
+  )
+  const shelves = Array.from({ length: shelfRows(books) }, () => [])
+  for (const item of books) {
+    const book = { id: item.id, type: item.type, mid: item.x * SHELF_WIDTH }
+    face(book, item.facing)
+    shelves[item.row].push(book)
+  }
+  shelves.forEach((shelf) => shelf.sort((a, b) => a.mid - b.mid))
+  return shelves
+}
+
+function findOnShelves(shelves, publicationId) {
+  const row = shelves.findIndex((shelf) =>
+    shelf.some((book) => book.id === publicationId),
+  )
+  if (row === -1) {
+    throw new Error('No publication on the bookshelf has this id.')
+  }
+  return { row, book: shelves[row].find((b) => b.id === publicationId) }
+}
+
+// Send what a shelf could not hold down one row at a time, as long as each
+// arrival crowds out another. Adds the rows it touched to `changed`.
+function sendDown(shelves, from, sent, changed) {
+  for (let row = from + 1; sent.length; row++) {
+    const shelf = (shelves[row] ??= [])
+    const arrivals = new Set(sent.map((a) => a.book))
+    const pivot = land(shelf, sent)
+    sent = makeRoom(shelf, arrivals, pivot)
+    arrange(shelf, pivot)
+    changed.add(row)
+  }
+}
+
+function writeShelves(layout, shelves, changed) {
+  const next = { ...layout }
+  for (const row of changed) {
+    for (const book of shelves[row]) {
+      next[book.id] = {
+        x: Math.min(1, Math.max(0, book.mid / SHELF_WIDTH)),
+        row,
+        facing: book.facing,
+      }
+    }
+  }
+  return next
+}
+
 // Turn one shelved book to `facing`. Returns a NEW layout map.
 export function turnBook(
   layout,
@@ -181,50 +245,79 @@ export function turnBook(
         BOOK_FACING.join(', '),
     )
   }
-  const books = bookcaseItems(completions, layout, donated).filter(
-    (item) => item.shelved,
+  const shelves = readShelves(layout, completions, donated)
+  const { row, book } = findOnShelves(shelves, publicationId)
+  markRuns(shelves[row])
+  face(book, facing)
+
+  const changed = new Set([row])
+  const sent = makeRoom(shelves[row], new Set([book]), book)
+  arrange(shelves[row], book)
+  sendDown(shelves, row, sent, changed)
+  return writeShelves(layout, shelves, changed)
+}
+
+// Move one shelved book to where it was let go: `point` is {x, row}, x a
+// fraction of the shelf's width. Returns a NEW layout map.
+export function moveBook(
+  layout,
+  completions,
+  publicationId,
+  point,
+  donated = [],
+) {
+  if (!Number.isFinite(point?.x) || !Number.isFinite(point?.row)) {
+    throw new Error('A book place needs an x fraction and a row.')
+  }
+  const shelves = readShelves(layout, completions, donated)
+  const { row: from, book } = findOnShelves(shelves, publicationId)
+  const to = Math.min(shelves.length - 1, Math.max(0, Math.round(point.row)))
+  const mid = Math.min(
+    RIGHT - book.width / 2,
+    Math.max(LEFT + book.width / 2, point.x * SHELF_WIDTH),
   )
-  const shelves = Array.from({ length: shelfRows(books) }, () => [])
-  for (const item of books) {
-    const book = { id: item.id, type: item.type, mid: item.x * SHELF_WIDTH }
-    face(book, item.facing)
-    shelves[item.row].push(book)
-  }
-  shelves.forEach((shelf) => shelf.sort((a, b) => a.mid - b.mid))
 
-  const start = shelves.findIndex((shelf) =>
-    shelf.some((book) => book.id === publicationId),
-  )
-  if (start === -1) {
-    throw new Error('No publication on the bookshelf has this id.')
-  }
-  const clicked = shelves[start].find((book) => book.id === publicationId)
-  markRuns(shelves[start])
-  face(clicked, facing)
+  // What it was let go over, read while the books still stand as she sees
+  // them: the neighbours either side, and whether it covers any of them.
+  const others = shelves[to].filter((other) => other !== book)
+  const covers = (other) =>
+    Math.min(rightOf(other), mid + book.width / 2) -
+      Math.max(leftOf(other), mid - book.width / 2) >
+    TOUCH
+  const before = others.filter((other) => other.mid < mid).at(-1)
+  const after = others.find((other) => other.mid >= mid)
+  const between = others.some(covers)
 
-  const changed = new Set([start])
-  let sent = makeRoom(shelves[start], new Set([clicked]), clicked)
-  arrange(shelves[start], clicked)
+  // Lift it out and close the space it left.
+  markRuns(shelves[from])
+  shelves[from].splice(shelves[from].indexOf(book), 1)
+  arrange(shelves[from])
+  const changed = new Set([from, to])
 
-  // Down one shelf at a time, as long as each arrival crowds out another.
-  for (let row = start + 1; sent.length; row++) {
-    const shelf = (shelves[row] ??= [])
-    const arrivals = new Set(sent.map((a) => a.book))
-    const pivot = land(shelf, sent)
-    sent = makeRoom(shelf, arrivals, pivot)
-    arrange(shelf, pivot)
-    changed.add(row)
+  const shelf = shelves[to]
+  if (!between) {
+    const seat = seatFor(
+      shelf.map((b) => ({ ...b, x: b.mid / SHELF_WIDTH, row: to })),
+      book,
+      { x: mid / SHELF_WIDTH, row: to },
+      to + 1,
+    )
+    // Clear of every book there is always a free place on this row, unless
+    // closing up moved one under it — then the push below sorts it out.
+    book.mid = seat.row === to ? seat.x * SHELF_WIDTH : mid
+    const at = shelf.filter((other) => other.mid < book.mid).length
+    shelf.splice(at, 0, book)
+    pushApart(shelf, book)
+    return writeShelves(layout, shelves, changed)
   }
 
-  const next = { ...layout }
-  for (const row of changed) {
-    for (const book of shelves[row]) {
-      next[book.id] = {
-        x: Math.min(1, Math.max(0, book.mid / SHELF_WIDTH)),
-        row,
-        facing: book.facing,
-      }
-    }
-  }
-  return next
+  const onLeft = before && covers(before)
+  if (onLeft) book.mid = rightOf(before) + BOOK_GAP + book.width / 2
+  else if (after) book.mid = leftOf(after) - BOOK_GAP - book.width / 2
+  else book.mid = mid
+  shelf.splice(before ? shelf.indexOf(before) + 1 : 0, 0, book)
+  const sent = makeRoom(shelf, new Set([book]), book)
+  pushApart(shelf, book)
+  sendDown(shelves, to, sent, changed)
+  return writeShelves(layout, shelves, changed)
 }
