@@ -43,6 +43,7 @@
 // exists.
 
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
   ABODE_SKIES,
   DEFAULT_ABODE_SKY,
@@ -557,8 +558,16 @@ function AbodePage({
   const partyAvailable = friends.length > 0
   function handlePartyToggle() {
     if (!partyAvailable) return
-    setParty(!party)
-    setFormation(party ? [] : rollFormation(friends))
+    const next = !party
+    const arrivals = next ? rollFormation(friends) : []
+    const change = () => {
+      setParty(next)
+      setFormation(arrivals)
+    }
+    // The scene cross-fades into its new self (index.css times it). A
+    // browser without view transitions simply switches at once.
+    if (!document.startViewTransition) return change()
+    document.startViewTransition(() => flushSync(change))
   }
 
   // Where an item stands right now: its live drag position while

@@ -901,6 +901,8 @@ quiet mode and party mode.
 - **Party mode** adds the friends we have made, popping up **among**
   the flora in a **randomised formation**. The arrangement of flora and
   objects is untouched and stays draggable — party mode only ever adds.
+  Switching either way **cross-fades the scene gently, over 1.2
+  seconds** (decided 2026-12-12).
   Friends themselves are **not** draggable and their positions are not
   remembered: a **refresh** re-rolls the formation. Nothing about a
   party is stored. **No two friends ever overlap** in the formation, and

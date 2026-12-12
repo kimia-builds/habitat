@@ -16,6 +16,8 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia): party mode fades in and out gently instead of
+  switching at once; a 1.2-second cross-fade of the scene. Built.
 - 2026-12-12 (Kimia): of four black bark logs shown on the nebula skies,
   she picked B, the second faintest grain. Built.
 - 2026-12-12 (Kimia, judged on the workbench): the disc is yellow; the

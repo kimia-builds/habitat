@@ -753,6 +753,28 @@ body {
   filter: grayscale(1) brightness(0.3);
 }
 
+/* THE PARTY FADES IN AND OUT (Kimia, 2026-12-12): sky, flora and friends
+   cross-fade together. Only the scene is captured, so the rest of the page
+   stays live, and presses pass through while it fades. */
+:root {
+  view-transition-name: none;
+}
+
+.abode-scene {
+  view-transition-name: abode-scene;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(abode-scene),
+::view-transition-old(abode-scene),
+::view-transition-new(abode-scene) {
+  animation-duration: 1.2s;
+  animation-timing-function: ease-in-out;
+}
+
 /* The ground drawing sits ON the sky, filling the same box exactly, so a
    coordinate in the scene means the same thing in both layers. */
 .abode-scene .abode-ground-svg {
