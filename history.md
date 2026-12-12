@@ -16,6 +16,8 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia): of four black bark logs shown on the nebula skies,
+  she picked B, the second faintest grain. Built.
 - 2026-12-12 (Kimia, judged on the workbench): the disc is yellow; the
   three stones are red (built as the main six's pink, to be confirmed),
   orange and blue. The bark log is black, not brown, with its grain in

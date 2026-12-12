@@ -44,6 +44,7 @@ import {
 import { wobblyBlob, wobblyEllipse, wobblyRect } from './handDrawn.js'
 import {
   BarkFilter,
+  BlackBarkFilter,
   CrateredFilter,
   SmokeFilter,
   SunkenPoresFilter,
@@ -292,9 +293,13 @@ const RECIPES = {
  * library's default green.
  *
  * `glow: false` throughout so far: §7 lets an artificial object glow or not,
- * and a dark brown column that lit itself up would read as alive.
+ * and a dark column that lit itself up would read as alive.
  */
-const BROWN = '#8a5c3a'
+/*
+ * The log is black (textures.jsx). This grey is only for the light it gives
+ * off as dust when sold, where true black would vanish on the dark ground.
+ */
+const LOG_GREY = '#4a4a4a'
 
 const SURFACES = {
   // Not a texture: a slight, even drift that keeps the charm's lines from being
@@ -323,8 +328,8 @@ const SURFACES = {
   },
   'bark-vertical': {
     glow: false,
-    colour: BROWN,
-    Filter: ({ id }) => <BarkFilter id={id} light={BROWN} turn="vertical" />,
+    colour: LOG_GREY,
+    Filter: ({ id }) => <BlackBarkFilter id={id} />,
     DarkFilter: ({ id }) => (
       <BarkFilter id={id} light={FLORA_PARTY_DARK} turn="vertical" />
     ),
@@ -468,9 +473,6 @@ function Curiosity({
   y,
   className = '',
   dark = false,
-  // TEMPORARY (colour trials on the workbench): wear another filter and
-  // colour instead of the recipe's own. { filterId, colour }.
-  trial,
   ...rest
 }) {
   const recipe = RECIPES[objectKey]
@@ -555,8 +557,8 @@ function Curiosity({
     >
       <path
         d={recipe.outline(box, recipe.seed)}
-        fill={trial?.colour ?? (dark ? FLORA_PARTY_DARK : surface.colour)}
-        filter={`url(#${trial?.filterId ?? `curio-${recipe.surface}${dark ? '-dark' : ''}`})`}
+        fill={dark ? FLORA_PARTY_DARK : surface.colour}
+        filter={`url(#curio-${recipe.surface}${dark ? '-dark' : ''})`}
       />
     </svg>
   )

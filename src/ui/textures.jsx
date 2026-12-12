@@ -146,6 +146,58 @@ export function BarkFilter({
 }
 
 /* -----------------------------------------------------------------------------
+ * THE BLACK LOG (Kimia, 2026-12-12): the log is black, and only its grain is
+ * lighter, in shades of black. The bark's own relief (the same furrows as
+ * above, turned vertical) is lit in white, then everything below the ridges is
+ * pushed down to black. `GRAIN` is how light the tallest ridge gets, 0–1: the
+ * second faintest of the four she was shown on the nebula skies.
+ * --------------------------------------------------------------------------- */
+const BLACK_BARK = { grain: 0.21, ridgeFrom: 0.7, black: 0.03 }
+
+export function BlackBarkFilter({ id }) {
+  const { grain, ridgeFrom, black } = BLACK_BARK
+  const slope = grain / (1 - ridgeFrom)
+  return (
+    <filter
+      id={id}
+      x="-15%"
+      y="-15%"
+      width="130%"
+      height="130%"
+      colorInterpolationFilters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.11 0.016"
+        numOctaves="5"
+        seed="7"
+        result="n"
+      />
+      <feDiffuseLighting
+        in="n"
+        surfaceScale="2.6"
+        diffuseConstant="1.05"
+        lightingColor="#ffffff"
+        result="l"
+      >
+        <feDistantLight azimuth="220" elevation="48" />
+      </feDiffuseLighting>
+      <feComponentTransfer in="l" result="ridges">
+        {['feFuncR', 'feFuncG', 'feFuncB'].map((Func) => (
+          <Func
+            key={Func}
+            type="linear"
+            slope={slope}
+            intercept={black - slope * ridgeFrom}
+          />
+        ))}
+      </feComponentTransfer>
+      <feComposite in="ridges" in2="SourceAlpha" operator="in" />
+    </filter>
+  )
+}
+
+/* -----------------------------------------------------------------------------
  * PORES — the shared pore FIELD, so the library's swatch and the discs below
  * scatter the same pores in the same places at the same size.
  *

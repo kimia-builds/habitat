@@ -977,7 +977,7 @@ six are in `src/ui/marketColours.js` — green, blue, orange and pink from
 those two families, plus a yellow `#e0d194` and a lilac `#b494e0` mixed
 the same way. The smokes (one each) and the symbol objects wear them.
 The disc is yellow and the three stones pink, orange and blue. The log is
-to be black, its grain in lighter blacks; the shade is still being picked.
+black, its grain in lighter blacks.
 
 **Light.** May glow or not (no obligation).
 
@@ -1018,8 +1018,8 @@ a curve. §2's ban on a hand-sketched world is intact; §4's "few straight
 lines" is what this serves. **Corners curve** rather than meeting sharp.
 
 **The four families drawn** (T5.3j, 2026-09-01 and 2026-09-02): the
-columns are dark brown (to become black with lighter-black grain, shade
-not yet picked) and wear the bark surface turned 90° so its grain
+columns are **black, their grain in lighter blacks** (2026-12-12; meant to
+be seen on the nebula) and wear the bark surface turned 90° so its grain
 falls vertical; the discs are **soft yellow** (2026-12-12) and wear the pores as sunken pits (§8); the three stones are
 three different lumps at one size, one **pink**, one **orange** and one
 **blue** (2026-12-12); and the
