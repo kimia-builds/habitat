@@ -397,7 +397,10 @@ and never a light applied on top (§3).
 #### 9b. Fungi
 
 - **Exactly one species.**
-- Small, mushroom-like silhouette.
+- Three swollen heads on writhing necks from one gooey foot, amber
+  (Kimia, 2026-12-12, picked from six on the workbench; it replaced a
+  flat mushroom that read as cartoony). Drawn by
+  `tools/art-pipeline/fungus.py`.
 - Full organic texture; glows.
 - (Functions as the Market currency, but visually it is this single
   form.)

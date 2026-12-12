@@ -1,7 +1,7 @@
 /*
  * PaintedFlora.jsx — a flora drawn exactly as a friend is (candidate, 2026-11-15)
  * =============================================================================
- * ON THE WORKBENCH ONLY. Takes a silhouette and its seven painted layers
+ * Used by the workbench's flora and by the fungus symbol. Takes a silhouette and its seven painted layers
  * (paintedFlora.js) and assembles them the way every friendNN.jsx does: the
  * aura (the shape, blurred, in its own colour), the silhouette in the darkest
  * tone, then the layers on top, each in the next lighter tone. The colours
@@ -32,7 +32,7 @@ const GLOW_FRACTION = 0.017
  * `height`     how tall to draw it, in px
  * `idPrefix`   what makes this drawing's internal svg ids its own
  */
-function PaintedFlora({ silhouette, layers, tone, height, idPrefix }) {
+function PaintedFlora({ silhouette, layers, tone, height, idPrefix, ...rest }) {
   const { viewBox, d, transform } = silhouette
   const palette = paletteForTone(LAYER_GREYS, tone, BASE_GREY)
   const id = `painted-${idPrefix}`
@@ -43,6 +43,7 @@ function PaintedFlora({ silhouette, layers, tone, height, idPrefix }) {
       height={height}
       style={{ overflow: 'visible' }}
       aria-hidden="true"
+      {...rest}
     >
       <defs>
         <filter id={`${id}-glow`} x="-40%" y="-40%" width="180%" height="180%">

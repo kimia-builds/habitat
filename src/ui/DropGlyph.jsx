@@ -3,6 +3,8 @@
 // pass (M5/T6.1); everything uses currentColor, so the surrounding
 // component picks the stream's pastel — or its neon, for reveals.
 
+import FungusGlyph from './FungusGlyph.jsx'
+
 const GLYPHS = {
   // A sprig of N-Z-D flora: a stem with three leaves.
   flora: (
@@ -93,24 +95,13 @@ const GLYPHS = {
       />
     </>
   ),
-  // Glowing fungi: a capped mushroom with spots.
-  fungi: (
-    <>
-      <path d="M4 12C4 7.3 7.6 3.5 12 3.5C16.4 3.5 20 7.3 20 12H4Z" />
-      <path
-        d="M10 12C10 15.5 9.6 18 9 20.5H15C14.4 18 14 15.5 14 12"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <circle cx="9" cy="8.5" r="1" fill="#0b0e14" />
-      <circle cx="14.5" cy="7" r="1" fill="#0b0e14" />
-    </>
-  ),
 }
 
 function DropGlyph({ kind, className = 'drop-glyph', ...rest }) {
+  // The fungus is painted, not a flat line drawing like the others.
+  if (kind === 'fungi') {
+    return <FungusGlyph className={className} {...rest} />
+  }
   return (
     <svg
       viewBox="0 0 24 24"

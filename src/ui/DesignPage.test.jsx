@@ -66,8 +66,6 @@ describe('DesignPage workbench', () => {
         'curiosities',
         // opened 2026-11-15: cleaned friends beside shaded pastel flora
         'friends and flora, one recipe',
-        // opened 2026-12-12: candidates to replace the mushroom
-        'fungus symbol options',
       ].sort(),
     )
   })
