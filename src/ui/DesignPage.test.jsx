@@ -64,8 +64,6 @@ describe('DesignPage workbench', () => {
       [
         ...waiting.map((f) => `textures — ${f}`),
         'curiosities',
-        // opened 2026-12-12: pastel colours for the keepsakes
-        'keepsake colours',
         // opened 2026-11-15: cleaned friends beside shaded pastel flora
         'friends and flora, one recipe',
       ].sort(),
@@ -108,18 +106,6 @@ describe('DesignPage workbench', () => {
     // columns' bark and the discs' pits (Curiosity.jsx).
     expect(container.querySelector('#curio-bark-vertical')).not.toBeNull()
     expect(container.querySelector('#curio-pores-sunken')).not.toBeNull()
-  })
-
-  it('shows all sixteen keepsakes in each colour option', () => {
-    render(<DesignPage onBack={vi.fn()} />)
-    const shelf = screen.getByLabelText('keepsake colours')
-    const options = [...shelf.querySelectorAll('.keepsake-option')]
-    expect(options).toHaveLength(3)
-    for (const option of options) {
-      const drawn = [...option.querySelectorAll('svg.keepsake')]
-      expect(drawn).toHaveLength(16)
-      expect(new Set(drawn.map((svg) => svg.style.color)).size).toBe(4)
-    }
   })
 
   it('leads back to the habits', () => {

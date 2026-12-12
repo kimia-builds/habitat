@@ -296,7 +296,7 @@ tracker. Everything after this is delight, informed by real use.
                   tree messages, keepsakes drop. See history.md)_
             - [ ] The Map pictures and mother tree marker.
             - [x] **A keepsake size, by eye** _(done 2026-12-12 — 2.5×)_
-            - [ ] Pastel keepsake colours (options on the workbench).
+            - [x] **Pastel keepsake colours** _(done 2026-12-12 — set A)_
       - [ ] **T5.3m The 48 curiosities** _(opened 2026-10-09 on Kimia's call —
             AFTER T5.3l)_ — the 48-item Market pool (3 per region) mostly
             **recycles things already drawn or about to be**: charms, smoke,
@@ -354,8 +354,8 @@ tracker. Everything after this is delight, informed by real use.
               layers in a pastel, and the workbench shelf is retired.
         - [x] **p7 One flora size** _(done 2026-12-12, ahead of the painted
               flora on Kimia's call; build notes in history.md)_
-        - [ ] **p8 Keepsakes** — decide with Kimia whether the sixteen
-              take the same recipe, and their size.
+        - [x] **p8 Keepsakes** _(done 2026-12-12 — the flat flora recipe, four
+          pastels, 2.5× a small flora; see history.md)_
         - [ ] **p9 Weight** — the layered artwork is heavy: three
               friends are 300 KB of source. Check the built app's size
               and simplify or load lazily if needed. (The painted flora's

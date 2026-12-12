@@ -33,11 +33,10 @@ function Keepsake({
   idPrefix = '',
   className = '',
   dark = false,
-  colour, // the workbench's colour options only; the game deals its own
   ...rest
 }) {
   const { viewBox, d } = KEEPSAKE_SHAPES[region]
-  const hex = colour ?? keepsakeColour(findId, worldSeed)
+  const hex = keepsakeColour(findId, worldSeed)
   const paint = dark ? FLORA_PARTY_DARK : hex
   const box = keepsakeBox(region, base)
   const id = `keepsake-${idPrefix}${region}`

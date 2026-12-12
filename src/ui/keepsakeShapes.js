@@ -16,8 +16,8 @@
  * (world-building.md's table, in discovery order), the flora's shape number
  * there, and the same two fields as the flora files: `viewBox` and one path
  * `d`. They are drawn by the flora's recipe (Flora.jsx) in one of the four
- * keepsakeColours.js colours. No sizes live here: a keepsake's size is not
- * decided yet. Nothing in the game reads them yet; the drop logic comes later.
+ * keepsakeColours.js colours. No sizes live here: a keepsake's size is set
+ * in floraCanon.js (KEEPSAKE_TIMES_FLORA).
  * =========================================================================== */
 
 export const KEEPSAKE_SHAPES = [

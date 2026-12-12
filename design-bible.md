@@ -266,10 +266,9 @@ different sizes and colours, and the arithmetic is exact.
   **What a keepsake looks like (Kimia, 2026-10-09):** in most cases a
   **variation on a section of its flora's silhouette**. It wears **one of
   four colours in the reds, pinks and oranges**, dealt at random, and
-  follows the **same laws of fill, border and glow strength as an ordinary
-  flora** (a plain opaque fill with an outline, glowing at the lifted
-  level — §9a's recipe). **The four colours are chosen** (2026-10-09, by eye): `#ff0000`,
-  `#ff2d95`, `#ff9ecb`, `#ff5e00` — `src/ui/keepsakeColours.js`.
+  follows the **same laws of fill and glow as an ordinary
+  flora** (one solid shape, no outline, glowing its own colour — §9a's
+  recipe). The colours live in `src/ui/keepsakeColours.js`.
   **The sixteen shapes are final (Kimia, 2026-10-11)** — `src/ui/keepsakeShapes.js`,
   one per region, each tagged with its region and flora. Most are a piece
   of the flora's own trace, kept, turned, shrunk or repeated, and **every
@@ -281,8 +280,9 @@ different sizes and colours, and the arithmetic is exact.
   kiyajong-ha's berries with a skin, dalat's outer edge with the hole
   filled. Unif's spawn is three tiny unifs; zecht's biomes are flecks of
   its curls and dots. **Size (Kimia, 2026-12-12):** the longest side is 2.5
-  times a small flora's height. The four colours above are being redone as
-  pastels to match the flora.
+  times a small flora's height. **Colours (Kimia, 2026-12-12):**
+  four pastels made as the flora's are:
+  `#e0b394`, `#e09994`, `#e094a8`, `#e094c7`.
   **Its copy (written by Kimia).** The first time one is found, the line
   is "[flora species name] has yielded …", then thereafter "you found a
   tendril" / "you found a peace branch". Which plant yields which is
@@ -945,8 +945,6 @@ comment):
 - The flora's **edges are cleaner than the friends'**, and she prefers
   the friends' "messier, muddier" look. Roughening the flora edges was
   offered and not yet tried.
-- Whether keepsakes take the same recipe and a
-  pastel of their own reds and pinks.
 - Whether curiosities and books are later pulled toward this recipe.
   She has said only that books feel furthest from the world.
 

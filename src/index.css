@@ -3892,21 +3892,6 @@ body {
   color: var(--text-quiet);
 }
 
-/* TEMPORARY (T5.3l): the keepsake-colour shelf. */
-.keepsake-shelf {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: center;
-  gap: var(--space-4);
-  list-style: none;
-  padding: 0;
-}
-
-.keepsake-option {
-  margin-bottom: var(--space-5);
-}
-
 /* TEMPORARY (T5.3, 2026-07-24): the texture-library swatches — the §8
    surface vocabulary drawn at a readable size for the eyeball pass. A
    plain wrapped shelf; each swatch is a rounded SVG tile with its name

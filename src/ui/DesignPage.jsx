@@ -50,12 +50,6 @@
 // shows exactly what that ground will show, side by side and in the
 // friends' and flora's own scale.
 
-import Flora from './Flora.jsx'
-import Keepsake from './Keepsake.jsx'
-import { FLORA_COLOURS } from './floraColours.js'
-import { toneAtLightness } from './friendPalettes.js'
-import { KEEPSAKE_SHAPES } from './keepsakeShapes.js'
-import { REGION_FLORA_SHAPES } from '../game/floraShapes.js'
 import Curiosity, { CuriosityDefs, curiosityCanonKey } from './Curiosity.jsx'
 import { OBJECT_CANON, objectSize } from './objectCanon.js'
 import { baseWhereSmallestIs } from './friendCanon.js'
@@ -331,76 +325,10 @@ function OneRecipeShelf() {
   )
 }
 
-/*
- * KEEPSAKE COLOURS, AGAIN (T5.3l, opened 2026-12-12). The flora turned pastel,
- * so the keepsakes follow: the same saturation and lightness, on the warm side
- * of the wheel. Three sets of four to choose between, each with all sixteen
- * keepsakes at their real Abode size and the six flora colours underneath.
- */
-const KEEPSAKE_BASE = baseWhereSmallestIs(24) // px — the Abode's own base
-
-// The flora's formula (floraColours.js) at these hues.
-const KEEPSAKE_OPTIONS = [
-  { name: 'A', hues: [24, 4, 344, 320] },
-  { name: 'B', hues: [32, 14, 352, 330] },
-  { name: 'C', hues: [38, 16, 348, 316] },
-].map(({ name, hues }) => ({
-  name,
-  colours: hues.map((hue) =>
-    toneAtLightness({ hue, saturation: 55, lift: 40 }, 55),
-  ),
-}))
-
-function KeepsakeColourShelf() {
-  return (
-    <section className="design-family" aria-label="keepsake colours">
-      <h3>keepsake colours</h3>
-      {KEEPSAKE_OPTIONS.map(({ name, colours }) => (
-        <div key={name} className="keepsake-option">
-          <p className="curio-name">
-            {name} · {colours.join(' ')}
-          </p>
-          <ul className="keepsake-shelf">
-            {KEEPSAKE_SHAPES.map(({ flora }, region) => (
-              <li key={flora}>
-                <Keepsake
-                  findId={`shelf-${flora}`}
-                  region={region}
-                  worldSeed="shelf"
-                  base={KEEPSAKE_BASE}
-                  unit="px"
-                  idPrefix={`shelf-${name}-`}
-                  colour={colours[region % colours.length]}
-                />
-              </li>
-            ))}
-          </ul>
-          <ul className="keepsake-shelf">
-            {FLORA_COLOURS.map(({ hex }, i) => (
-              <li key={hex} style={{ color: hex }}>
-                <Flora
-                  completionId={`shelf-${i}`}
-                  worldSeed="shelf"
-                  shape={REGION_FLORA_SHAPES[i]}
-                  base={KEEPSAKE_BASE}
-                  unit="px"
-                  idPrefix={`shelf-${name}-`}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </section>
-  )
-}
-
 function DesignPage({ onBack }) {
   return (
     <section className="stub-page design-page">
       <h2>design assets</h2>
-
-      <KeepsakeColourShelf />
 
       <OneRecipeShelf />
 
