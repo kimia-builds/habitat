@@ -904,8 +904,8 @@ removed and nothing else is changed.
 the darkest shade.
 
 **The baluhm needs no cleaning** (2026-12-12): its trace has no specks,
-holes or loose parts. It stands on the shelf as the game draws it,
-waiting to be judged.
+holes or loose parts. She approved it as the game draws it ("Good, next
+friend", 2026-12-12).
 
 **ONE FLORA SIZE: SMALL** (Kimia, 2026-11-15). The large collectible
 class is retired: a flora in the Abode is always the small size (0.28 in
