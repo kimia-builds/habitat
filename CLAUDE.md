@@ -130,7 +130,7 @@ Kimia is a non-coder. Therefore:
   between streams (composting flora yields NO fungi). The single
   allowed link: region discovery expands the Market's rotation pool.
 - Flora are optional to gather and always compostable; composted flora
-  re-enter the world. Reading material is never discarded — until T5.6 builds donating (decided 2026-12-12, spec §5b). Fungi go
+  re-enter the world. Books leave the shelf only if the user donates them (spec §5b); literacy is kept. Fungi go
   straight to the wallet.
 - Objects are PURCHASED at the Market, never dropped. Buy and return
   prices are always identical — no penalty, no spread, ever. The

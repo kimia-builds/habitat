@@ -8151,3 +8151,13 @@ cannot also scroll), and a press the browser cancels changes nothing.
 Composting or selling is now by dragging only; there is no keyboard route.
 
 Not built: the first-time explanations and donating books.
+
+## T5.6 build notes — donating books (2026-12-12)
+
+Dragging a book out of the bookshelf and letting go on the space below
+donates it, using the Abode's DropZone and drag ghost (the soil test and
+edge-scroll numbers moved to `GivingBack.jsx` so both pages share them).
+The donated id is stored in `donatedBooks` (storage v14); the drop stays
+on its completion, so literacy is untouched. The other books keep their
+default slots. The Farsi slot `bookcase.donate` is blank, so Farsi shows
+the English word for now. No first-time warning yet (its own task).

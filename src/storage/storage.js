@@ -3,7 +3,7 @@
 // single key, wrapped in a versioned envelope:
 //
 //   {
-//     schemaVersion: 12,
+//     schemaVersion: 14,
 //     habits:      [...],   // since v2 each carries scheduleHistory
 //                           // and archivedAt — see game/habits.js
 //     completions: [...],   // see game/completions.js — since v3 each
@@ -38,6 +38,8 @@
 //                              // bookshelf and which way it faces
 //                              // (no entry = default slot, spine)
 //                              // — see game/bookcase.js, added in T4.2
+//     donatedBooks: [],        // publication ids given away from the
+//                              // bookshelf — added in v14 (T5.6)
 //     abodeLayout: {},         // floraId | purchaseId → { x, y, angle?, z? }
 //                              // — where each gathered flora (and, since
 //                              // T4.3b, each owned market object) stands
@@ -52,6 +54,9 @@
 //                              // always refunds exactly what was paid
 //                              // — see game/market.js, added in T4.3b
 //   }
+//
+// Since v14 (T5.6) the envelope carries `donatedBooks` — books given
+// away. An older app would put them back on the shelf, hence the bump.
 //
 // Since v13 (T6.15) settings carry `weekShape` — 'mon', 'sun' or 'sat',
 // the day each week starts on. A setting, independent of language; it
@@ -86,7 +91,10 @@ import {
 } from '../game/abode.js'
 import { validateCompletion } from '../game/completions.js'
 import { DEFAULT_DAY_CUTOFF_HOUR, SYMBOL_COUNT } from '../game/constants.js'
-import { validateBookcaseLayout } from '../game/bookcase.js'
+import {
+  validateBookcaseLayout,
+  validateDonatedBooks,
+} from '../game/bookcase.js'
 import {
   DEFAULT_WEEK_SHAPE,
   dayKeyFromTimestamp,
@@ -102,7 +110,7 @@ const STORAGE_KEY = 'habitat-data'
 // Exported so tests can assert "the upgrade chain reaches the CURRENT
 // version" rather than hard-coding a number that has to be edited in
 // nine places on every schema bump.
-export const SCHEMA_VERSION = 13
+export const SCHEMA_VERSION = 14
 
 // The world seed: the one random act in the whole drops system —
 // everything after it is a pure function of this string (T3.1's
@@ -130,6 +138,7 @@ export function emptyData() {
     worldSeed: newWorldSeed(),
     floraDecisions: {},
     bookcaseLayout: {},
+    donatedBooks: [],
     abodeLayout: {},
     purchases: [],
   }
@@ -144,6 +153,10 @@ export function emptyData() {
 // upgrade moment stands in. Anything malformed is left untouched for
 // validateData to complain about properly.
 function upgradeData(data, now = Date.now()) {
+  return upgradeV13toV14(upgradeToV13(data, now))
+}
+
+function upgradeToV13(data, now) {
   return upgradeV12toV13(
     upgradeV11toV12(
       upgradeV10toV11(
@@ -356,7 +369,19 @@ function upgradeV12toV13(data) {
     typeof data.settings === 'object' && data.settings !== null
       ? { weekShape: DEFAULT_WEEK_SHAPE, ...data.settings }
       : data.settings
-  return { ...data, schemaVersion: SCHEMA_VERSION, settings }
+  return { ...data, schemaVersion: 13, settings }
+}
+
+// v13 -> v14 (T5.6): books can be donated. Nobody could before, so the
+// list starts empty.
+function upgradeV13toV14(data) {
+  if (typeof data !== 'object' || data === null) return data
+  if (data.schemaVersion !== 13) return data
+  return {
+    ...data,
+    schemaVersion: 14,
+    donatedBooks: data.donatedBooks ?? [],
+  }
 }
 
 // Older saves and backups predate completions, settings and (from
@@ -465,6 +490,7 @@ function validateData(data) {
   }
   validateFloraDecisions(data.floraDecisions)
   validateBookcaseLayout(data.bookcaseLayout)
+  validateDonatedBooks(data.donatedBooks)
   validateAbodeLayout(data.abodeLayout)
   validatePurchases(data.purchases)
 }

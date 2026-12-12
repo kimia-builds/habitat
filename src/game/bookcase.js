@@ -29,6 +29,10 @@
 // pruneBookcaseLayout — called on every save — takes the book's stored
 // place with it. As if it was never there.
 //
+// DONATING (T5.6, 2026-12-12): a book given away leaves the shelf for
+// good. Its id joins `donatedBooks` (storage v14). The drop itself stays
+// on the completion, so the literacy it gave is kept.
+//
 // READING IS TRACKED NOWHERE (spec 2026-07-19): this module knows
 // positions and facings, nothing about reading. The read button opens
 // the spread popup and not a byte of that ever reaches this file.
@@ -79,8 +83,8 @@ export function defaultSlot(index) {
 // resolved: the stored place when Kimia has given it one, its default
 // slot otherwise. Layout entries whose publication no longer exists
 // (undone, deleted) are simply ignored.
-export function bookcaseItems(completions, layout) {
-  return readingItemsFrom(completions).map((item, index) => {
+export function bookcaseItems(completions, layout, donated = []) {
+  const items = readingItemsFrom(completions).map((item, index) => {
     const stored = layout[item.id]
     const slot = defaultSlot(index)
     return {
@@ -90,6 +94,34 @@ export function bookcaseItems(completions, layout) {
       facing: stored?.facing ?? 'spine',
     }
   })
+  // Filtered after the slots are dealt, so giving one book away never
+  // slides the others into new places.
+  const gone = new Set(donated)
+  return items.filter((item) => !gone.has(item.id))
+}
+
+// Give one book away. Returns a NEW list; there is no way back.
+export function donateBook(donated, completions, publicationId) {
+  findPublication(completions, publicationId)
+  if (donated.includes(publicationId)) {
+    throw new Error('This book has already been donated.')
+  }
+  return [...donated, publicationId]
+}
+
+// Forget donations whose drop is gone (undo, delete-forever, import).
+export function pruneDonatedBooks(donated, completions) {
+  const alive = new Set(readingItemsFrom(completions).map((item) => item.id))
+  return donated.filter((id) => alive.has(id))
+}
+
+export function validateDonatedBooks(donated) {
+  if (
+    !Array.isArray(donated) ||
+    donated.some((id) => typeof id !== 'string' || id === '')
+  ) {
+    throw new Error('Donated books must be a list of publication ids.')
+  }
 }
 
 // The publication's place right now, stored or default — used when a
@@ -157,8 +189,9 @@ export function faceBook(layout, completions, publicationId, facing) {
 // Drop places whose publication is gone (undo, delete-forever, or an
 // import into a different history). Called on every save, so the
 // stored map never carries ghosts.
-export function pruneBookcaseLayout(layout, completions) {
+export function pruneBookcaseLayout(layout, completions, donated = []) {
   const alive = new Set(readingItemsFrom(completions).map((item) => item.id))
+  for (const id of donated) alive.delete(id)
   const pruned = {}
   for (const [publicationId, place] of Object.entries(layout)) {
     if (alive.has(publicationId)) pruned[publicationId] = place

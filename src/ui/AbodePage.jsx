@@ -59,7 +59,15 @@ import Curiosity, {
 } from './Curiosity.jsx'
 import Flora, { floraBox, floraColour } from './Flora.jsx'
 import Friend from './Friend.jsx'
-import { Crumble, DragGhost, DropZone } from './GivingBack.jsx'
+import {
+  Crumble,
+  DragGhost,
+  DropZone,
+  EDGE_SCROLL_EVERY_MS,
+  EDGE_SCROLL_STEP_PX,
+  EDGE_SCROLL_ZONE_PX,
+  isOverZone,
+} from './GivingBack.jsx'
 import ObjectGlyph from './ObjectGlyph.jsx'
 import { floraBaseWhereSmallestIs } from './floraCanon.js'
 import { FRIEND_CATEGORIES } from '../game/constants.js'
@@ -129,13 +137,6 @@ const DRAG_THRESHOLD_PX = 4
 // — a hair's move there swings the angle wildly — so the turn waits until
 // the pointer is outside it.
 const DIAL_DEAD_ZONE_PX = 6
-
-// THE SOIL IS OUT PAST THE FRAME, often off the bottom of the window, and a
-// hand holding something cannot also scroll. So a drag that comes this close
-// to the window's bottom edge walks the page down, a step at a time.
-const EDGE_SCROLL_ZONE_PX = 70
-const EDGE_SCROLL_STEP_PX = 12
-const EDGE_SCROLL_EVERY_MS = 16
 
 // Room round the dragged figure for its glow and for any turn it wears.
 const GHOST_MARGIN = 24
@@ -282,18 +283,6 @@ function AbodePage({
     }
   }
 
-  // Is this point of the window on the soil below the frame?
-  function isOverZone(clientX, clientY) {
-    const rect = zoneRef.current?.getBoundingClientRect()
-    if (!rect || rect.width === 0) return false
-    return (
-      clientX >= rect.left &&
-      clientX <= rect.right &&
-      clientY >= rect.top &&
-      clientY <= rect.bottom
-    )
-  }
-
   // One press on one item: watch the pointer on the WINDOW (so a drag
   // can leave the item, and the frame, and still track), decide at release
   // what it was. The bookcase's exact pattern.
@@ -353,7 +342,7 @@ function AbodePage({
         clientY: press.clientY,
         outside:
           !!point && (point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1),
-        over: isOverZone(press.clientX, press.clientY),
+        over: isOverZone(zoneRef.current, press.clientX, press.clientY),
       })
     }
     function edgeScroll() {
@@ -382,7 +371,9 @@ function AbodePage({
       if (!upEvent) return
       if (!press.dragging) {
         onRaise?.(press.id)
-      } else if (isOverZone(upEvent.clientX, upEvent.clientY)) {
+      } else if (
+        isOverZone(zoneRef.current, upEvent.clientX, upEvent.clientY)
+      ) {
         giveBack(item, upEvent)
       } else {
         onMove(press.id, { x: clampUnit(press.x), y: clampUnit(press.y) })

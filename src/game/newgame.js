@@ -66,6 +66,7 @@ export function startNewGame(data, seed = crypto.randomUUID()) {
     })),
     floraDecisions: {},
     bookcaseLayout: {},
+    donatedBooks: [],
     abodeLayout: {},
     purchases: [],
     worldSeed: seed,

@@ -4,6 +4,8 @@
 // sell for a curiosity. These are the three pieces of that which are not
 // the ground itself:
 //
+// The bookshelf uses the first two as well: donate (books).
+//
 //   DropZone  — the soil below the frame. It ALWAYS takes up its room, so
 //               the page can be scrolled to it, and is only seen while
 //               something is being dragged (or just after a flora crumbles
@@ -34,6 +36,25 @@ export function DropZone({ zoneRef, label, colour, shown, over, pulsing }) {
     >
       {label}
     </div>
+  )
+}
+
+// THE SOIL IS OUT PAST THE FRAME, often off the bottom of the window, and a
+// hand holding something cannot also scroll. So a drag that comes this close
+// to the window's bottom edge walks the page down, a step at a time.
+export const EDGE_SCROLL_ZONE_PX = 70
+export const EDGE_SCROLL_STEP_PX = 12
+export const EDGE_SCROLL_EVERY_MS = 16
+
+// Is this point of the window on the soil?
+export function isOverZone(zone, clientX, clientY) {
+  const rect = zone?.getBoundingClientRect()
+  if (!rect || rect.width === 0) return false
+  return (
+    clientX >= rect.left &&
+    clientX <= rect.right &&
+    clientY >= rect.top &&
+    clientY <= rect.bottom
   )
 }
 

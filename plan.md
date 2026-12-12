@@ -417,7 +417,7 @@ tracker. Everything after this is delight, informed by real use.
       - [x] New flora: gather or compost.
       - [ ] First-time explanations, for compost, sell and donate (split
             off 2026-12-12; Kimia writes the words).
-      - [ ] Donate books below the bookshelf.
+      - [x] Donate books below the bookshelf.
 
 - [ ] **T5.7 The bookshelf rework** _(Kimia's brief, 2026-12-12; details
       not yet agreed — settle each with her before building it)_

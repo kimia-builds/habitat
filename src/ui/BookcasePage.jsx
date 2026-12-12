@@ -17,12 +17,23 @@
 //
 // The books are drawn in bookArt.jsx (the "books update", 2026-12-12).
 //
+// DONATING (T5.6): drag a book out of the frame and let go on the soil
+// below. It behaves as giving back does in the Abode. No undo.
+//
 // Publications stay generic ("a novel") until T6.1 names them. No found
 // dates anywhere (Kimia's call, 2026-07-19).
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { arrivalLabel } from './arrivalText.js'
 import { Book, bookLook, bookSize } from './bookArt.jsx'
+import {
+  DragGhost,
+  DropZone,
+  EDGE_SCROLL_EVERY_MS,
+  EDGE_SCROLL_STEP_PX,
+  EDGE_SCROLL_ZONE_PX,
+  isOverZone,
+} from './GivingBack.jsx'
 import { useText } from './language.jsx'
 import { CANVAS_HEIGHT, CANVAS_VIEWBOX, CANVAS_WIDTH } from './worldCanvas.js'
 
@@ -50,14 +61,20 @@ const MIN_HIT_WIDTH = 14
 // A press becomes a drag once the pointer travels this many pixels;
 // anything shorter is a click (the spine ↔ front toggle).
 const DRAG_THRESHOLD_PX = 4
+// Room round the dragged book for its edge.
+const GHOST_MARGIN = 8
 
 function clampUnit(value) {
   return Math.min(1, Math.max(0, value))
 }
 
-function BookcasePage({ items, onMove, onFace, onRead, onBack }) {
+function BookcasePage({ items, onMove, onFace, onRead, onDonate, onBack }) {
   const { t } = useText()
   const svgRef = useRef(null)
+  const zoneRef = useRef(null)
+  // Tidies up a drag still in the air if the page is left mid-drag.
+  const endDragRef = useRef(null)
+  useEffect(() => () => endDragRef.current?.(), [])
   // The book currently being dragged, at its live position — plain
   // component state; the place is committed to storage on pointer-up.
   const [drag, setDrag] = useState(null)
@@ -84,39 +101,84 @@ function BookcasePage({ items, onMove, onFace, onRead, onBack }) {
   // `tap` is what a press that never became a drag does.
   function handlePointerDown(item, event, tap) {
     if (event.button) return // left / primary only
+    event.preventDefault() // a drag across the page never selects its text
     const press = {
       id: item.id,
       startX: event.clientX,
       startY: event.clientY,
+      clientX: event.clientX,
+      clientY: event.clientY,
       x: item.x,
       y: item.y,
       dragging: false,
     }
-    function move(moveEvent) {
-      const distance = Math.hypot(
-        moveEvent.clientX - press.startX,
-        moveEvent.clientY - press.startY,
-      )
-      if (!press.dragging && distance < DRAG_THRESHOLD_PX) return
-      const point = pointToFraction(moveEvent)
-      press.dragging = true
+    let scrollTimer = null
+    function show() {
+      const point = pointToFraction(press)
       if (point) {
         press.x = point.x
         press.y = point.y
       }
-      setDrag({ id: press.id, x: press.x, y: press.y })
+      setDrag({
+        id: press.id,
+        x: press.x,
+        y: press.y,
+        clientX: press.clientX,
+        clientY: press.clientY,
+        outside:
+          !!point && (point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1),
+        over: isOverZone(zoneRef.current, press.clientX, press.clientY),
+      })
     }
-    function up() {
+    function edgeScroll() {
+      if (press.clientY < window.innerHeight - EDGE_SCROLL_ZONE_PX) return
+      const before = window.scrollY
+      window.scrollBy(0, EDGE_SCROLL_STEP_PX)
+      if (window.scrollY !== before) show()
+    }
+    function move(moveEvent) {
+      press.clientX = moveEvent.clientX
+      press.clientY = moveEvent.clientY
+      const distance = Math.hypot(
+        press.clientX - press.startX,
+        press.clientY - press.startY,
+      )
+      if (!press.dragging) {
+        if (distance < DRAG_THRESHOLD_PX) return
+        press.dragging = true
+        scrollTimer = setInterval(edgeScroll, EDGE_SCROLL_EVERY_MS)
+      }
+      show()
+    }
+    function end() {
+      clearInterval(scrollTimer)
       window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', cancel)
+      endDragRef.current = null
+    }
+    function up(upEvent) {
+      end()
       setDrag(null)
-      if (press.dragging) {
-        onMove(press.id, { x: clampUnit(press.x), y: clampUnit(press.y) })
-      } else {
+      if (!press.dragging) {
         tap()
+      } else if (
+        isOverZone(zoneRef.current, upEvent.clientX, upEvent.clientY)
+      ) {
+        onDonate(press.id)
+      } else {
+        onMove(press.id, { x: clampUnit(press.x), y: clampUnit(press.y) })
       }
     }
+    // A press the browser cancels changes nothing at all.
+    function cancel() {
+      end()
+      setDrag(null)
+    }
     window.addEventListener('pointermove', move)
-    window.addEventListener('pointerup', up, { once: true })
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', cancel)
+    endDragRef.current = end
   }
 
   function turn(item) {
@@ -145,6 +207,12 @@ function BookcasePage({ items, onMove, onFace, onRead, onBack }) {
   const fronts = idle.filter((item) => item.facing === 'front')
   const dragged = drag ? items.find((item) => item.id === drag.id) : null
   const ordered = [...spines, ...fronts, ...(dragged ? [dragged] : [])]
+  // Outside the frame the scene clips the book, so it is drawn again on
+  // the pointer.
+  const ghost = dragged && drag.outside ? dragged : null
+  const ghostSize = ghost
+    ? bookSize(ghost.type, ghost.facing, bookLook(ghost.id).height)
+    : null
 
   return (
     <section className="bookcase-page">
@@ -190,6 +258,7 @@ function BookcasePage({ items, onMove, onFace, onRead, onBack }) {
                   tabIndex={0}
                   aria-label={label}
                   transform={`translate(${place.x * WIDTH} ${place.y * HEIGHT})`}
+                  visibility={ghost === item ? 'hidden' : undefined}
                   onPointerDown={(event) =>
                     handlePointerDown(item, event, () => turn(item))
                   }
@@ -234,6 +303,29 @@ function BookcasePage({ items, onMove, onFace, onRead, onBack }) {
             })}
           </svg>
         </div>
+        <DropZone
+          zoneRef={zoneRef}
+          label={t('bookcase.donate')}
+          shown={!!dragged}
+          over={!!dragged && drag.over}
+        />
+        {ghost && (
+          <DragGhost
+            x={drag.clientX}
+            y={drag.clientY}
+            width={ghostSize.width + GHOST_MARGIN}
+            height={ghostSize.height + GHOST_MARGIN}
+            shrunk={drag.over}
+          >
+            <g
+              transform={`translate(${(ghostSize.width + GHOST_MARGIN) / 2} ${
+                ghostSize.height + GHOST_MARGIN
+              })`}
+            >
+              <Book type={ghost.type} facing={ghost.facing} id={ghost.id} />
+            </g>
+          </DragGhost>
+        )}
         <button className="pebble" onClick={onBack}>
           ← <span>{t('nav.backToHabits')}</span>
         </button>

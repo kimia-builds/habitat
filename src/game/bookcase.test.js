@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import {
   BOOK_FACING,
   bookcaseItems,
+  donateBook,
+  pruneDonatedBooks,
+  validateDonatedBooks,
   defaultSlot,
   faceBook,
   placeBook,
@@ -197,5 +200,39 @@ describe('validateBookcaseLayout', () => {
     expect(() =>
       validateBookcaseLayout({ 'c1:0': { x: 0.5, y: 0.5, facing: 'open' } }),
     ).toThrow()
+  })
+})
+
+describe('donating a book', () => {
+  const completions = [completion('c1'), completion('c2')]
+  const ids = () => bookcaseItems(completions, {}).map((item) => item.id)
+
+  it('takes it off the shelf without sliding the others', () => {
+    const before = bookcaseItems(completions, {})
+    const donated = donateBook([], completions, before[0].id)
+    expect(bookcaseItems(completions, {}, donated)).toEqual(before.slice(1))
+  })
+
+  it('refuses a book that is not there, or already gone', () => {
+    expect(() => donateBook([], completions, 'nope:0')).toThrow()
+    expect(() => donateBook([ids()[0]], completions, ids()[0])).toThrow()
+  })
+
+  it('leaves no stored place behind', () => {
+    const id = ids()[0]
+    const layout = { [id]: { x: 0.5, y: 0.5, facing: 'spine' } }
+    expect(pruneBookcaseLayout(layout, completions, [id])).toEqual({})
+  })
+
+  it('is forgotten when the drop itself is undone', () => {
+    expect(pruneDonatedBooks([ids()[0], 'gone:0'], completions)).toEqual([
+      ids()[0],
+    ])
+  })
+
+  it('refuses a malformed list', () => {
+    expect(() => validateDonatedBooks([])).not.toThrow()
+    expect(() => validateDonatedBooks({})).toThrow()
+    expect(() => validateDonatedBooks([''])).toThrow()
   })
 })

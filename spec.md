@@ -283,12 +283,10 @@ opening its own growing world:
   - **Magazines** (common)
   - **Novels** (medium)
   - **Dictionaries** (rare)
-- Reading material is **never discarded** — every piece goes straight to
-  the Bookcase and fills the **literacy meter**, our growing command of
-  the local language.
-  _(To build, decided 2026-12-12: this changes — books may be **donated**
-  (§5b, "Giving things back"). A donated book leaves the shelf for good;
-  the literacy it gave is kept.)_
+- Every piece of reading material goes straight to the Bookcase and
+  fills the **literacy meter**, our growing command of the local
+  language. Books may later be **donated** (§5b, "Giving things back"):
+  a donated book leaves the shelf for good; the literacy it gave is kept.
 - **Two separate measures, two separate rewards (Kimia 2026-10-08).**
   The **literacy level** (the bar) is fed by reading drops and decides
   which **friend** drops can happen. The **reading stage** (new) is a
@@ -633,8 +631,9 @@ region discovery expands what the Market can offer.
     curiosity can be bought back at the same price when it returns to the
     Market, so its explanation must not say it is gone for ever. The words
     are Kimia's (blank slots until she writes them).
-  - **[TO-BUILD] Donating books** below the bookshelf, which reads
-    **donate** and yields nothing.
+  - **Donating books** (built 2026-12-12): dragging a book out of the
+    bookshelf's frame shows the same space below it, reading **donate**.
+    It yields nothing.
 - **Guest Book** (via the rail's _community_): friends made so far.
   Titled **local community**.
 - **Field notes:** the weekly view (T2.3) — browsable weeks in the

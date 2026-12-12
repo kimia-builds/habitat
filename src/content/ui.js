@@ -570,6 +570,11 @@ const DECK = {
     en: 'the bookshelf',
     fa: 'قفسهٔ کتاب',
   },
+  'bookcase.donate': {
+    note: 'The soil below the bookshelf while a book is dragged: give it away.',
+    en: 'donate',
+    fa: '',
+  },
   'bookcase.read': {
     note: 'Screen-reader name of a book you can open. {label} is the book.',
     en: 'read {label}',

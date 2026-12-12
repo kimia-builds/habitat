@@ -21,6 +21,7 @@ const handlers = () => ({
   onMove: vi.fn(),
   onFace: vi.fn(),
   onRead: vi.fn(),
+  onDonate: vi.fn(),
   onBack: vi.fn(),
 })
 
@@ -176,5 +177,40 @@ describe('dragging', () => {
     fireEvent.pointerMove(window, { clientX: 400, clientY: -50 })
     fireEvent.pointerUp(window, { clientX: 400, clientY: -50 })
     expect(spies.onMove).toHaveBeenCalledWith('c1:0', { x: 1, y: 0 })
+  })
+})
+
+describe('donating', () => {
+  // The soil, measured below the 240 x 180 shelf jsdom is given.
+  function drag(clientY) {
+    const h = handlers()
+    const { container } = render(<BookcasePage items={[item('c1:0')]} {...h} />)
+    container.querySelector('.abode-giveback').getBoundingClientRect = () => ({
+      left: 0,
+      right: 240,
+      top: 200,
+      bottom: 260,
+      width: 240,
+      height: 60,
+    })
+    const book = screen.getByRole('button', { name: 'a magazine' })
+    fireEvent.pointerDown(book, { clientX: 72, clientY: 170, button: 0 })
+    fireEvent.pointerMove(window, { clientX: 100, clientY })
+    const shown = container.querySelector('.abode-giveback.shown')
+    fireEvent.pointerUp(window, { clientX: 100, clientY })
+    return { h, shown }
+  }
+
+  it('gives the book away when let go on the soil', () => {
+    const { h, shown } = drag(230)
+    expect(shown).not.toBeNull()
+    expect(h.onDonate).toHaveBeenCalledWith('c1:0')
+    expect(h.onMove).not.toHaveBeenCalled()
+  })
+
+  it('only moves it when let go anywhere else', () => {
+    const { h } = drag(400)
+    expect(h.onDonate).not.toHaveBeenCalled()
+    expect(h.onMove).toHaveBeenCalled()
   })
 })

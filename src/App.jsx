@@ -34,9 +34,11 @@ import {
 } from './game/constants.js'
 import {
   bookcaseItems,
+  donateBook,
   faceBook,
   placeBook,
   pruneBookcaseLayout,
+  pruneDonatedBooks,
 } from './game/bookcase.js'
 import { cameoWin } from './game/cameos.js'
 import {
@@ -535,12 +537,15 @@ function AppBody({ data, setData }) {
       next.floraDecisions,
       next.completions,
     )
+    const donatedBooks = pruneDonatedBooks(next.donatedBooks, next.completions)
     next = {
       ...next,
       floraDecisions,
+      donatedBooks,
       bookcaseLayout: pruneBookcaseLayout(
         next.bookcaseLayout,
         next.completions,
+        donatedBooks,
       ),
       abodeLayout: pruneAbodeLayout(
         next.abodeLayout,
@@ -752,6 +757,18 @@ function AppBody({ data, setData }) {
         data.completions,
         publicationId,
         facing,
+      ),
+    })
+  }
+
+  // Donating (T5.6): the book leaves the shelf; its literacy stays.
+  function handleBookDonate(publicationId) {
+    save({
+      ...data,
+      donatedBooks: donateBook(
+        data.donatedBooks,
+        data.completions,
+        publicationId,
       ),
     })
   }
@@ -2040,7 +2057,12 @@ function AppBody({ data, setData }) {
         <main className="app">
           {overlays}
           <BookcasePage
-            items={bookcaseItems(played, data.bookcaseLayout)}
+            items={bookcaseItems(
+              played,
+              data.bookcaseLayout,
+              data.donatedBooks,
+            )}
+            onDonate={handleBookDonate}
             onMove={handleBookMove}
             onFace={handleBookFace}
             onRead={setReadingItem}
