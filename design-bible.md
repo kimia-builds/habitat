@@ -900,9 +900,12 @@ the point, and what hung below that line is trimmed off.
 2026-12-12). It needed very little: its loose flecks and pinholes are
 removed and nothing else is changed.
 
-**The plip is the ninth, waiting to be judged** (2026-12-12), on the
-shelf beside its original. The ragged hole in its lower body is filled in
+**The plip is the ninth, approved** ("Good, next friend", 2026-12-12). The ragged hole in its lower body is filled in
 the darkest shade.
+
+**The baluhm needs no cleaning** (2026-12-12): its trace has no specks,
+holes or loose parts. It stands on the shelf as the game draws it,
+waiting to be judged.
 
 **ONE FLORA SIZE: SMALL** (Kimia, 2026-11-15). The large collectible
 class is retired: a flora in the Abode is always the small size (0.28 in
@@ -1205,7 +1208,7 @@ than flora is what makes the family buildable at all — see §9a.
 | Fungi               | 1     | single form                                            |
 | Friend categories   | 10    | one shared drift-and-bob, no per-category animation    |
 | Friend individuals  | 55    | body each (10 → 1 down the ladder)                     |
-| Friend cleaning     | 10    | one cleaned trace per category (§9d); 9 made, 1 to go  |
+| Friend cleaning     | 10    | one cleaned trace per category (§9d); 9 made; the baluhm needs none  |
 | Curiosities         | 48    | body (3 per region × 16)                               |
 | Publications        | 30    | spine + cover (10 per type); reading pages are a separate pool of 126 texts |
 | Sky                 | 1     | Abode sky × 4 palettes (shared night sky is CSS, §11a) |

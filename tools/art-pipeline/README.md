@@ -103,8 +103,8 @@ What "cleaning" means, and Kimia's rules for it:
   `plip_before.png` and `plip_after.png`.
 
 Each friend needs its own look and its own dials: which of the three
-problems it has is decided by eye, on the workbench, with Kimia. One
-friend is still to do (plan.md T5.3p).
+problems it has is decided by eye, on the workbench, with Kimia. The
+baluhm needs none of them, so it has no script (plan.md T5.3p).
 
 ## Checking nothing moved
 
