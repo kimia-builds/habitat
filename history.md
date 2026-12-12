@@ -18,9 +18,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 - 2026-12-12 (Kimia): the Market sells keepsakes — only ones already
   found, in a colour the buyer chooses; prices are placeholders. Built.
-- 2026-12-12 (Kimia): the Abode's nebulae were too bright; the three
-  nebula colours and the cloud of all four skies are darkened to 65%
-  brightness, same hues. Built.
+- 2026-12-12 (Kimia): the Abode's nebulae were too bright. Each of the
+  four skies is darkened by one black sheet at 35% over everything,
+  stars included. Dimming the nebula colours themselves was tried first
+  and rejected: it looked patchy and lost the sky's effect. Built.
 - 2026-12-12 (Kimia): party mode fades in and out gently instead of
   switching at once; a 1.2-second cross-fade of the scene. Built.
 - 2026-12-12 (Kimia, judged on the workbench): the Market also sells a

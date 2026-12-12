@@ -2004,7 +2004,8 @@ tokens.css (the stylesheet sizes the box), mirrored as plain numbers in
 way: `worldCanvas.test.js` fails the suite if the two ever disagree.
 
 **The Abode's canvas is filled by one opaque nebula sky** (Kimia's call,
-2026-08-21; the nebulae and clouds kept dark, dimmed 2026-12-12). The soil rectangle and the horizon line are gone: the
+2026-08-21; dimmed 2026-12-12 by a faint black sheet over the whole sky,
+never by changing the nebula colours). The soil rectangle and the horizon line are gone: the
 background is a single sky edge to edge, and everything you have gathered
 or bought stands cleanly on top of it. **Opaque is the design, not an
 implementation detail** — the app's own starfield (§13c) used to show
