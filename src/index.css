@@ -2678,10 +2678,15 @@ body {
    habit tile (.habit-row--dragging): it floats after the hand on the same
    easing, sits a touch larger and lit with a shadow under it, glides into
    its snapped place, then fades back over 600ms. */
+/* Every book glides when its place changes, so a turned cover is seen to
+   push its neighbours aside (and let them back). */
+.book {
+  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
 .book--dragging,
 .book--settling {
   cursor: grabbing;
-  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .book-lift {
@@ -2698,8 +2703,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .book--dragging,
-  .book--settling,
+  .book,
   .book-lift {
     transition: none;
   }

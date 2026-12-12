@@ -35,12 +35,12 @@ import {
 import {
   bookcaseItems,
   donateBook,
-  faceBook,
   keepBook,
   placeBook,
   pruneBookcaseLayout,
   pruneDonatedBooks,
 } from './game/bookcase.js'
+import { turnBook } from './game/shelfTurn.js'
 import { cameoWin } from './game/cameos.js'
 import {
   countFor,
@@ -753,11 +753,12 @@ function AppBody({ data, setData }) {
   function handleBookFace(publicationId, facing) {
     save({
       ...data,
-      bookcaseLayout: faceBook(
+      bookcaseLayout: turnBook(
         data.bookcaseLayout,
-        data.completions,
+        played,
         publicationId,
         facing,
+        data.donatedBooks,
       ),
     })
   }

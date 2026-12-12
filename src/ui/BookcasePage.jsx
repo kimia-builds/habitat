@@ -295,18 +295,17 @@ function BookcasePage({
     return drag && drag.id === item.id ? drag : item
   }
 
-  // Render order is the only z-index: spines first, face-out covers
-  // after them, the dragged book on top of everything. Nothing about
-  // order is ever stored.
-  // A book just dropped stays on top until it has landed — moving it in
-  // the drawing order mid-glide would cut the glide short.
+  // Render order is the only z-index: the dragged (or just dropped) book
+  // goes on top. The rest keep one order whichever way they face, because
+  // re-ordering a book cuts its slide short.
+  // A book just dropped stays on top until it has landed.
   const onTop = drag?.id ?? settling
-  const idle = shelved.filter((item) => item.id !== onTop)
-  const spines = idle.filter((item) => item.facing === 'spine')
-  const fronts = idle.filter((item) => item.facing === 'front')
   const dragged = drag ? shelved.find((item) => item.id === drag.id) : null
   const top = shelved.find((item) => item.id === onTop)
-  const ordered = [...spines, ...fronts, ...(top ? [top] : [])]
+  const ordered = [
+    ...shelved.filter((item) => item.id !== onTop),
+    ...(top ? [top] : []),
+  ]
   // Outside the frame the scene clips the book, so it is drawn again on
   // the pointer.
   const ghost = dragged && drag.outside ? dragged : null

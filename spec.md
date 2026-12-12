@@ -584,7 +584,14 @@ region discovery expands what the Market can offer.
   flora waits above the Abode, with **keep** and **read**. Read opens the
   spread and leaves it waiting. Keep glides it, still glowing, spine out,
   to the free space nearest the top of the shelf; the glow settles once it
-  has. Only kept books can be moved, turned or donated. Books received
+  has. Only kept books can be moved, turned or donated.
+  **Turning moves the neighbours (2026-12-12):** a cover pushes them
+  aside; a spine lets them slide back in snug. On a full shelf, other
+  covers turn to spine, furthest from the clicked book first and only as
+  many as needed; then the end book furthest from it drops to the shelf
+  below, at the same end it left, pushing that shelf along (the same rules
+  apply there). Off the bottom shelf it goes to the highest shelf with
+  room. Turning back undoes none of this; every shelf stays snug. Books received
   before this were stood on the shelves, snug (storage v15); the right side of a face-out cover opens its double-page spread for
   (re-)reading (T3.5). Bare shelves when empty — no prose, no count, no
   dates. Titled **readers library**.

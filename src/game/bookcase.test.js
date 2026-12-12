@@ -1,12 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
-  BOOK_FACING,
   bookcaseItems,
   donateBook,
   pruneDonatedBooks,
   validateDonatedBooks,
   defaultSlot,
-  faceBook,
   placeBook,
   pruneBookcaseLayout,
   SHELF_BASELINES,
@@ -115,7 +113,7 @@ describe('placeBook', () => {
   const completions = [completion('c1'), completion('c2')]
 
   it('records where a book was dragged to, keeping its facing', () => {
-    const turned = faceBook({}, completions, 'c1:0', 'front')
+    const turned = { 'c1:0': { x: 0.5, y: 0.99, facing: 'front' } }
     const moved = placeBook(turned, completions, 'c1:0', { x: 0.3, y: 0.4 })
     expect(moved['c1:0']).toEqual({ x: 0.3, y: 0.4, facing: 'front' })
   })
@@ -138,29 +136,6 @@ describe('placeBook', () => {
     expect(() =>
       placeBook({}, completions, 'c1:0', { x: Number.NaN, y: 0 }),
     ).toThrow()
-  })
-})
-
-describe('faceBook', () => {
-  const completions = [completion('c1'), completion('c2')]
-
-  it('turns a book and freezes its current place into the entry', () => {
-    const faced = faceBook({}, completions, 'c2:0', 'front')
-    // Never moved: the default slot becomes the frozen position, so the
-    // turned book never slides when another book vanishes.
-    expect(faced['c2:0']).toEqual({ ...defaultSlot(1), facing: 'front' })
-  })
-
-  it('keeps a dragged position when the book is turned', () => {
-    const moved = placeBook({}, completions, 'c1:0', { x: 0.2, y: 0.3 })
-    const faced = faceBook(moved, completions, 'c1:0', 'front')
-    expect(faced['c1:0']).toEqual({ x: 0.2, y: 0.3, facing: 'front' })
-  })
-
-  it('refuses unknown facings and unknown books', () => {
-    expect(BOOK_FACING).toEqual(['spine', 'front'])
-    expect(() => faceBook({}, completions, 'c1:0', 'sideways')).toThrow()
-    expect(() => faceBook({}, completions, 'nope:0', 'front')).toThrow()
   })
 })
 

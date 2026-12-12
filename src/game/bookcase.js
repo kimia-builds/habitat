@@ -289,21 +289,6 @@ export function placeBook(layout, completions, publicationId, point) {
   }
 }
 
-// Record which way one book stands ('spine' or 'front'). Its current
-// position is frozen into the entry with it, so a turned book never
-// slides when another book's drop is undone. Returns a NEW map.
-export function faceBook(layout, completions, publicationId, facing) {
-  if (!BOOK_FACING.includes(facing)) {
-    throw new Error(
-      `Unknown book facing "${facing}" — expected one of: ` +
-        BOOK_FACING.join(', '),
-    )
-  }
-  const { item, index } = findPublication(completions, publicationId)
-  const current = currentPlace(layout, item, index)
-  return { ...layout, [publicationId]: { ...current, facing } }
-}
-
 // Drop places whose publication is gone (undo, delete-forever, or an
 // import into a different history). Called on every save, so the
 // stored map never carries ghosts.

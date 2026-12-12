@@ -426,11 +426,12 @@ tracker. Everything after this is delight, informed by real use.
       - [x] Books snap like magnets _(done 2026-12-12)_
       - [x] New books wait above the shelf: keep or read; earlier books
             tidied into place _(done 2026-12-12; more changes to come)_
-      - [ ] Turning a book gently pushes its neighbours and re-snugs them.
+      - [x] Turning a book gently pushes its neighbours and re-snugs them
+            _(done 2026-12-12, with the full-shelf rules)_
       - [ ] The bookcase starts as one row and gains rows as books arrive.
-      - [ ] Full shelf: turning a book to face out turns other face-out
+      - [x] Full shelf: turning a book to face out turns other face-out
             books to spine; if still short, the book furthest from it, at
-            either end, drops to the next shelf.
+            either end, drops to the next shelf _(done 2026-12-12)_
 
 ## M6 — Hardening & content (ongoing)
 

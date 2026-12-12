@@ -20,6 +20,11 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   counts, day fulfilled at N; extras kept).
 - 2026-07-12: habit list manually re-orderable (persists) and
   filterable by symbols (temporary, resets each visit).
+- 2026-12-12: **Turning a book moves the shelf** (Kimia): covers push, spines
+  snug; a full shelf turns other covers only as far as needed, then drops the
+  furthest end book to the same end of the shelf below; turning back reverses
+  nothing. Rows that grow with the collection are next; until then a book off
+  the bottom goes to the highest shelf with room. Built (game/shelfTurn.js).
 - 2026-12-12: **New books wait to be kept** (Kimia): they gather above the
   bookshelf like new flora, with keep and read; keeping glides the book,
   glowing, to the nearest free space. **No book keeps a spaced-out default
