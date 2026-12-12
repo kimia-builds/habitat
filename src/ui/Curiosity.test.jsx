@@ -15,6 +15,7 @@ import Curiosity, {
   curiosityRecipe,
 } from './Curiosity.jsx'
 import { objectDrawnBox, objectSize } from './objectCanon.js'
+import { FLORA_PARTY_DARK } from './floraColours.js'
 
 afterEach(cleanup)
 
@@ -170,6 +171,8 @@ describe('the defs a page needs', () => {
         'curio-bark-vertical',
         'curio-pores-sunken',
         'curio-smoke-pink',
+        // the smoke's party-mode twin
+        'curio-smoke-pink-dark',
         'curio-stone-cratered',
         'curio-charm-wobble',
       ].sort(),
@@ -209,5 +212,32 @@ describe('the pool slots that wear drawings', () => {
     const named = Object.values(DRAWN_CURIOSITIES)
     for (const key of named) expect(curiosityRecipe(key)).toBeDefined()
     expect([...named].sort()).toEqual([...DRAWN].sort())
+  })
+})
+
+describe('in party mode', () => {
+  it('every curiosity is the flora charcoal, with none of its own colour', () => {
+    for (const key of DRAWN) {
+      cleanup()
+      const { container } = render(
+        <Curiosity objectKey={key} base={100} unit="px" dark />,
+      )
+      const painted = container.querySelector('path[d], svg g g')
+      const paint = painted.getAttribute('fill')
+      if (paint && paint !== 'none') expect(paint).toBe(FLORA_PARTY_DARK)
+      else expect(painted.getAttribute('style')).toContain('rgb(36, 36, 36)')
+    }
+  })
+
+  it('drops the textures, and keeps the smoke a charcoal puff', () => {
+    const smoke = render(
+      <Curiosity objectKey="smoke" base={100} unit="px" dark />,
+    ).container.querySelector('path')
+    expect(smoke.getAttribute('filter')).toMatch(/-dark\)$/)
+    cleanup()
+    const stone = render(
+      <Curiosity objectKey="stone-1" base={100} unit="px" dark />,
+    ).container.querySelector('path')
+    expect(stone.hasAttribute('filter')).toBe(false)
   })
 })

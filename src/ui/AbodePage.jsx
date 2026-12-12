@@ -518,6 +518,7 @@ function AbodePage({
           objectKey={item.objectKey}
           worldSeed={worldSeed}
           className="abode-flora-glyph"
+          dark={party}
           x={cx - box.width / 2}
           y={base - box.height}
           width={box.width}
@@ -540,6 +541,7 @@ function AbodePage({
         <Curiosity
           objectKey={drawn}
           base={SCENE_BASE}
+          dark={party}
           x={cx - box.width / 2}
           y={base - box.height}
         />

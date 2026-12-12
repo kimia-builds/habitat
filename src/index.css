@@ -740,7 +740,7 @@ body {
 
 /* PARTY MODE GOES DARK (Kimia, 2026-11-15; design-notes §12e): the stage dims
    so the guests are what the eye finds — the sky drained of colour at about
-   30% brightness, the flora plain charcoal with no glow. */
+   30% brightness, flora and objects plain charcoal with no glow. */
 .abode-scene.party .abode-sky-layer {
   filter: grayscale(1) brightness(0.3);
 }
@@ -816,6 +816,11 @@ body {
    scene's mint. The real flora beside it do not — see below. */
 .abode-flora-glyph {
   filter: drop-shadow(0 0 var(--glow-faint) currentColor);
+}
+
+/* No glow on a placeholder object while the party is on: it is charcoal. */
+.abode-scene.party .abode-flora-glyph {
+  filter: none;
 }
 
 .abode-flora-hold:focus-visible .abode-flora-glyph {

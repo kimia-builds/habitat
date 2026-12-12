@@ -362,7 +362,7 @@ tracker. Everything after this is delight, informed by real use.
               share of this is parked for v2 with p3.)
         - [x] **p10 Party mode goes dark** _(done 2026-12-12; see
               history.md)_ — answered 2026-12-12: the curiosities go
-              charcoal too (the unticked box under T5.6).
+              charcoal too (done, under T5.6).
 - [ ] **T5.4 The gameplay-page canvas** _(opened 2026-08-21, Kimia's
       call)_ — the Abode, the Map, the Library and the Market are the four
       places you go to LOOK at what you have, and they are now one fixed
@@ -423,8 +423,8 @@ tracker. Everything after this is delight, informed by real use.
       - [ ] First-time explanations, for compost, sell and donate (split
             off 2026-12-12; Kimia writes the words).
       - [x] Donate books below the bookshelf.
-      - [ ] Party mode: the curiosities turn the flora's charcoal too, no
-            neon (decided 2026-12-12).
+      - [x] Party mode: the curiosities turn the flora's charcoal too, no
+            neon _(done 2026-12-12)_
 
 - [x] **T5.7 The bookshelf rework** _(Kimia's brief, 2026-12-12; the
       Library accepted as complete for v1 the same day)_

@@ -31,8 +31,10 @@
  * is explicitly not exhaustive.
  */
 
+import { Fragment } from 'react'
 import { CHARM_SHAPES, OBJECT_SHAPE_OVERRIDES } from './CharmSymbol.jsx'
 import { SYMBOL_COLORS } from './symbols.js'
+import { FLORA_PARTY_DARK } from './floraColours.js'
 import { objectDrawnBox, objectSize } from './objectCanon.js'
 import { wobblyBlob, wobblyEllipse, wobblyRect } from './handDrawn.js'
 import {
@@ -340,6 +342,7 @@ const SURFACES = {
     glow: false,
     colour: BABY_PINK,
     Filter: ({ id }) => <SmokeFilter id={id} colour={BABY_PINK} />,
+    DarkFilter: ({ id }) => <SmokeFilter id={id} colour={FLORA_PARTY_DARK} />,
   },
   'stone-cratered': {
     glow: false,
@@ -388,8 +391,13 @@ export function CuriosityDefs({ keys }) {
     <svg width="0" height="0" aria-hidden="true" className="texture-defs">
       <defs>
         {used.map((name) => {
-          const { Filter } = SURFACES[name]
-          return <Filter key={name} id={`curio-${name}`} />
+          const { Filter, DarkFilter } = SURFACES[name]
+          return (
+            <Fragment key={name}>
+              <Filter id={`curio-${name}`} />
+              {DarkFilter && <DarkFilter id={`curio-${name}-dark`} />}
+            </Fragment>
+          )
         })}
       </defs>
     </svg>
@@ -403,6 +411,8 @@ export function CuriosityDefs({ keys }) {
  *              another svg), or 'rem'
  * `x` / `y`    the top-left corner, when this sits inside another svg
  * `className`  extra classes for the svg
+ * `dark`       party mode: one flat charcoal, the flora's, with no texture
+ *              (the smoke stays a puff, in charcoal)
  *
  * Nothing is drawn rather than something wrong being drawn: an unknown key is a
  * bug elsewhere and there is no sensible object to substitute.
@@ -414,6 +424,7 @@ function Curiosity({
   x,
   y,
   className = '',
+  dark = false,
   ...rest
 }) {
   const recipe = RECIPES[objectKey]
@@ -473,7 +484,9 @@ function Curiosity({
             strokeWidth={CHARM_LINE / k}
             strokeLinecap="round"
             strokeLinejoin="round"
-            style={{ color: SYMBOL_COLORS[recipe.charm] }}
+            style={{
+              color: dark ? FLORA_PARTY_DARK : SYMBOL_COLORS[recipe.charm],
+            }}
           >
             {OBJECT_SHAPE_OVERRIDES[recipe.charm] ?? CHARM_SHAPES[recipe.charm]}
           </g>
@@ -495,8 +508,12 @@ function Curiosity({
     >
       <path
         d={recipe.outline(box, recipe.seed)}
-        fill={surface.colour}
-        filter={`url(#curio-${recipe.surface})`}
+        fill={dark ? FLORA_PARTY_DARK : surface.colour}
+        filter={
+          dark
+            ? surface.DarkFilter && `url(#curio-${recipe.surface}-dark)`
+            : `url(#curio-${recipe.surface})`
+        }
       />
     </svg>
   )

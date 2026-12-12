@@ -1647,7 +1647,7 @@ is drained of colour and darkened to about 30% brightness, and the
 friends keep their own-colour glow. Quiet mode is unchanged. Her chosen
 band for the flora is 6%–22% lightness; the seven-tone shading inside it
 waits for the painted flora (plan p6v2). **Every other object goes the
-same charcoal (decided 2026-12-12; curiosities not built yet)** — no
+same charcoal (decided and built 2026-12-12)** — no
 neon, so nothing but the friends is lit.
 
 Greyed out until a friend exists. A dead control is honest here: it

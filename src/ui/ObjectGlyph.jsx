@@ -12,6 +12,7 @@
 // the Map's own range): these things are OF N-Z-D. Neon stays reserved
 // for POP moments, as ever.
 
+import { FLORA_PARTY_DARK } from './floraColours.js'
 import { randomUnit } from '../game/drops.js'
 
 // One seeded number 0..1 for a named part of one curiosity's look.
@@ -105,6 +106,7 @@ function ObjectGlyph({
   objectKey,
   worldSeed,
   className = 'object-glyph',
+  dark = false,
   ...rest
 }) {
   const shape =
@@ -118,7 +120,7 @@ function ObjectGlyph({
     <svg
       viewBox="0 0 24 24"
       className={className}
-      style={{ color: `hsl(${hue} 65% 62%)` }}
+      style={{ color: dark ? FLORA_PARTY_DARK : `hsl(${hue} 65% 62%)` }}
       aria-hidden="true"
       {...rest}
     >

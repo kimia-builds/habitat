@@ -8237,3 +8237,11 @@ language was on; T6.19 filled the Farsi slots but nothing read them.
 
 The 38 plant, keepsake and mother-tree slots are filled in the copy deck;
 no story or name slot is blank in Farsi.
+
+## T5.6 build notes — party mode, the curiosities too (2026-12-12)
+
+`Curiosity` and `ObjectGlyph` take `dark`, and the Abode passes its party
+state. Drawn curiosities are one flat `FLORA_PARTY_DARK` with no texture
+filter; charm objects keep their wobble; the smoke has a second filter in
+charcoal (`curio-smoke-pink-dark`), because without one it is a solid
+blob. Checked in the browser with all fourteen objects and one friend.
