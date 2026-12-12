@@ -3971,6 +3971,27 @@ body {
    between them is the thing you see. The row is wider than the page and
    scrolls sideways, exactly as the world canvas does: the ratios never bend
    to fit a shelf (design-bible §9c). Leaves with the workbench. */
+.trial-sky {
+  position: relative;
+  padding: var(--space-4);
+}
+
+.trial-sky-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.trial-shelf {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
 .curio-shelf-window {
   overflow-x: auto;
   overflow-y: hidden;
