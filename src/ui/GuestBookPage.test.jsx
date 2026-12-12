@@ -5,7 +5,13 @@
 // slots) and the signature animation. The momentary arrival narration
 // (friendIntros) never shows here — it played once, at the arrival.
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { NARRATION } from '../content/narration.js'
 import {
@@ -66,6 +72,22 @@ describe('the Guest Book page', () => {
     )
     expect(screen.getAllByRole('button', { name: plip })).toHaveLength(2)
     expect(screen.getByRole('button', { name: hamdiBulo })).toBeDefined()
+  })
+
+  it('sorts friends into one section per species, ladder order', () => {
+    render(
+      <GuestBookPage
+        friends={[friend(9, 1, 'c1'), friend(0, 1, 'c2'), friend(0, 2, 'c3')]}
+        worldSeed="seed"
+        onBack={() => {}}
+      />,
+    )
+    const lists = screen.getAllByRole('list')
+    expect(lists).toHaveLength(2)
+    expect(within(lists[0]).getAllByRole('button')).toHaveLength(2)
+    expect(within(lists[1]).getAllByRole('button')).toHaveLength(1)
+    // A heading over each section, and none for species not yet met.
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(2)
   })
 
   it("prefers a friend's own name over its species name", () => {

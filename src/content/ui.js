@@ -2089,6 +2089,58 @@ const STORY_DECK = {
     fa: 'لی‌لی',
   },
 
+  // ── The ten species, more than one ──────────────────────────────────────
+  'name.plural.plip': {
+    note: 'Subheading over the plips in the Guest Book.',
+    en: 'plips',
+    fa: 'پلیپ‌ها',
+  },
+  'name.plural.baluhm': {
+    note: 'Subheading over the baluhms in the Guest Book.',
+    en: 'baluhms',
+    fa: 'بالوهم‌ها',
+  },
+  'name.plural.krupengk': {
+    note: 'Subheading over the krupengks in the Guest Book.',
+    en: 'krupengks',
+    fa: 'کروپنگک‌ها',
+  },
+  'name.plural.zala': {
+    note: 'Subheading over the zalas in the Guest Book.',
+    en: 'zalas',
+    fa: 'زالاها',
+  },
+  'name.plural.liwi-bi-jiji': {
+    note: 'Subheading over the liwi bi-jijis in the Guest Book.',
+    en: 'liwi bi-jijis',
+    fa: 'لیوی بی‌جیجی‌ها',
+  },
+  'name.plural.meuhy': {
+    note: 'Subheading over the meuhys in the Guest Book.',
+    en: 'meuhys',
+    fa: 'میوحی‌ها',
+  },
+  'name.plural.rassatt': {
+    note: 'Subheading over the rassatts in the Guest Book.',
+    en: 'rassatts',
+    fa: 'رسّاط‌ها',
+  },
+  'name.plural.woigolp': {
+    note: 'Subheading over the woigolps in the Guest Book.',
+    en: 'woigolps',
+    fa: 'ووی‌گولپ‌ها',
+  },
+  'name.plural.chitu': {
+    note: 'Subheading over the chitus in the Guest Book.',
+    en: 'chitus',
+    fa: 'چیتوها',
+  },
+  'name.plural.hamdi-bulo': {
+    note: 'Subheading over the hamdi bulos in the Guest Book.',
+    en: 'hamdi bulos',
+    fa: 'همدی بولوها',
+  },
+
   // ── The ten species ─────────────────────────────────────────────────────
   'name.species.plip': {
     note:

@@ -3775,6 +3775,12 @@ return 0` right after the era is worked out, so a moment before the
   traced bodies with the eyes as solid dots. Folded into spec §5 and
   design-bible §10b.
 
+- 2026-12-12: The Guest Book is **sectioned by species** (Kimia), each
+  section under a plural subheading ("plips"), in literacy-ladder order,
+  arrival order inside it. A species with no friend yet has no section.
+  Plurals are their own copy-deck slots (`name.plural.*`), hers to
+  rewrite. Folded into spec §5.
+
 ## Closed by tick — T5.3g, T5.3i and T6.19 (2026-10-11)
 
 No new build: every part of these three tasks was already finished, so

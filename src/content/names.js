@@ -50,6 +50,13 @@ export function speciesName(key) {
   return filled(NAMES.species?.[key])
 }
 
+// What more than one of this species are called (the Guest Book's
+// subheadings), or null while its slot is blank. A slot of its own, never
+// the singular with a letter added: languages make plurals differently.
+export function pluralName(key) {
+  return filled(NAMES.plural?.[key])
+}
+
 // What this particular friend is called, or null while its slot is
 // blank. `individual` is 1-based, in arrival order.
 export function individualName(key, individual) {

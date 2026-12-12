@@ -963,6 +963,30 @@ body {
 
 /* T4.4: the Guest Book — visual-first like the ground and the shelf:
    art and names, bare when no friend has arrived yet. */
+.guestbook-book {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.guestbook-book:empty {
+  display: none;
+}
+
+.guestbook-species {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.guestbook-species h3 {
+  margin: 0;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  font-size: 0.9rem;
+  color: var(--text-quiet);
+}
+
 .guestbook-list {
   list-style: none;
   display: flex;

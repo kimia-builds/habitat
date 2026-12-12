@@ -421,7 +421,11 @@ opening its own growing world:
   one-friend-per-tap rule are untouched.
 - Friendships live in the **Guest Book** — a page like the Abode, a
   record of everyone who has welcomed us. (We are the guest here, not
-  the owner.) Titled **local community**. Clicking a character opens a
+  the owner.) Titled **local community**. Friends stand in **one section
+  per species** (2026-12-12), each under its plural name ("plips",
+  `name.plural.*` in the copy deck), in literacy-ladder order and in
+  arrival order inside; a species not yet met has no section. Clicking a
+  character opens a
   **popup card** (2026-07-20): their art, their name, their **card
   text**, and the friends' shared drift-and-bob animation playing. The card text
   is a _second_ narration slot per friend, separate from the momentary

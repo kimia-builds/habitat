@@ -18,7 +18,7 @@
 
 import { useState } from 'react'
 import { FRIEND_CATEGORIES } from '../game/constants.js'
-import { friendDisplayName } from '../content/names.js'
+import { friendDisplayName, pluralName } from '../content/names.js'
 import { narrationSlot } from '../content/narration.js'
 import Friend from './Friend.jsx'
 import { baseWhereSmallestIs } from './friendCanon.js'
@@ -85,30 +85,53 @@ function GuestBookPage({ friends, worldSeed, onBack }) {
     <section className="stub-page guestbook">
       <h2 className="page-title">{t('page.guestbook')}</h2>
       <div className="page-box">
-        <ul className="guestbook-list" aria-label={t('guestbook.friends')}>
-          {friends.map((friend) => {
-            const key = FRIEND_CATEGORIES[friend.category].key
-            const name = friendDisplayName(key, friend.individual)
+        <div
+          className="guestbook-book"
+          role="group"
+          aria-label={t('guestbook.friends')}
+        >
+          {/* One section per species, in literacy-ladder order; inside it,
+            arrival order. A species with no friend yet has no section. */}
+          {FRIEND_CATEGORIES.map(({ key }, category) => {
+            const members = friends.filter((f) => f.category === category)
+            if (members.length === 0) return null
+            const heading = pluralName(key)
             return (
-              <li key={friend.completionId}>
-                <button
-                  className="guestbook-friend"
-                  onClick={() => setSelected(friend)}
-                  aria-label={name ?? t('guestbook.unnamedFriend')}
+              <div className="guestbook-species" key={key}>
+                {heading && <h3>{heading}</h3>}
+                <ul
+                  className="guestbook-list"
+                  aria-label={heading ?? t('guestbook.friends')}
                 >
-                  <Friend
-                    category={friend.category}
-                    individual={friend.individual}
-                    worldSeed={worldSeed}
-                    base={LIST_BASE_REM}
-                    idPrefix="guestbook-list-"
-                  />
-                  {name && <span className="guestbook-name">{name}</span>}
-                </button>
-              </li>
+                  {members.map((friend) => {
+                    const key = FRIEND_CATEGORIES[friend.category].key
+                    const name = friendDisplayName(key, friend.individual)
+                    return (
+                      <li key={friend.completionId}>
+                        <button
+                          className="guestbook-friend"
+                          onClick={() => setSelected(friend)}
+                          aria-label={name ?? t('guestbook.unnamedFriend')}
+                        >
+                          <Friend
+                            category={friend.category}
+                            individual={friend.individual}
+                            worldSeed={worldSeed}
+                            base={LIST_BASE_REM}
+                            idPrefix="guestbook-list-"
+                          />
+                          {name && (
+                            <span className="guestbook-name">{name}</span>
+                          )}
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
             )
           })}
-        </ul>
+        </div>
         {selected && (
           <FriendCard
             friend={selected}
