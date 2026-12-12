@@ -24,6 +24,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   was too small and the words under each heading crowded to the left).
 - 2026-12-12: **Giving-back built without the first-time explanations**
   (Kimia: they are a different task).
+- 2026-12-12: **The reading eye is gone; the cover cracks open** (Kimia,
+  option C of five played on a throwaway page). The right 30% of a face-out
+  cover lifts it and reads; the left 70% turns it back. The bookcase is plain
+  shelf lines, no box. **Books update built.** design-bible §10b.
 - 2026-12-12: **Giving things back is a drag, below the frame** (Kimia,
   after playing a sketch; designed, not built). Flora are abundant and worth
   little, so select, deselect and the words under a held item go. Drag to

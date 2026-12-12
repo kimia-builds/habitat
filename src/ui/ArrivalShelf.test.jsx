@@ -265,14 +265,14 @@ describe('the real flora and friends on the shelf (T5.3i)', () => {
 })
 
 describe('an arriving book (2026-10-11)', () => {
-  it('arrives in the shade it will wear on the Bookcase', async () => {
-    const { BOOK_SHADES, bookLook } = await import('./bookArt.js')
+  it('arrives in the colour it will wear on the Bookcase', async () => {
+    const { bookLook } = await import('./bookArt.jsx')
     const { container } = shelf([{ id: 'c9:1', key: 'magazine' }])
     const art = container.querySelector('.arrival-book-art')
     expect(art).not.toBeNull()
     expect(container.querySelector('.drop-glyph')).toBeNull()
-    expect(art.querySelector('path[fill-opacity]').getAttribute('fill')).toBe(
-      BOOK_SHADES.magazine[bookLook('c9:1').shade],
+    expect(art.querySelector('.book-art').style.color).toBe(
+      bookLook('c9:1').colour,
     )
   })
 })

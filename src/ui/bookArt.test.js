@@ -1,29 +1,28 @@
 import { describe, expect, it } from 'vitest'
-import { BOOK_SHADES, bookArt, bookLook } from './bookArt.js'
+import { BOOK_COLOURS, BOOK_HEIGHTS, bookLook, bookSize } from './bookArt.jsx'
+import { COVER_ART, SPINE_ART } from './bookDesigns.jsx'
 
-describe('the book art (T5.3n, 2026-10-11)', () => {
-  it('gives every type five distinct shades', () => {
-    for (const shades of Object.values(BOOK_SHADES)) {
-      expect(shades).toHaveLength(5)
-      expect(new Set(shades).size).toBe(5)
+describe('the book art (books update, 2026-12-12)', () => {
+  it('gives each type its own six covers with six matching spines', () => {
+    for (const type of ['magazine', 'novel', 'dictionary']) {
+      expect(COVER_ART[type]).toHaveLength(6)
+      expect(SPINE_ART[type]).toHaveLength(6)
     }
   })
 
-  it('a book wears the same shade and wobble every time, picked from its id', () => {
+  it('a book keeps one artwork, colour and height, picked from its id', () => {
     expect(bookLook('c1:0')).toEqual(bookLook('c1:0'))
-    const ids = Array.from({ length: 200 }, (_, i) => `c${i}:0`)
-    const shades = new Set(ids.map((id) => bookLook(id).shade))
-    // Every shade gets used across a real-sized shelf, and nothing else.
-    expect([...shades].sort()).toEqual([0, 1, 2, 3, 4])
-    for (const id of ids) expect(bookLook(id).seed).toBeGreaterThan(0)
+    const looks = Array.from({ length: 400 }, (_, i) => bookLook(`c${i}:0`))
+    expect(new Set(looks.map((l) => l.design)).size).toBe(6)
+    expect(new Set(looks.map((l) => l.colour))).toEqual(new Set(BOOK_COLOURS))
+    expect(new Set(looks.map((l) => l.height))).toEqual(new Set(BOOK_HEIGHTS))
   })
 
-  it('draws beads on both views, and the same look draws the same shapes', () => {
-    const look = { type: 'novel', width: 28.8, height: 115.2, ...bookLook('x') }
-    const spine = bookArt({ ...look, facing: 'spine' })
-    const front = bookArt({ ...look, facing: 'front', width: 78 })
-    expect(spine.beads.length).toBeGreaterThan(5)
-    expect(front.beads.length).toBeGreaterThan(spine.beads.length)
-    expect(bookArt({ ...look, facing: 'spine' }).outline).toBe(spine.outline)
+  it('tells types apart by spine thickness; covers share one shape ratio', () => {
+    const widths = ['magazine', 'novel', 'dictionary'].map(
+      (type) => bookSize(type, 'spine', 100).width,
+    )
+    expect(widths).toEqual([8, 15, 27])
+    expect(bookSize('novel', 'front', 100).width).toBe(66)
   })
 })

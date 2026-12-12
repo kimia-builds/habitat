@@ -421,8 +421,8 @@ tracker. Everything after this is delight, informed by real use.
 
 - [ ] **T5.7 The bookshelf rework** _(Kimia's brief, 2026-12-12; details
       not yet agreed — settle each with her before building it)_
-      - [ ] The books update (design-bible §10b), with the reading eye
-            showing on hover instead of always (mechanism still open).
+      - [x] The books update (design-bible §10b) _(done 2026-12-12: new
+            books, plain shelf lines, the cover crack replaces the eye)_
       - [ ] Books snap like magnets: down onto a shelf, sideways against
             the nearest book or edge, with the feel of the habit tiles.
       - [ ] Turning a book gently pushes its neighbours and re-snugs them.

@@ -320,12 +320,10 @@
   /* ===========================================================================
    * WASHES — fills so faint they read as texture, not colour
    * ========================================================================= */
-  --wash-soil: rgba(255, 255, 255, 0.02); /* the abode's ground */
   --soil: rgba(120, 84, 56, 0.75); /* the patch below the Abode: centre */
   --soil-edge: rgba(92, 62, 40, 0.4); /* …and towards its rim */
   /* the map's silhouette of the unvisited planet */
   --wash-planet: rgba(255, 255, 255, 0.025);
-  --wash-socket: rgba(8, 9, 16, 0.75); /* the dark behind a book's eye */
 
   /* ===========================================================================
    * THE THREE REWARD STREAMS — the everyday pastel register

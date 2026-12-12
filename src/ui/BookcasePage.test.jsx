@@ -65,23 +65,11 @@ describe('the constant bookshelf', () => {
     expect(screen.queryByRole('button', { name: /read/ })).toBeNull()
   })
 
-  it('draws every glow behind every book, never over one (2026-10-11)', () => {
+  it('publications carry no glow (books update, 2026-12-12)', () => {
     const { container } = render(
-      <BookcasePage
-        items={[item('c1:0', 'magazine'), item('c2:0', 'novel')]}
-        {...handlers()}
-      />,
+      <BookcasePage items={[item('c1:0', 'magazine')]} {...handlers()} />,
     )
-    const glows = container.querySelectorAll('.book-glows > path')
-    expect(glows).toHaveLength(2)
-    const firstBook = container.querySelector('.book')
-    const glowLayer = container.querySelector('.book-glows')
-    expect(
-      glowLayer.compareDocumentPosition(firstBook) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy()
-    // The books themselves carry no glow of their own.
-    expect(container.querySelector('.book [filter]')).toBeNull()
+    expect(container.querySelector('[filter]')).toBeNull()
   })
 })
 
@@ -105,7 +93,7 @@ describe('spine ↔ front', () => {
     expect(spies.onFace).toHaveBeenCalledWith('c1:0', 'front')
   })
 
-  it('a face-out cover shows the quiet eye, and a click elsewhere on the cover turns it back', () => {
+  it('a face-out cover offers reading, and a click elsewhere on the cover turns it back', () => {
     const spies = handlers()
     render(
       <BookcasePage
@@ -120,7 +108,7 @@ describe('spine ↔ front', () => {
     expect(spies.onFace).toHaveBeenCalledWith('c1:0', 'spine')
   })
 
-  it('a face-out cover carries only the eye — no type mark (T5.3n, 2026-10-11)', () => {
+  it('a face-out cover has one inner control, for reading', () => {
     const { container } = render(
       <BookcasePage
         items={[item('c1:0', 'magazine', { facing: 'front' })]}
@@ -132,11 +120,13 @@ describe('spine ↔ front', () => {
     expect(container.querySelector('svg svg')).toBeNull()
   })
 
-  it('the eye opens the spread popup — and reading stores nothing (no facing flip)', () => {
+  it('the read side opens the spread popup — and reading stores nothing (no facing flip)', () => {
     const spies = handlers()
     const front = item('c1:0', 'dictionary', { facing: 'front' })
     render(<BookcasePage items={[front]} {...spies} />)
-    fireEvent.click(screen.getByRole('button', { name: 'read a dictionary' }))
+    const zone = screen.getByRole('button', { name: 'read a dictionary' })
+    fireEvent.pointerDown(zone, { clientX: 20, clientY: 150 })
+    fireEvent.pointerUp(window, { clientX: 20, clientY: 150 })
     expect(spies.onRead).toHaveBeenCalledWith(front)
     expect(spies.onFace).not.toHaveBeenCalled()
     expect(spies.onMove).not.toHaveBeenCalled()

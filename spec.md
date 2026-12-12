@@ -577,7 +577,7 @@ region discovery expands what the Market can offer.
 - **Bookcase** (via literacy meter or the rail's _library_): one
   **constant bookshelf** (T4.2) holding every publication ever received
   — floating, draggable books, each spine or face-out, the arrangement
-  remembered; any publication's eye opens its double-page spread for
+  remembered; the right side of a face-out cover opens its double-page spread for
   (re-)reading (T3.5). Bare shelves when empty — no prose, no count, no
   dates. Titled **readers library**.
 - **Market** (via fungus meter or the rail): the rotating stall; buy and

@@ -1065,26 +1065,17 @@ years without ever being complete too early.
 
 **Types.** Magazines · novels · dictionaries.
 
-**Count — 15 looks.** Five shades of each type's colour (settled
-2026-10-11 in T5.3n, replacing the earlier "ten of each"). Type governs **drop
-rarity** (spec §5), not count. A book wears one shade for ever, picked
-from its own id, so nothing about it is stored. The look count is
-**independent of the reading pool** (Kimia 2026-10-08): the texts inside are a separate
-pool of 126 (spec §5 Stream 2), not one per cover.
+**Count.** Eighteen artworks (six per type) × six colours × three heights.
+Type governs **drop rarity** (spec §5), not count. A book wears one look for
+ever, picked from its own id, so nothing about it is stored. The look count
+is **independent of the reading pool** (Kimia 2026-10-08): the texts inside
+are a separate pool of 126 (spec §5 Stream 2), not one per cover.
 
-**Form.** Familiar Earth-like book forms read through Habitat's graphic
-style — recognisable silhouettes, no overly sharp lines in any view.
-Kimia's T5.3n design (2026-10-11), picked by eye off option sheets: an almost-solid
-block of colour (92%); a gently wobbled outline in a darker shade
-(calmed the same day — Kimia found the first version too wobbly); a border of small, uneven **beads** just inside the edge
-(a single bead column down a spine); and a darker wavy **masthead
-band** across the top, about a third of a cover and a fifth of a spine.
-Beads that land on the band turn pale. The cover carries **only the
-eye** — no type mark, since a click anywhere on a book turns it. The
-three types keep their sizes: slim magazine, middling novel, thick
-dictionary. Drawn in `src/ui/bookArt.js`. The same front cover, in the
-same shade, is what arrives in the drop popups (2026-10-11): small on the
-arrival shelf, large on the first-time reveal (`src/ui/BookFigure.jsx`).
+**Form, colour and light** are set out under "The C1 look" below (the
+"books update", built 2026-12-12). No glow. The same front cover arrives in
+the drop popups: small on the arrival shelf, large on the first-time reveal
+(`src/ui/BookFigure.jsx`). Drawn in `src/ui/bookArt.jsx`, artwork in
+`src/ui/bookDesigns.jsx`.
 
 **Pictures inside (Kimia, 2026-10-12, T5.3o).** What an open book shows
 is drawn in the market charms' own style: line only, one pen weight
@@ -1093,16 +1084,6 @@ charm colours, each picture at a fixed 130px. Charms and rail symbols
 keep their own colours; the rest are spread across the six by eye.
 Traced shapes (flora, keepsakes, the plip and baluhm bodies) are
 outlined, never filled. `src/ui/readingPictures.jsx`.
-
-**Colour.** Soft pastels, one family per type, five shades each:
-**purple** magazines, **aquamarine** novels, **baby-pink**
-dictionaries. (This replaces "a single block colour anywhere on the
-spectrum".)
-
-**Light.** A **strong** glow in each type's own middle shade (Kimia
-2026-10-11, option D of four; it was faint before). The glow always
-sits **behind every book**: a neighbour's glow never covers a book's
-outline. Same glow in the drop popups.
 
 **Two canonical assets per publication:**
 
@@ -1116,17 +1097,12 @@ versions of in-game objects, evenly simplified, a stylistic choice only.
 All of it is Kimia-made, never AI-generated (the standing content rule,
 CLAUDE.md). The cover is not canonically tied to the text inside.
 
-##### Books update — decided, ready to build
+##### The C1 look (the "books update", built 2026-12-12)
 
-"Books update" is Kimia's name for building everything from here to §11.
-Where it differs from the description above (colours, sizes, beads, band,
-glow, "only the eye"), this wins.
-
-**C1 reading material, general (Kimia, 2026-12-12) — chosen, not built
-yet.** The next look for publications, brought in line with the cleaner
-lines of the habit sections. Everything above still describes what the app
-draws today. Reference sheet (a sample shelf):
-`design/reading-material-c1.svg`.
+**C1 reading material (Kimia, 2026-12-12),** in line with the cleaner lines
+of the habit sections. Reference sheet (a sample shelf):
+`design/reading-material-c1.svg`. The bookcase is three plain shelf lines,
+no box.
 
 **Shape and spine thickness tell the three types apart.** Cover and spine
 art cannot be relied on for that.
@@ -1150,7 +1126,7 @@ art cannot be relied on for that.
 - **Rejected:** ribbons, a folded paper corner, thumb notches ("cratering")
   on dictionaries.
 
-**Artwork set (Kimia, 2026-12-12) — locked in, not built yet.** Eighteen
+**Artwork set (Kimia, 2026-12-12) — built.** Eighteen
 designs, each a cover with its matching spine; the seed picks one and the
 publication keeps it, face-out or spine-out. Reference sheet:
 `design/reading-material-artwork.svg`. Its colours are only for show, and
@@ -1168,11 +1144,10 @@ separately.
 - **No mixing:** a magazine only ever gets an M design, a novel an N, a
   dictionary a D (Kimia, 2026-12-12). This replaces "any type may carry any
   design" above; colour and height stay open to every type.
-- **Still to ask Kimia before building:** the sheets leave out the eye that
-  opens a publication for reading. The control has to stay reachable; how it
-  looks on the new books is not decided.
-  Kimia wants it to show on hover rather than sit there permanently
-  (2026-12-12); the exact mechanism is still open (plan T5.7).
+- **Reading (Kimia, 2026-12-12, option C of five played):** no eye. On a
+  face-out cover, pointing at the right 30% lifts the cover a crack to show
+  pages, and a click there reads; a click on the left 70% turns the book
+  back to its spine.
 
 ### 11. Environment assets
 

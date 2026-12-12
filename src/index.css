@@ -2649,59 +2649,57 @@ body {
   display: block;
 }
 
-/* The frame and planks: quiet, barely-there — the shelf itself never
-   changes; only the books move. */
-/* The shelf's lines. Since T5.4 the scene is 1:1 with pixels, so these
-   say the widths they always DREW: a 1-unit line in the old 240-unit
-   frame reached the screen 2.4px wide. Same picture, honest numbers. */
-.bookshelf-frame {
-  fill: var(--wash-soil);
-  stroke: var(--hairline);
-  stroke-width: 2.4;
-}
-
+/* The shelf's lines: quiet and plain — the shelf itself never changes;
+   only the books move. */
 .bookshelf-plank {
   stroke: var(--hairline);
-  stroke-width: 2.4;
+  stroke-width: 3;
+  stroke-linecap: round;
 }
 
-/* A book (T5.3n, 2026-10-11): its colours, beads and band are drawn in
-   bookArt.js — only the edge's weight and the focus ring live here. */
+/* A book (books update, 2026-12-12): drawn in bookArt.jsx — only the
+   edge's weight, the focus ring and the lifting cover live here. */
 .book {
   cursor: grab;
   outline: none;
 }
 
 .book-edge {
-  stroke-width: 2;
+  stroke-width: 1.5;
 }
 
 .book:focus-visible .book-edge {
   stroke-width: 3.5;
 }
 
-/* The read button on a face-out cover: a small quiet eye. */
-.book-eye {
+.book-hit,
+.book-read-zone {
+  fill: transparent;
+}
+
+/* The right side of a face-out cover opens the book: pointing at it lifts
+   the cover a crack to show the pages (Kimia, option C, 2026-12-12). */
+.book-read-zone {
   cursor: pointer;
   outline: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-opacity: 0.8;
-  stroke-width: 2.4;
 }
 
-.book-eye circle:first-child {
-  fill: var(--wash-socket);
+.book-leaf {
+  transform-origin: 0 0;
+  transition: transform 0.25s ease-out;
 }
 
-.book-eye-pupil {
-  fill: currentColor;
-  stroke: none;
+.book-pages {
+  opacity: 0;
+  transition: opacity 0.2s;
 }
 
-.book-eye:focus-visible,
-.book-eye:hover {
-  stroke-opacity: 1;
+.book:has(.book-read-zone:hover, .book-read-zone:focus-visible) .book-leaf {
+  transform: scaleX(0.84) skewY(-3deg);
+}
+
+.book:has(.book-read-zone:hover, .book-read-zone:focus-visible) .book-pages {
+  opacity: 1;
 }
 
 .habit-list {

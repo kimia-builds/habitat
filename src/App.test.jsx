@@ -2381,9 +2381,11 @@ describe('read now / read later + the spread popup (T3.5)', () => {
     // The face-out cover's quiet eye re-opens the spread popup — and
     // reading stores nothing, ever (no read/unread state exists).
     const beforeRead = rawStored()
-    fireEvent.click(
-      within(shelfPage).getByRole('button', { name: 'read a magazine' }),
-    )
+    const readZone = within(shelfPage).getByRole('button', {
+      name: 'read a magazine',
+    })
+    fireEvent.pointerDown(readZone)
+    fireEvent.pointerUp(window)
     expect(screen.getByRole('dialog', { name: 'a magazine' })).toBeDefined()
     fireEvent.click(screen.getByRole('button', { name: 'close' }))
     expect(rawStored()).toBe(beforeRead)
