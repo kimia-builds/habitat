@@ -907,6 +907,10 @@ the darkest shade.
 holes or loose parts. She approved it as the game draws it ("Good, next
 friend", 2026-12-12).
 
+**All the friends are approved for now** (Kimia, 2026-12-12), the liwi
+bi-jiji and the chitu included. This settles the "waiting" and "parked"
+notes above.
+
 **ONE FLORA SIZE: SMALL** (Kimia, 2026-11-15). The large collectible
 class is retired: a flora in the Abode is always the small size (0.28 in
 the shared scale, §9a). Seen at that size the painted shading reads as

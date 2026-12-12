@@ -320,20 +320,9 @@ tracker. Everything after this is delight, informed by real use.
             cleaned, two flora painted (keys `6` and `1`). NOTHING IS IN
             THE GAME YET. As ever, one visible slice at a time, each
             judged by Kimia on the workbench before the next.
-        - [ ] **p1 The chitu, judged** — rebuilt and seen on 2026-11-16,
-              then parked: "still not good enough". Needs another look
-              with her.
-        - [ ] **p2 Clean the other seven friends** — plip, baluhm, liwi
-              bi-jiji, meuhy, rassatt, woigolp, hamdi bulo. _(Hamdi bulo
-              done and approved 2026-11-16. Woigolp done and approved the
-              same day. Liwi bi-jiji cleaned, not explicitly approved.
-              Rassatt, meuhy and plip approved 2026-12-12. Baluhm approved
-              as drawn the same day. Left: liwi bi-jiji's verdict, and the
-              chitu, parked as "still not good enough".)_ One at a
-              time on the shelf. For each, look first and say which of
-              the three repairs it needs (specks, holes, loose limbs);
-              reattach, never remove. She cannot see the larger friends
-              in her own game yet, so the shelf is where she meets them.
+        - [x] **p1 The chitu, judged** _(approved for now 2026-12-12)_
+        - [x] **p2 Clean the other friends** _(all approved 2026-12-12;
+              build notes in history.md)_
         - [ ] **p3 Paint the other fourteen flora** — the silhouette
               pictures are ready in `tools/art-pipeline/silhouettes/`.
               Kimia runs each through ChatGPT with the fixed prompt and
