@@ -46,13 +46,20 @@ r=rassatt.clean_rassatt()
 out['rassatt']=dict(silhouette=path(r['sil']), shades=[], layers=[path(b) for b in r['layers']], greys=rassatt.GREYS)
 print('rassatt', [len(path(b)) for b in r['layers']])
 # THE MEUHY (2026-12-12, meuhy.py): a light trace; its few loose flecks and
-# pinholes removed. Already stacked in the game's own paint order.
+# pinholes removed. Already stacked in the game's own paint order, so it
+# carries no `greys` of its own and is painted in the trace's.
 import meuhy
 r=meuhy.clean_meuhy()
-out['meuhy']=dict(silhouette=path(r['sil']), shades=[], layers=[path(b) for b in r['layers']], greys=meuhy.GREYS)
+out['meuhy']=dict(silhouette=path(r['sil']), shades=[], layers=[path(b) for b in r['layers']])
 print('meuhy', [len(path(b)) for b in r['layers']])
+# THE PLIP (2026-12-12, plip.py): the hole in its lower body filled, darkest shade. Painted in
+# the trace's own greys, like the meuhy.
+import plip
+r=plip.clean_plip()
+out['plip']=dict(silhouette=path(r['sil']), shades=[], layers=[path(b) for b in r['layers']])
+print('plip', [len(path(b)) for b in r['layers']])
 head='''/*
- * cleanedFriends.js — eight friends cleaned: krupengk, zala, chitu, hamdi bulo, liwi bi-jiji, woigolp, rassatt, meuhy
+ * cleanedFriends.js — nine friends cleaned: krupengk, zala, chitu, hamdi bulo, liwi bi-jiji, woigolp, rassatt, meuhy, plip
  * =============================================================================
  * CANDIDATES ON THE WORKBENCH, not yet in the game. Kimia found these two
  * traces too grainy, with "gaping holes under the eyes, filled with weird
@@ -117,6 +124,10 @@ head='''/*
  *
  * THE MEUHY is the eighth (2026-12-12). A light trace: only a few loose
  * flecks and pinholes, which are removed. Nothing else is changed.
+ *
+ * THE PLIP is the ninth (2026-12-12). The ragged hole in its lower body and
+ * the small ones round it are filled in its darkest shade, and loose
+ * flecks are removed. Its open notches and faceted edge are as traced.
  *
  * MADE BY tools/art-pipeline (raw.py, then export.py). Do not edit by hand.
  * =========================================================================== */

@@ -211,9 +211,9 @@ function CuriosityShelf() {
  * SMALL flora size only. The friends' glow here is the flora's (the aura
  * inside the drawing, without the stylesheet's extra halo). The chitu stands
  * beside them for scale, with its loose tendrils joined back on. What is
- * still waiting to be judged on this shelf is the meuhy, which stands
- * there twice: as the game draws it, then cleaned (loose flecks and pinholes
- * removed).
+ * still waiting to be judged on this shelf is the plip, which stands
+ * there twice: as the game draws it, then cleaned (the hole in its lower body
+ * filled).
  *
  * Everything stands at its canonical size on one base (design-bible §9c: the
  * canon holds on the workbench too). Nothing here is in the game yet.
@@ -230,10 +230,11 @@ const PAIR_FRIENDS = [
   { key: 'liwi-bi-jiji', colour: FRIEND_COLOURS[4], cleaned: true },
   { key: 'woigolp', colour: FRIEND_COLOURS[2], cleaned: true },
   { key: 'rassatt', colour: FRIEND_COLOURS[8], cleaned: true },
-  // The meuhy twice (2026-12-12): the game's own drawing, then the
-  // cleaned candidate, so the two can be judged side by side.
-  { key: 'meuhy', colour: FRIEND_COLOURS[5], cleaned: false },
   { key: 'meuhy', colour: FRIEND_COLOURS[5], cleaned: true },
+  // The plip twice (2026-12-12): the game's own drawing, then the
+  // cleaned candidate, so the two can be judged side by side.
+  { key: 'plip', colour: FRIEND_COLOURS[1], cleaned: false },
+  { key: 'plip', colour: FRIEND_COLOURS[1], cleaned: true },
 ]
 
 // Two flora shapes — one fat-bodied, one mostly tendrils — and the pastel

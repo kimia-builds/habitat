@@ -896,9 +896,13 @@ it read as "a cinched left-hand underside but a bloated right-hand
 underside", so the right underside is now the left one mirrored about
 the point, and what hung below that line is trimmed off.
 
-**The meuhy is the eighth, waiting to be judged** (2026-12-12), on the
-shelf beside its original. It needed very little: its loose flecks and
-pinholes are removed and nothing else is changed.
+**The meuhy is the eighth, approved** ("Good, next friend",
+2026-12-12). It needed very little: its loose flecks and pinholes are
+removed and nothing else is changed.
+
+**The plip is the ninth, waiting to be judged** (2026-12-12), on the
+shelf beside its original. The ragged hole in its lower body is filled in
+the darkest shade.
 
 **ONE FLORA SIZE: SMALL** (Kimia, 2026-11-15). The large collectible
 class is retired: a flora in the Abode is always the small size (0.28 in
@@ -1201,7 +1205,7 @@ than flora is what makes the family buildable at all — see §9a.
 | Fungi               | 1     | single form                                            |
 | Friend categories   | 10    | one shared drift-and-bob, no per-category animation    |
 | Friend individuals  | 55    | body each (10 → 1 down the ladder)                     |
-| Friend cleaning     | 10    | one cleaned trace per category (§9d); 8 made, 2 to go  |
+| Friend cleaning     | 10    | one cleaned trace per category (§9d); 9 made, 1 to go  |
 | Curiosities         | 48    | body (3 per region × 16)                               |
 | Publications        | 30    | spine + cover (10 per type); reading pages are a separate pool of 126 texts |
 | Sky                 | 1     | Abode sky × 4 palettes (shared night sky is CSS, §11a) |

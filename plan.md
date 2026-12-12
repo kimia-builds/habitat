@@ -327,10 +327,9 @@ tracker. Everything after this is delight, informed by real use.
               bi-jiji, meuhy, rassatt, woigolp, hamdi bulo. _(Hamdi bulo
               done and approved 2026-11-16. Woigolp done and approved the
               same day. Liwi bi-jiji cleaned, not explicitly approved.
-              Rassatt approved 2026-12-12. Meuhy cleaned, on the shelf
-              beside its original, not yet judged. The chitu is parked:
-              "still not good enough". That leaves plip and baluhm, which
-              have almost no specks.)_ One at a
+              Rassatt and meuhy approved 2026-12-12. Plip cleaned, on the
+              shelf beside its original, not yet judged. The chitu is
+              parked: "still not good enough". That leaves baluhm.)_ One at a
               time on the shelf. For each, look first and say which of
               the three repairs it needs (specks, holes, loose limbs);
               reattach, never remove. She cannot see the larger friends

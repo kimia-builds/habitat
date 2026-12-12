@@ -11,8 +11,11 @@ already STACKED (the darkest, #333333, is the whole figure), so no restacking.
 from shapely.geometry import Polygon
 from load import strings, evenodd, polys
 from clean import H
-from hamdi import despeckle, _paint, GREYS, count
+from hamdi import despeckle, _paint, count
 
+# The trace's own seven greys (the friend file's GREY_ORDER): the darkest is
+# #333333, one step below the hamdi bulo's.
+GREYS = ['#333333', '#494949', '#606060', '#767676', '#8c8c8c', '#a3a3a3', '#b9b9b9']
 NUM = '06'
 VB = (174.0, 343.49)
 # The dials, in the drawing's own units (the drawing is about 174 x 343).

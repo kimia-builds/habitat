@@ -98,9 +98,13 @@ What "cleaning" means, and Kimia's rules for it:
   small glints. `python meuhy.py` writes `meuhy_before.png` and
   `meuhy_after.png`.
 
+- **The plip** (`plip.py`) is also already stacked. The holes in its
+  lower body are filled in the darkest shade. `python plip.py` writes
+  `plip_before.png` and `plip_after.png`.
+
 Each friend needs its own look and its own dials: which of the three
-problems it has is decided by eye, on the workbench, with Kimia. Two
-friends are still to do (plan.md T5.3p).
+problems it has is decided by eye, on the workbench, with Kimia. One
+friend is still to do (plan.md T5.3p).
 
 ## Checking nothing moved
 
