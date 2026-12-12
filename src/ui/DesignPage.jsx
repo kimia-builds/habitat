@@ -53,7 +53,15 @@
 import Curiosity, { CuriosityDefs, curiosityCanonKey } from './Curiosity.jsx'
 import { OBJECT_CANON, objectSize } from './objectCanon.js'
 import { baseWhereSmallestIs } from './friendCanon.js'
-import { TEXTURES, TextureDefs, pumicePits } from './textures.jsx'
+import {
+  TEXTURES,
+  TextureDefs,
+  pumicePits,
+  BarkFilter,
+  SunkenPoresFilter,
+  CrateredFilter,
+} from './textures.jsx'
+import { MARKET_COLOURS } from './marketColours.js'
 import { eyeToneFor } from './eye.jsx'
 import { FLORA_SILHOUETTES } from './floraSilhouettes.js'
 import { floraHeight } from './floraCanon.js'
@@ -188,6 +196,83 @@ function CuriosityShelf() {
         </ul>
       </div>
     </section>
+  )
+}
+
+/*
+ * TEMPORARY (T5.3j, 2026-12-12): colour trials. Kimia asked for a much
+ * darker bark and is choosing the disc and stone colours. Comes down once
+ * she has picked.
+ */
+const MAIN_SIX = Object.entries(MARKET_COLOURS)
+
+const TRIALS = [
+  {
+    name: 'bark logs',
+    objectKey: 'column-tall',
+    Filter: (props) => <BarkFilter {...props} turn="vertical" />,
+    options: [
+      ['now', '#8a5c3a'],
+      ['A', '#5e3d27'],
+      ['B', '#48301f'],
+      ['C', '#362317'],
+      ['D', '#261911'],
+    ],
+  },
+  {
+    name: 'discs',
+    objectKey: 'oval-small',
+    Filter: SunkenPoresFilter,
+    options: MAIN_SIX,
+  },
+  {
+    name: 'stones',
+    objectKey: 'stone-1',
+    Filter: CrateredFilter,
+    options: MAIN_SIX,
+  },
+]
+
+function ColourTrialShelf() {
+  return (
+    <>
+      {TRIALS.map(({ name, objectKey, Filter, options }) => (
+        <section
+          key={name}
+          className="design-family"
+          aria-label={`colours — ${name}`}
+        >
+          <h3>colours — {name}</h3>
+          <svg width="0" height="0" aria-hidden="true" className="texture-defs">
+            <defs>
+              {options.map(([label, hex]) => (
+                <Filter
+                  key={label}
+                  id={`trial-${objectKey}-${label}`}
+                  light={hex}
+                />
+              ))}
+            </defs>
+          </svg>
+          <ul className="trial-shelf">
+            {options.map(([label, hex]) => (
+              <li key={label} className="curio-item">
+                <Curiosity
+                  objectKey={objectKey}
+                  base={CURIO_BASE}
+                  unit="px"
+                  trial={{
+                    filterId: `trial-${objectKey}-${label}`,
+                    colour: hex,
+                  }}
+                />
+                <span className="curio-name">{label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </>
   )
 }
 
@@ -329,6 +414,8 @@ function DesignPage({ onBack }) {
   return (
     <section className="stub-page design-page">
       <h2>design assets</h2>
+
+      <ColourTrialShelf />
 
       <OneRecipeShelf />
 

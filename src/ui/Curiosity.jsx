@@ -478,6 +478,9 @@ function Curiosity({
   y,
   className = '',
   dark = false,
+  // TEMPORARY (colour trials on the workbench): wear another filter and
+  // colour instead of the recipe's own. { filterId, colour }.
+  trial,
   ...rest
 }) {
   const recipe = RECIPES[objectKey]
@@ -562,8 +565,8 @@ function Curiosity({
     >
       <path
         d={recipe.outline(box, recipe.seed)}
-        fill={dark ? FLORA_PARTY_DARK : surface.colour}
-        filter={`url(#curio-${recipe.surface}${dark ? '-dark' : ''})`}
+        fill={trial?.colour ?? (dark ? FLORA_PARTY_DARK : surface.colour)}
+        filter={`url(#${trial?.filterId ?? `curio-${recipe.surface}${dark ? '-dark' : ''}`})`}
       />
     </svg>
   )
