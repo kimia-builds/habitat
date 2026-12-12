@@ -339,7 +339,7 @@ export function AbodeSky({ palette = DEFAULT_ABODE_SKY, seed = 99, label }) {
         {/* A faint black sheet over the whole finished sky, stars included,
             so all of it sits back evenly (Kimia, 2026-12-12). Raise the
             opacity for darker, lower it for lighter. */}
-        <rect width={AB_W} height={AB_H} fill="#000" opacity="0.35" />
+        <rect width={AB_W} height={AB_H} fill="#000" opacity="0.5" />
       </g>
     </svg>
   )
