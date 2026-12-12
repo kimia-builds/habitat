@@ -1971,7 +1971,8 @@ still draws whatever shape it likes inside it (all three built
 2026-08-21):
 
 - **The Library** fills the frame the way the Abode's ground does — the
-  shelf IS the canvas, three planks across the full 1000 x 600.
+  shelf IS the canvas, 1000 wide, one line to a 200-tall row, as tall as its
+  rows (2026-12-12).
 - **The Map** keeps its own square and stands centred, as tall as the
   frame allows, with sky either side. A round thing does not become an
   oval to fill a wide window.

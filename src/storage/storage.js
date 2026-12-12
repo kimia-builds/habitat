@@ -3,7 +3,7 @@
 // single key, wrapped in a versioned envelope:
 //
 //   {
-//     schemaVersion: 15,
+//     schemaVersion: 16,
 //     habits:      [...],   // since v2 each carries scheduleHistory
 //                           // and archivedAt — see game/habits.js
 //     completions: [...],   // see game/completions.js — since v3 each
@@ -33,7 +33,7 @@
 //     floraDecisions: {},      // completionId → 'gathered' | 'left' |
 //                              // 'composted' (no entry = still pending)
 //                              // — see game/flora.js, added in T3.3
-//     bookcaseLayout: {},      // publicationId → { x, y, facing } —
+//     bookcaseLayout: {},      // publicationId → { x, row, facing } —
 //                              // where each book sits on the constant
 //                              // bookshelf and which way it faces
 //                              // (no entry = default slot, spine)
@@ -93,6 +93,8 @@ import {
 import { validateCompletion } from '../game/completions.js'
 import { DEFAULT_DAY_CUTOFF_HOUR, SYMBOL_COUNT } from '../game/constants.js'
 import {
+  compactRows,
+  rowFromHeight,
   settleShelf,
   validateBookcaseLayout,
   validateDonatedBooks,
@@ -112,7 +114,7 @@ const STORAGE_KEY = 'habitat-data'
 // Exported so tests can assert "the upgrade chain reaches the CURRENT
 // version" rather than hard-coding a number that has to be edited in
 // nine places on every schema bump.
-export const SCHEMA_VERSION = 15
+export const SCHEMA_VERSION = 16
 
 // The world seed: the one random act in the whole drops system —
 // everything after it is a pure function of this string (T3.1's
@@ -155,7 +157,9 @@ export function emptyData() {
 // upgrade moment stands in. Anything malformed is left untouched for
 // validateData to complain about properly.
 function upgradeData(data, now = Date.now()) {
-  return upgradeV14toV15(upgradeV13toV14(upgradeToV13(data, now)))
+  return upgradeV15toV16(
+    upgradeV14toV15(upgradeV13toV14(upgradeToV13(data, now))),
+  )
 }
 
 function upgradeToV13(data, now) {
@@ -410,6 +414,30 @@ function upgradeV14toV15(data) {
       data.bookcaseLayout,
       gameCompletions(data.completions),
       data.donatedBooks,
+    ),
+  }
+}
+
+// v15 -> v16 (T5.7): the bookshelf grows row by row, so a place holds its
+// row rather than a height on three fixed planks. Empty rows close up.
+function upgradeV15toV16(data) {
+  if (typeof data !== 'object' || data === null) return data
+  if (data.schemaVersion !== 15) return data
+  const next = { ...data, schemaVersion: 16 }
+  const places = Object.entries(data.bookcaseLayout ?? {})
+  // Anything malformed is left for validateData to complain about.
+  if (!places.every(([, place]) => typeof place === 'object' && place)) {
+    return next
+  }
+  return {
+    ...next,
+    bookcaseLayout: compactRows(
+      Object.fromEntries(
+        places.map(([id, { y, ...place }]) => [
+          id,
+          { ...place, row: place.row ?? rowFromHeight(y) },
+        ]),
+      ),
     ),
   }
 }

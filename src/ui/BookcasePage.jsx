@@ -1,6 +1,6 @@
-// The Bookcase (T4.2): ONE CONSTANT BOOKSHELF — the same frame and
-// planks whether it holds one publication or a hundred, bare shelves
-// with no prose and no count when empty (Kimia's decisions 2026-07-19).
+// The Bookcase (T4.2): a bookshelf that grows — one row to begin with,
+// always one empty spare below the lowest book (Kimia, 2026-12-12) — with
+// no prose and no count when empty.
 // Drag books to arrange them: one let go of snaps like a magnet onto the
 // nearest shelf and against the nearest book or end (T5.7), moving as a
 // habit tile does. The arrangement is remembered (storage v5,
@@ -30,7 +30,14 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { DROP_SETTLE_MS } from '../game/constants.js'
-import { seatFor, SHELF_INSET } from '../game/bookcase.js'
+import {
+  lineOf,
+  ROW_HEIGHT,
+  rowAt,
+  seatFor,
+  SHELF_INSET,
+  shelfRows,
+} from '../game/bookcase.js'
 import { arrivalLabel } from './arrivalText.js'
 import { Book, bookLook, bookSize } from './bookArt.jsx'
 import BookFigure from './BookFigure.jsx'
@@ -43,21 +50,12 @@ import {
   isOverZone,
 } from './GivingBack.jsx'
 import { useText } from './language.jsx'
-import { CANVAS_HEIGHT, CANVAS_VIEWBOX, CANVAS_WIDTH } from './worldCanvas.js'
+import { CANVAS_WIDTH } from './worldCanvas.js'
 
-// The drawing frame (T5.4, 2026-08-21): the shared world-page canvas, a
-// fixed 1000 x 600 pixels that never shrinks to fit a window — see
-// worldCanvas.js. The bookshelf is constant — it never grows or
-// reshapes; crowding is solved by Kimia's own arranging, not by the
-// shelf. Shelf plank baselines sit at the fractions game/bookcase.js
-// exports (1/3, 2/3, 0.99) so default slots land exactly on planks.
-//
-// One unit here is one pixel, which it was not before: the shelf used
-// to be a 240-unit drawing stretched to fill the text column.
+// The drawing frame: the shared world-page width (T5.4), never shrunk to
+// fit a window, and as tall as the rows standing in it (2026-12-12). One
+// unit here is one pixel. The rows' geometry is game/bookcase.js's.
 const WIDTH = CANVAS_WIDTH
-const HEIGHT = CANVAS_HEIGHT
-const PLANKS = [HEIGHT / 3, (HEIGHT * 2) / 3, HEIGHT * 0.99]
-
 // How far the shelf lines stop short of the drawing's sides.
 const PLANK_INSET = SHELF_INSET
 // The share of a face-out cover, from its left, that turns it back to a
@@ -90,6 +88,8 @@ function BookcasePage({
   const { t } = useText()
   const shelved = items.filter((item) => item.shelved)
   const waiting = items.filter((item) => !item.shelved)
+  const rows = shelfRows(shelved)
+  const height = rows * ROW_HEIGHT
   const svgRef = useRef(null)
   // A book just kept, for the one moment it is drawn at the top of the
   // frame before it glides down to its place.
@@ -112,7 +112,8 @@ function BookcasePage({
       shelf?.width && figure?.width
         ? clampUnit((figure.left + figure.width / 2 - shelf.left) / shelf.width)
         : 0
-    setArriving({ id: item.id, x, y: bookLook(item.id).height / HEIGHT })
+    // From just inside the top of the frame.
+    setArriving({ id: item.id, x, row: rowAt(bookLook(item.id).height) })
     setSettling(item.id)
     onKeep(item.id, x)
   }
@@ -135,15 +136,19 @@ function BookcasePage({
   // the shelf opening. Cleared when its animation ends.
   const [turned, setTurned] = useState(null)
 
-  // Where the pointer sits in shelf-interior fractions, or null when
+  // A point on screen as the shelf sees it: x across as a fraction, the
+  // row it is level with, and whether it is outside the frame. Null when
   // the frame can't be measured (jsdom in tests) — clicks must still
   // work there, so only the drag uses this.
   function pointToFraction(event) {
     const rect = svgRef.current?.getBoundingClientRect()
     if (!rect || rect.width === 0 || rect.height === 0) return null
+    const x = (event.clientX - rect.left) / rect.width
+    const down = (event.clientY - rect.top) / rect.height
     return {
-      x: (event.clientX - rect.left) / rect.width,
-      y: (event.clientY - rect.top) / rect.height,
+      x,
+      row: rowAt(down * height),
+      outside: x < 0 || x > 1 || down < 0 || down > 1,
     }
   }
 
@@ -156,7 +161,7 @@ function BookcasePage({
     if (!shelf?.width || !book?.width) return null
     return {
       x: (book.left + book.width / 2 - shelf.left) / shelf.width,
-      y: (book.bottom - shelf.top) / shelf.height,
+      row: rowAt(((book.bottom - shelf.top) / shelf.height) * height),
     }
   }
 
@@ -180,8 +185,8 @@ function BookcasePage({
     // up never makes it jump to the pointer.
     const start = pointToFraction(event)
     const grab = start
-      ? { x: start.x - item.x, y: start.y - item.y }
-      : { x: 0, y: 0 }
+      ? { x: start.x - item.x, row: start.row - item.row }
+      : { x: 0, row: 0 }
     const press = {
       id: item.id,
       startX: event.clientX,
@@ -189,7 +194,7 @@ function BookcasePage({
       clientX: event.clientX,
       clientY: event.clientY,
       x: item.x,
-      y: item.y,
+      row: item.row,
       dragging: false,
     }
     let scrollTimer = null
@@ -197,18 +202,17 @@ function BookcasePage({
       const point = pointToFraction(press)
       if (point) {
         press.x = point.x - grab.x
-        press.y = point.y - grab.y
+        press.row = point.row - grab.row
       }
       setDrag({
         id: press.id,
         x: press.x,
-        y: press.y,
+        row: press.row,
         clientX: press.clientX,
         clientY: press.clientY,
         // By the pointer, not the book's foot: the pointer is what
         // reaches the donate space.
-        outside:
-          !!point && (point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1),
+        outside: !!point?.outside,
         over: isOverZone(zoneRef.current, press.clientX, press.clientY),
       })
     }
@@ -251,15 +255,10 @@ function BookcasePage({
         onDonate(press.id)
       } else {
         const point = pointToFraction(upEvent)
-        const inside =
-          !!point &&
-          point.x >= 0 &&
-          point.x <= 1 &&
-          point.y >= 0 &&
-          point.y <= 1
+        const inside = !!point && !point.outside
         const letGo = (inside && drawnPlace(hit)) || {
           x: clampUnit(press.x),
-          y: clampUnit(press.y),
+          row: press.row,
         }
         setSettling(press.id)
         onMove(press.id, snapped(press.id, letGo))
@@ -361,19 +360,20 @@ function BookcasePage({
           <svg
             ref={svgRef}
             className="bookshelf-svg world-canvas"
-            viewBox={CANVAS_VIEWBOX}
+            viewBox={`0 0 ${WIDTH} ${height}`}
+            style={{ height }}
             role="group"
             aria-label={t('bookcase.shelf')}
           >
-            {/* The constant bookshelf: three plain lines. */}
-            {PLANKS.map((y) => (
+            {/* One plain line to a row. */}
+            {Array.from({ length: rows }, (_, row) => (
               <line
-                key={y}
+                key={row}
                 className="bookshelf-plank"
                 x1={PLANK_INSET}
-                y1={y}
+                y1={lineOf(row)}
                 x2={WIDTH - PLANK_INSET}
-                y2={y}
+                y2={lineOf(row)}
               />
             ))}
             {ordered.map((item) => {
@@ -401,7 +401,7 @@ function BookcasePage({
                   tabIndex={0}
                   aria-label={label}
                   style={{
-                    transform: `translate(${place.x * WIDTH}px, ${place.y * HEIGHT}px)`,
+                    transform: `translate(${place.x * WIDTH}px, ${lineOf(place.row)}px)`,
                     '--book-lit': bookLook(item.id).colour,
                   }}
                   visibility={ghost === item ? 'hidden' : undefined}

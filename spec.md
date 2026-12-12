@@ -573,7 +573,7 @@ region discovery expands what the Market can offer.
   far, standing square and centred in the shared canvas — a round thing
   does not become an oval to fill a wide window. Titled **map of N-Z-D**.
 - **Bookcase** (via literacy meter or the rail's _library_): one
-  **constant bookshelf** (T4.2) holding every publication ever received
+  **bookshelf that grows** (below) holding every publication ever received
   — draggable books, each spine or face-out, the arrangement
   remembered. **A book let go of snaps like a magnet (T5.7, 2026-12-12):**
   onto the nearest shelf, and sideways against the nearest book or shelf
@@ -590,14 +590,18 @@ region discovery expands what the Market can offer.
   covers turn to spine, furthest from the clicked book first and only as
   many as needed; then the end book furthest from it drops to the shelf
   below, at the same end it left, pushing that shelf along (the same rules
-  apply there). Off the bottom shelf it goes to the highest shelf with
-  room. Turning back undoes none of this; every shelf stays snug. Books received
+  apply there). Off the lowest shelf it lands on the next row down.
+  **Rows (2026-12-12):** the shelf starts as one row and always keeps one
+  empty spare below the lowest book, to drag books onto; the frame grows
+  with it. A row with nothing on it disappears and the books below move up.
+  Books saved on the old three planks closed up the same way (storage v16). Turning back undoes none of this; every shelf stays snug. Books received
   before this were stood on the shelves, snug (storage v15); the right side of a face-out cover opens its double-page spread for
   (re-)reading (T3.5). Bare shelves when empty — no prose, no count, no
   dates. Titled **readers library**.
 - **Market** (via fungus meter or the rail): the rotating stall; buy and
   return objects. Titled **local market**.
-- **The four gameplay pages are one fixed size (T5.4, 2026-08-21):**
+- **The four gameplay pages are one fixed size (T5.4, 2026-08-21;
+  except that the Library grows taller with its rows, 2026-12-12):**
   the **Map, Abode, Library and Market** — the pages you visit to look at
   what you have — each hold a picture frame of **1000 x 600 CSS pixels**,
   and that frame **never shrinks to fit the window**. A window too narrow

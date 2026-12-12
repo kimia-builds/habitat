@@ -2379,7 +2379,7 @@ describe('read now / read later + the spread popup (T3.5)', () => {
       localStorage.getItem('habitat-data'),
     ).bookcaseLayout
     expect(Object.values(layout)).toEqual([
-      { x: expect.any(Number), y: expect.any(Number), facing: 'front' },
+      { x: expect.any(Number), row: 0, facing: 'front' },
     ])
 
     // The face-out cover's quiet eye re-opens the spread popup — and

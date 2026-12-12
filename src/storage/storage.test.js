@@ -453,7 +453,7 @@ describe('the v4 → v5 upgrade (T4.2)', () => {
     const data = loadData()
     expect(data.schemaVersion).toBe(SCHEMA_VERSION)
     expect(Object.values(data.bookcaseLayout)).toEqual([
-      { x: expect.any(Number), y: expect.any(Number), facing: 'spine' },
+      { x: expect.any(Number), row: 0, facing: 'spine' },
     ])
     // And the upgraded shape passes full validation on the next save.
     saveData(data)
@@ -473,7 +473,7 @@ describe('the v4 → v5 upgrade (T4.2)', () => {
           drops: [{ kind: 'reading', readingType: 'novel' }],
         },
       ],
-      bookcaseLayout: { 'c1:0': { x: 0.25, y: 0.99, facing: 'front' } },
+      bookcaseLayout: { 'c1:0': { x: 0.25, row: 0, facing: 'front' } },
     }
     saveData(data)
     expect(loadData()).toEqual(data)
@@ -481,7 +481,7 @@ describe('the v4 → v5 upgrade (T4.2)', () => {
     const backup = exportData()
     clearData()
     expect(importData(backup).bookcaseLayout).toEqual({
-      'c1:0': { x: 0.25, y: 0.99, facing: 'front' },
+      'c1:0': { x: 0.25, row: 0, facing: 'front' },
     })
   })
 
@@ -489,7 +489,7 @@ describe('the v4 → v5 upgrade (T4.2)', () => {
     expect(() =>
       saveData({
         ...emptyData(),
-        bookcaseLayout: { 'c1:0': { x: 2, y: 0.5, facing: 'spine' } },
+        bookcaseLayout: { 'c1:0': { x: 2, row: 0, facing: 'spine' } },
       }),
     ).toThrow(/between 0 and 1/)
     expect(() =>
@@ -1265,5 +1265,22 @@ describe('v14 to v15: books already received go on the shelf', () => {
     const data = loadData()
     expect(data.schemaVersion).toBe(SCHEMA_VERSION)
     expect(data.bookcaseLayout['c1:0'].facing).toBe('spine')
+  })
+})
+
+describe('v15 to v16: places become rows, and empty rows close up', () => {
+  it('keeps order top to bottom with no gap between', () => {
+    saveData(emptyData())
+    const old = JSON.parse(localStorage.getItem('habitat-data'))
+    old.schemaVersion = 15
+    old.bookcaseLayout = {
+      'c1:0': { x: 0.2, y: 1 / 3, facing: 'spine' },
+      'c1:1': { x: 0.4, y: 0.99, facing: 'front' },
+    }
+    localStorage.setItem('habitat-data', JSON.stringify(old))
+    expect(loadData().bookcaseLayout).toEqual({
+      'c1:0': { x: 0.2, row: 0, facing: 'spine' },
+      'c1:1': { x: 0.4, row: 1, facing: 'front' },
+    })
   })
 })

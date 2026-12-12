@@ -20,6 +20,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   counts, day fulfilled at N; extras kept).
 - 2026-07-12: habit list manually re-orderable (persists) and
   filterable by symbols (temporary, resets each visit).
+- 2026-12-12: **The bookshelf grows** (Kimia): one row to begin with, always a
+  spare row below, the frame growing with it; empty rows disappear. Books on
+  the old three planks moved up only as far as closing the gaps (her call).
+  Built (storage v16).
 - 2026-12-12: **Turning a book moves the shelf** (Kimia): covers push, spines
   snug; a full shelf turns other covers only as far as needed, then drops the
   furthest end book to the same end of the shelf below; turning back reverses

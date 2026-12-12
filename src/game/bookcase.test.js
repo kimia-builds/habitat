@@ -7,7 +7,8 @@ import {
   defaultSlot,
   placeBook,
   pruneBookcaseLayout,
-  SHELF_BASELINES,
+  compactRows,
+  shelfRows,
   SLOTS_PER_ROW,
   validateBookcaseLayout,
   snapPlace,
@@ -38,28 +39,28 @@ describe('default slots', () => {
     const second = defaultSlot(1)
     expect(first.x).toBeCloseTo(0.5 / SLOTS_PER_ROW)
     expect(second.x).toBeCloseTo(1.5 / SLOTS_PER_ROW)
-    expect(first.y).toBe(SHELF_BASELINES[0])
-    expect(second.y).toBe(SHELF_BASELINES[0])
+    expect(first.row).toBe(0)
+    expect(second.row).toBe(0)
     // The 9th book starts the second plank, back at the left.
     const ninth = defaultSlot(SLOTS_PER_ROW)
     expect(ninth.x).toBeCloseTo(0.5 / SLOTS_PER_ROW)
-    expect(ninth.y).toBe(SHELF_BASELINES[1])
+    expect(ninth.row).toBe(1)
   })
 
   it('keeps every slot inside the shelf interior, even far past capacity', () => {
     for (const index of [0, 7, 8, 23, 24, 25, 48, 100, 500]) {
-      const { x, y } = defaultSlot(index)
+      const { x, row: y } = defaultSlot(index)
       expect(x).toBeGreaterThanOrEqual(0)
       expect(x).toBeLessThanOrEqual(1)
       expect(y).toBeGreaterThanOrEqual(0)
-      expect(y).toBeLessThanOrEqual(1)
+      expect(y).toBeLessThanOrEqual(2)
     }
   })
 
   it('nudges overflow books sideways so they never stack invisibly', () => {
     // Book 25 starts the second pass: the first slot again, shifted.
     expect(defaultSlot(24).x).toBeGreaterThan(defaultSlot(0).x)
-    expect(defaultSlot(24).y).toBe(defaultSlot(0).y)
+    expect(defaultSlot(24).row).toBe(defaultSlot(0).row)
   })
 
   it('refuses a non-whole-number index', () => {
@@ -93,15 +94,15 @@ describe('bookcaseItems — the shelf derived from history', () => {
 
   it('prefers a stored place over the default slot', () => {
     const completions = [completion('c1'), completion('c2')]
-    const layout = { 'c2:0': { x: 0.8, y: 0.5, facing: 'front' } }
+    const layout = { 'c2:0': { x: 0.8, row: 1, facing: 'front' } }
     const items = bookcaseItems(completions, layout)
     expect(items[0]).toMatchObject({ ...defaultSlot(0), facing: 'spine' })
-    expect(items[1]).toMatchObject({ x: 0.8, y: 0.5, facing: 'front' })
+    expect(items[1]).toMatchObject({ x: 0.8, row: 1, facing: 'front' })
   })
 
   it('ignores places whose publication no longer exists (undo took the book)', () => {
     const items = bookcaseItems([completion('c2')], {
-      'c1:0': { x: 0.1, y: 0.1, facing: 'front' },
+      'c1:0': { x: 0.1, row: 0, facing: 'front' },
     })
     expect(items).toHaveLength(1)
     expect(items[0].id).toBe('c2:0')
@@ -113,26 +114,26 @@ describe('placeBook', () => {
   const completions = [completion('c1'), completion('c2')]
 
   it('records where a book was dragged to, keeping its facing', () => {
-    const turned = { 'c1:0': { x: 0.5, y: 0.99, facing: 'front' } }
-    const moved = placeBook(turned, completions, 'c1:0', { x: 0.3, y: 0.4 })
-    expect(moved['c1:0']).toEqual({ x: 0.3, y: 0.4, facing: 'front' })
+    const turned = { 'c1:0': { x: 0.5, row: 2, facing: 'front' } }
+    const moved = placeBook(turned, completions, 'c1:0', { x: 0.3, row: 1 })
+    expect(moved['c1:0']).toEqual({ x: 0.3, row: 1, facing: 'front' })
   })
 
   it('clamps the anchor into the shelf interior', () => {
-    const moved = placeBook({}, completions, 'c1:0', { x: -0.5, y: 1.7 })
-    expect(moved['c1:0']).toEqual({ x: 0, y: 1, facing: 'spine' })
+    const moved = placeBook({}, completions, 'c1:0', { x: -0.5, row: 2 })
+    expect(moved['c1:0']).toEqual({ x: 0, row: 2, facing: 'spine' })
   })
 
   it('returns a new map and leaves the original untouched', () => {
-    const before = { 'c2:0': { x: 0.9, y: 0.9, facing: 'spine' } }
-    placeBook(before, completions, 'c1:0', { x: 0.1, y: 0.1 })
-    expect(before).toEqual({ 'c2:0': { x: 0.9, y: 0.9, facing: 'spine' } })
+    const before = { 'c2:0': { x: 0.9, row: 2, facing: 'spine' } }
+    placeBook(before, completions, 'c1:0', { x: 0.1, row: 0 })
+    expect(before).toEqual({ 'c2:0': { x: 0.9, row: 2, facing: 'spine' } })
   })
 
   it('refuses books that are not on the shelf, and broken points', () => {
-    expect(() => placeBook({}, completions, 'nope:0', { x: 0, y: 0 })).toThrow(
-      'No publication on the bookcase has this id.',
-    )
+    expect(() =>
+      placeBook({}, completions, 'nope:0', { x: 0, row: 0 }),
+    ).toThrow('No publication on the bookcase has this id.')
     expect(() =>
       placeBook({}, completions, 'c1:0', { x: Number.NaN, y: 0 }),
     ).toThrow()
@@ -144,12 +145,12 @@ describe('pruneBookcaseLayout', () => {
     const completions = [completion('c2')]
     const pruned = pruneBookcaseLayout(
       {
-        'c1:0': { x: 0.1, y: 0.1, facing: 'front' }, // undone — ghost
-        'c2:0': { x: 0.2, y: 0.2, facing: 'spine' },
+        'c1:0': { x: 0.1, row: 0, facing: 'front' }, // undone — ghost
+        'c2:0': { x: 0.2, row: 0, facing: 'spine' },
       },
       completions,
     )
-    expect(pruned).toEqual({ 'c2:0': { x: 0.2, y: 0.2, facing: 'spine' } })
+    expect(pruned).toEqual({ 'c2:0': { x: 0.2, row: 0, facing: 'spine' } })
   })
 })
 
@@ -158,8 +159,8 @@ describe('validateBookcaseLayout', () => {
     expect(() => validateBookcaseLayout({})).not.toThrow()
     expect(() =>
       validateBookcaseLayout({
-        'c1:0': { x: 0, y: 1, facing: 'front' },
-        'c2:1': { x: 0.5, y: 0.5, facing: 'spine' },
+        'c1:0': { x: 0, row: 2, facing: 'front' },
+        'c2:1': { x: 0.5, row: 1, facing: 'spine' },
       }),
     ).not.toThrow()
   })
@@ -168,16 +169,16 @@ describe('validateBookcaseLayout', () => {
     expect(() => validateBookcaseLayout(null)).toThrow()
     expect(() => validateBookcaseLayout([])).toThrow()
     expect(() =>
-      validateBookcaseLayout({ '': { x: 0.5, y: 0.5, facing: 'spine' } }),
+      validateBookcaseLayout({ '': { x: 0.5, row: 1, facing: 'spine' } }),
     ).toThrow()
     expect(() =>
-      validateBookcaseLayout({ 'c1:0': { x: 1.5, y: 0.5, facing: 'spine' } }),
+      validateBookcaseLayout({ 'c1:0': { x: 1.5, row: 1, facing: 'spine' } }),
     ).toThrow()
     expect(() =>
       validateBookcaseLayout({ 'c1:0': { x: 0.5, facing: 'spine' } }),
     ).toThrow()
     expect(() =>
-      validateBookcaseLayout({ 'c1:0': { x: 0.5, y: 0.5, facing: 'open' } }),
+      validateBookcaseLayout({ 'c1:0': { x: 0.5, row: 1, facing: 'open' } }),
     ).toThrow()
   })
 })
@@ -199,7 +200,7 @@ describe('donating a book', () => {
 
   it('leaves no stored place behind', () => {
     const id = ids()[0]
-    const layout = { [id]: { x: 0.5, y: 0.5, facing: 'spine' } }
+    const layout = { [id]: { x: 0.5, row: 1, facing: 'spine' } }
     expect(pruneBookcaseLayout(layout, completions, [id])).toEqual({})
   })
 
@@ -217,53 +218,53 @@ describe('donating a book', () => {
 })
 
 describe('magnet snapping', () => {
-  const [top, middle] = SHELF_BASELINES
+  const [top, middle] = [0, 1]
   const WIDE = 0.04
-  const at = (x, y = top) => ({ x, y, width: WIDE })
+  const at = (x, row = top) => ({ x, row, width: WIDE })
 
   it('stands a book on the nearest shelf, against the nearer end', () => {
-    expect(snapPlace({ x: 0.2, y: 0.45 }, WIDE, [])).toEqual({
+    expect(snapPlace({ x: 0.2, row: 0.45 }, WIDE, [])).toEqual({
       x: WIDE / 2,
-      y: top,
+      row: top,
     })
-    const right = snapPlace({ x: 0.8, y: 0.6 }, WIDE, [])
-    expect(right.y).toBe(middle)
+    const right = snapPlace({ x: 0.8, row: 0.6 }, WIDE, [], { rows: 2 })
+    expect(right.row).toBe(middle)
     expect(right.x).toBeCloseTo(1 - WIDE / 2)
   })
 
   it('keeps the shelf inset from the ends', () => {
-    const place = snapPlace({ x: 0, y: top }, WIDE, [], { inset: 0.01 })
+    const place = snapPlace({ x: 0, row: top }, WIDE, [], { inset: 0.01 })
     expect(place.x).toBeCloseTo(0.01 + WIDE / 2)
   })
 
   it('pulls a book against the side of its nearest neighbour', () => {
     const others = [at(0.5)]
-    const after = snapPlace({ x: 0.6, y: top }, WIDE, others, { gap: 0.002 })
+    const after = snapPlace({ x: 0.6, row: top }, WIDE, others, { gap: 0.002 })
     expect(after.x).toBeCloseTo(0.5 + WIDE + 0.002)
-    const before = snapPlace({ x: 0.45, y: top }, WIDE, others)
+    const before = snapPlace({ x: 0.45, row: top }, WIDE, others)
     expect(before.x).toBeCloseTo(0.5 - WIDE)
   })
 
   it('never lands on top of another book', () => {
     const others = [at(0.5), at(0.54)]
-    const place = snapPlace({ x: 0.52, y: top }, WIDE, others)
+    const place = snapPlace({ x: 0.52, row: top }, WIDE, others)
     for (const book of others) {
       expect(Math.abs(place.x - book.x)).toBeGreaterThanOrEqual(WIDE - 1e-6)
     }
   })
 
   it('ignores books on other shelves', () => {
-    const place = snapPlace({ x: 0.5, y: top }, WIDE, [at(0.5, middle)])
+    const place = snapPlace({ x: 0.5, row: top }, WIDE, [at(0.5, middle)])
     expect(place.x).toBeCloseTo(WIDE / 2)
   })
 
   it('passes a book on when its shelf is full', () => {
     const full = [0.125, 0.375, 0.625, 0.875].map((x) => ({
       x,
-      y: top,
+      row: top,
       width: 0.25,
     }))
-    expect(snapPlace({ x: 0.5, y: top }, WIDE, full).y).toBe(middle)
+    expect(snapPlace({ x: 0.5, row: top }, WIDE, full).row).toBe(middle)
   })
 })
 
@@ -284,18 +285,35 @@ describe('waiting books and the shelf', () => {
   it('keeping takes the top shelf, snug beside the books already there', () => {
     const one = keepBook({}, completions, 'c1:0', 0)
     const two = keepBook(one, completions, 'c1:1', 0)
-    expect(two['c1:1'].y).toBe(SHELF_BASELINES[0])
+    expect(two['c1:1'].row).toBe(0)
     expect(two['c1:1'].x - two['c1:0'].x).toBeCloseTo(spine + 0.0015)
     expect(() => keepBook(two, completions, 'c1:1', 0)).toThrow()
   })
 
   it('tidying shelves every book snug, keeping the way it faces', () => {
-    const layout = { 'c1:2': { x: 0.9, y: 0.5, facing: 'front' } }
+    const layout = { 'c1:2': { x: 0.9, row: 1, facing: 'front' } }
     const tidy = settleShelf(layout, completions, ['c1:1'])
     expect(Object.keys(tidy).sort()).toEqual([ids[0], ids[2]])
     for (const place of Object.values(tidy)) {
-      expect(SHELF_BASELINES).toContain(place.y)
+      expect(Number.isInteger(place.row)).toBe(true)
     }
     expect(tidy['c1:2'].facing).toBe('front')
+  })
+})
+
+describe('rows that grow', () => {
+  it('is one row when empty, then always one spare below the lowest book', () => {
+    expect(shelfRows([])).toBe(1)
+    expect(shelfRows([{ row: 0 }])).toBe(2)
+    expect(shelfRows([{ row: 0 }, { row: 3 }])).toBe(5)
+  })
+
+  it('closes up empty rows, keeping the order of the rest', () => {
+    const place = (row) => ({ x: 0.5, row, facing: 'spine' })
+    expect(compactRows({ a: place(0), b: place(2), c: place(5) })).toEqual({
+      a: place(0),
+      b: place(1),
+      c: place(2),
+    })
   })
 })

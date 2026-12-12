@@ -545,7 +545,7 @@ function AppBody({ data, setData }) {
       donatedBooks,
       bookcaseLayout: pruneBookcaseLayout(
         next.bookcaseLayout,
-        next.completions,
+        gameCompletions(next.completions),
         donatedBooks,
       ),
       abodeLayout: pruneAbodeLayout(

@@ -1,14 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { turnBook } from './shelfTurn.js'
-import {
-  BOOK_GAP,
-  SHELF_BASELINES,
-  SHELF_INSET,
-  SHELF_WIDTH,
-} from './bookcase.js'
+import { BOOK_GAP, SHELF_INSET, SHELF_WIDTH } from './bookcase.js'
 import { bookHeight, bookSize } from './bookSize.js'
 
-const [top, middle, bottom] = SHELF_BASELINES
+const [top, middle, bottom] = [0, 1, 2]
 
 // `count` novels, ids 'c:0', 'c:1', …
 const history = (count) => [
@@ -24,15 +19,15 @@ const history = (count) => [
 const width = (id, facing) => bookSize('novel', facing, bookHeight(id)).width
 
 // Stand books snug from a starting point. `rows` is a list of
-// [baseline, [ids], facing, fromRight].
+// [row, [ids], facing, fromRight].
 function shelve(...rows) {
   const layout = {}
-  for (const [y, ids, facing = 'spine', fromRight = false] of rows) {
+  for (const [row, ids, facing = 'spine', fromRight = false] of rows) {
     let edge = fromRight ? SHELF_WIDTH - SHELF_INSET : SHELF_INSET
     for (const id of ids) {
       const w = width(id, facing)
       const mid = fromRight ? edge - w / 2 : edge + w / 2
-      layout[id] = { x: mid / SHELF_WIDTH, y, facing }
+      layout[id] = { x: mid / SHELF_WIDTH, row, facing }
       edge += (fromRight ? -1 : 1) * (w + BOOK_GAP)
     }
   }
@@ -46,9 +41,9 @@ const edges = (layout, id) => {
   return [mid - w / 2, mid + w / 2]
 }
 function expectTidy(layout) {
-  for (const y of SHELF_BASELINES) {
+  for (const y of new Set(Object.values(layout).map((p) => p.row))) {
     const row = Object.keys(layout)
-      .filter((id) => layout[id].y === y)
+      .filter((id) => layout[id].row === y)
       .map((id) => edges(layout, id))
       .sort((a, b) => a[0] - b[0])
     row.forEach(([from, to], i) => {
@@ -79,7 +74,7 @@ describe('a cover pushes, a spine snugs', () => {
   })
 
   it('grows about its own middle away from the ends', () => {
-    const lone = { 'c:0': { x: 0.5, y: top, facing: 'spine' } }
+    const lone = { 'c:0': { x: 0.5, row: top, facing: 'spine' } }
     const out = turnBook(lone, completions, 'c:0', 'front')
     expect(out['c:0'].x).toBeCloseTo(0.5)
   })
@@ -101,7 +96,7 @@ describe('a full shelf', () => {
     const out = turnBook(layout, completions, 'c:2', 'front')
     expectTidy(out)
     expect(out['c:2'].facing).toBe('front')
-    expect(Object.values(out).every((place) => place.y === top)).toBe(true)
+    expect(Object.values(out).every((place) => place.row === top)).toBe(true)
   })
 
   it('drops the furthest end book to the same end of the shelf below', () => {
@@ -113,17 +108,17 @@ describe('a full shelf', () => {
     const out = turnBook(layout, completions, 'c:2', 'front')
     expectTidy(out)
     const last = `c:${FULL - 1}`
-    expect(out[last].y).toBe(middle)
+    expect(out[last].row).toBe(middle)
     expect(edges(out, last)[1]).toBeCloseTo(SHELF_WIDTH - SHELF_INSET)
-    expect(out['c:2'].y).toBe(top)
+    expect(out['c:2'].row).toBe(top)
 
     // Turning back: nothing climbs home, and both shelves stay snug.
     const back = turnBook(out, completions, 'c:2', 'spine')
-    expect(back[last].y).toBe(middle)
+    expect(back[last].row).toBe(middle)
     expect(gap(back, 'c:2', 'c:3')).toBeCloseTo(BOOK_GAP)
   })
 
-  it('cascades, and sends a book off the bottom up to a shelf with room', () => {
+  it('cascades, growing a new row when the lowest one overflows', () => {
     const completions = history(FULL * 2)
     const layout = shelve(
       [middle, range(0, FULL)],
@@ -131,7 +126,7 @@ describe('a full shelf', () => {
     )
     const out = turnBook(layout, completions, 'c:0', 'front')
     expectTidy(out)
-    expect(Object.values(out).some((place) => place.y === top)).toBe(true)
+    expect(Object.values(out).some((place) => place.row === 3)).toBe(true)
     expect(Object.keys(out)).toHaveLength(FULL * 2)
   })
 })

@@ -1,26 +1,24 @@
 // The Bookcase layout (T4.2) — pure logic, no React, no storage.
 //
-// The Bookcase is ONE CONSTANT BOOKSHELF (Kimia's decision 2026-07-19):
-// the same frame and planks whether it holds one publication or a
-// hundred. Publications are floating objects on it — Kimia drags them
-// anywhere and arranges them freely, and each can stand as a SPINE or
-// turned face-out as a FRONT cover. Where every book sits and which way
-// it faces lives in ONE map, stored in the envelope (storage v5):
+// The bookshelf GROWS (Kimia, 2026-12-12; it was one constant shelf of
+// three planks before). It starts as one row, always keeps one empty spare
+// row below the lowest book, and a row with nothing on it closes up.
+// Publications stand on the rows, each as a SPINE or turned face-out as a
+// FRONT cover. Where every book sits and which way it faces lives in ONE
+// map, stored in the envelope (storage v5; rows since v16):
 //
-//   bookcaseLayout: { [publicationId]: { x, y, facing } }
+//   bookcaseLayout: { [publicationId]: { x, row, facing } }
 //
 //   - publicationId comes from readingItemsFrom (game/arrivals.js):
 //     the dropping completion's id plus the drop's index within it.
-//   - x, y are FRACTIONS of the shelf interior (0–1), the book's
-//     anchor point at its bottom centre — so the arrangement survives
-//     any screen size, and books stand on the planks.
-//   - facing is 'spine' or 'front'. Kimia's call: the view is
-//     remembered per book, exactly like its position.
+//   - x is a FRACTION of the shelf's width (0–1), the book's anchor point
+//     at its bottom centre; row counts down from the top, from 0.
+//   - facing is 'spine' or 'front', remembered per book.
 //
 // A book with NO entry is WAITING (T5.7, 2026-12-12): it has dropped but
 // has not been kept, so it sits above the bookshelf rather than on it.
 // Keeping it (keepBook) writes its entry. Entries are always COMPLETE
-// ({x, y, facing}), so a book never slides when another book vanishes.
+// ({x, row, facing}), so a book never slides when another book vanishes.
 //
 // Everything is derived from completion history + the map (the
 // always-derived principle, same as the meters and flora): undoing the
@@ -43,26 +41,54 @@ import { bookHeight, bookSize } from './bookSize.js'
 // facing, never a missing field — stored entries are always complete.
 export const BOOK_FACING = ['spine', 'front']
 
-// ── The constant bookshelf's geometry ───────────────────────────────
-// Fractions of the shelf interior. The planks' baselines: books stand
-// on these, anchored at their bottom centre. Default slots fill the
-// top plank left to right, then the next down — 8 per plank.
-export const SHELF_BASELINES = [1 / 3, 2 / 3, 0.99]
-export const SLOTS_PER_ROW = 8
-// The shelf drawing's width in its own units (the world canvas), how far
-// its lines stop short of each side, and the hair left between two books
-// so their edges just meet.
+// ── The shelf's geometry ────────────────────────────────────────────
+// In the shelf drawing's own units: its width, one row's height, how far a
+// row's line sits above the foot of its row, how far the lines stop short
+// of each side, and the hair left between two books so their edges meet.
 export const SHELF_WIDTH = 1000
+export const ROW_HEIGHT = 200
+export const PLANK_LIFT = 6
 export const SHELF_INSET = 10
 export const BOOK_GAP = 1.5
 
-const DEFAULT_CAPACITY = SHELF_BASELINES.length * SLOTS_PER_ROW
+// Where a row's line is drawn, and back again: the row a height in the
+// drawing is at (fractions between rows are fine — the nearest wins).
+export const lineOf = (row) => (row + 1) * ROW_HEIGHT - PLANK_LIFT
+export const rowAt = (height) => (height + PLANK_LIFT) / ROW_HEIGHT - 1
 
-// Once the default grid is full, further books start over from the
-// first slot, nudged a little to the right on each pass — late books
-// overlap slightly instead of stacking invisibly, and every book stays
-// grabbable. (The bookshelf is constant, Kimia's decision: it never
-// grows. Her own arrangements are the remedy for crowding.)
+// How many rows stand: every one down to the lowest book, plus the spare.
+// An empty bookshelf is a single row.
+export function shelfRows(places) {
+  return places.reduce((rows, place) => Math.max(rows, place.row + 2), 1)
+}
+
+// Close up empty rows: books below one move up, keeping their order.
+export function compactRows(layout) {
+  const used = [...new Set(Object.values(layout).map((place) => place.row))]
+  used.sort((a, b) => a - b)
+  return Object.fromEntries(
+    Object.entries(layout).map(([id, place]) => [
+      id,
+      { ...place, row: used.indexOf(place.row) },
+    ]),
+  )
+}
+
+// Saves from before v16 stored a height on one of three fixed planks.
+const OLD_PLANKS = [1 / 3, 2 / 3, 0.99]
+export function rowFromHeight(y) {
+  return OLD_PLANKS.reduce(
+    (best, line, row) =>
+      Math.abs(line - y) < Math.abs(OLD_PLANKS[best] - y) ? row : best,
+    0,
+  )
+}
+
+// The places books were dealt before snapping, 8 to a plank over three
+// planks — still where the one-time tidy of an old save starts from.
+export const SLOTS_PER_ROW = 8
+const DEFAULT_ROWS = OLD_PLANKS.length
+const DEFAULT_CAPACITY = DEFAULT_ROWS * SLOTS_PER_ROW
 const WRAP_NUDGE_X = 0.03
 
 function clampUnit(value) {
@@ -70,7 +96,6 @@ function clampUnit(value) {
 }
 
 // The default anchor for the publication that is Nth in arrival order.
-// Deterministic: the same history always lays the same untouched shelf.
 export function defaultSlot(index) {
   if (!Number.isInteger(index) || index < 0) {
     throw new Error('A default slot needs a whole-number arrival index.')
@@ -81,7 +106,7 @@ export function defaultSlot(index) {
   const slot = within % SLOTS_PER_ROW
   return {
     x: clampUnit((slot + 0.5) / SLOTS_PER_ROW + pass * WRAP_NUDGE_X),
-    y: SHELF_BASELINES[row],
+    row,
   }
 }
 
@@ -90,41 +115,47 @@ export function defaultSlot(index) {
 // against the nearest book or shelf end. Everything here is a fraction
 // of the shelf interior; the caller knows how wide the books are drawn.
 //
-//   point      where the book was let go {x, y}
+//   point      where the book was let go {x, row} (row may be in between)
 //   width      the dropped book's width
-//   others     the rest of the books, {x, y, width}
+//   others     the rest of the books, {x, row, width}
 //   inset      where the shelf lines stop, in from each side
 //   gap        the hair left between two neighbours' edges
+//   rows       how many rows there are to stand on
 //
-// A shelf with no room passes the book on to the next nearest; with no
-// room anywhere it stays where it was aimed, on the nearest shelf.
-const ON_SHELF = 0.01
+// A row with no room passes the book on to the next nearest.
 const TOUCH_SLACK = 1e-6
 
-export function snapPlace(point, width, others, { inset = 0, gap = 0 } = {}) {
+export function snapPlace(
+  point,
+  width,
+  others,
+  { inset = 0, gap = 0, rows = shelfRows(others) } = {},
+) {
   const lowest = inset + width / 2
   const highest = 1 - inset - width / 2
-  const shelves = [...SHELF_BASELINES].sort(
-    (a, b) => Math.abs(a - point.y) - Math.abs(b - point.y),
+  const shelves = Array.from({ length: rows }, (_, row) => row).sort(
+    (a, b) => Math.abs(a - point.row) - Math.abs(b - point.row),
   )
-  for (const y of shelves) {
-    const row = others.filter((book) => Math.abs(book.y - y) < ON_SHELF)
+  for (const row of shelves) {
+    const onRow = others.filter((book) => book.row === row)
     const apart = (book) => (width + book.width) / 2 + gap
     const seats = [
       lowest,
       highest,
-      ...row.flatMap((book) => [book.x - apart(book), book.x + apart(book)]),
+      ...onRow.flatMap((book) => [book.x - apart(book), book.x + apart(book)]),
     ].filter(
       (x) =>
         x >= lowest - TOUCH_SLACK &&
         x <= highest + TOUCH_SLACK &&
-        row.every((book) => Math.abs(x - book.x) >= apart(book) - TOUCH_SLACK),
+        onRow.every(
+          (book) => Math.abs(x - book.x) >= apart(book) - TOUCH_SLACK,
+        ),
     )
     if (seats.length === 0) continue
     seats.sort((a, b) => Math.abs(a - point.x) - Math.abs(b - point.x))
-    return { x: clampUnit(seats[0]), y }
+    return { x: clampUnit(seats[0]), row }
   }
-  return { x: clampUnit(point.x), y: shelves[0] }
+  return { x: clampUnit(point.x), row: shelves[0] }
 }
 
 // A book's drawn width, as a fraction of the shelf.
@@ -135,42 +166,44 @@ function widthOf(book) {
 }
 
 // Where one book ({id, type, facing}) comes to rest when let go at
-// `point`, among the other books on the shelf ({id, type, facing, x, y}).
-export function seatFor(shelved, book, point) {
+// `point`, among the books on the shelf ({id, type, facing, x, row}).
+export function seatFor(shelved, book, point, rows = shelfRows(shelved)) {
   const others = shelved
     .filter((other) => other.id !== book.id)
-    .map((other) => ({ x: other.x, y: other.y, width: widthOf(other) }))
+    .map((other) => ({ x: other.x, row: other.row, width: widthOf(other) }))
   return snapPlace(point, widthOf(book), others, {
     inset: SHELF_INSET / SHELF_WIDTH,
     gap: BOOK_GAP / SHELF_WIDTH,
+    rows,
   })
 }
 
-// Stand every book on a shelf, snug: the one-time tidy of books that
+// Stand every book on the shelf, snug: the one-time tidy of books that
 // were here before snapping (storage v15). Each starts from where it was
-// and snaps in turn, left to right, shelf by shelf. Returns a NEW map.
+// and snaps in turn, left to right, row by row. Returns a NEW map.
 export function settleShelf(layout, completions, donated = []) {
-  const shelfOf = (y) =>
-    SHELF_BASELINES.reduce(
-      (best, line, row) =>
-        Math.abs(line - y) < Math.abs(SHELF_BASELINES[best] - y) ? row : best,
-      0,
-    )
   const gone = new Set(donated)
   const books = readingItemsFrom(completions)
-    .map((item, index) => ({
-      id: item.id,
-      type: item.type,
-      facing: 'spine',
-      ...defaultSlot(index),
-      ...layout[item.id],
-    }))
+    .map((item, index) => {
+      const stored = layout[item.id]
+      const slot = defaultSlot(index)
+      return {
+        id: item.id,
+        type: item.type,
+        facing: stored?.facing ?? 'spine',
+        x: stored?.x ?? slot.x,
+        row:
+          stored?.row ??
+          (stored?.y === undefined ? slot.row : rowFromHeight(stored.y)),
+      }
+    })
     .filter((book) => !gone.has(book.id))
-    .sort((a, b) => shelfOf(a.y) - shelfOf(b.y) || a.x - b.x)
+    .sort((a, b) => a.row - b.row || a.x - b.x)
   const settled = []
   const next = { ...layout }
   for (const book of books) {
-    const seat = seatFor(settled, book, book)
+    const rows = Math.max(shelfRows(settled), book.row + 1)
+    const seat = seatFor(settled, book, book, rows)
     settled.push({ ...book, ...seat })
     next[book.id] = { ...seat, facing: book.facing }
   }
@@ -191,7 +224,7 @@ export function keepBook(layout, completions, publicationId, x, donated = []) {
   const book = books.find((item) => item.id === publicationId)
   if (!book) throw new Error('This book has been donated.')
   const shelved = books.filter((item) => item.shelved)
-  const seat = seatFor(shelved, book, { x: clampUnit(x), y: 0 })
+  const seat = seatFor(shelved, book, { x: clampUnit(x), row: 0 })
   return { ...layout, [publicationId]: { ...seat, facing: 'spine' } }
 }
 
@@ -206,7 +239,7 @@ export function bookcaseItems(completions, layout, donated = []) {
     return {
       ...item,
       x: stored?.x ?? slot.x,
-      y: stored?.y ?? slot.y,
+      row: stored?.row ?? slot.row,
       facing: stored?.facing ?? 'spine',
       // False while it waits above the shelf to be kept.
       shelved: !!stored,
@@ -249,7 +282,7 @@ function currentPlace(layout, item, index) {
   const slot = defaultSlot(index)
   return {
     x: stored?.x ?? slot.x,
-    y: stored?.y ?? slot.y,
+    row: stored?.row ?? slot.row,
     facing: stored?.facing ?? 'spine',
   }
 }
@@ -266,32 +299,33 @@ function findPublication(completions, publicationId) {
   return { item: items[index], index }
 }
 
-// Record where one book was dragged to. Fractions are clamped into the
-// shelf interior; the book's facing carries over. Returns a NEW map.
+// Record where one book was dragged to. x is clamped into the shelf; the
+// book's facing carries over. Returns a NEW map.
 export function placeBook(layout, completions, publicationId, point) {
   const { item, index } = findPublication(completions, publicationId)
   if (
     typeof point !== 'object' ||
     point === null ||
     !Number.isFinite(point.x) ||
-    !Number.isFinite(point.y)
+    !Number.isInteger(point.row) ||
+    point.row < 0
   ) {
-    throw new Error('A book place needs finite x and y fractions.')
+    throw new Error('A book place needs an x fraction and a row.')
   }
   const current = currentPlace(layout, item, index)
   return {
     ...layout,
     [publicationId]: {
       x: clampUnit(point.x),
-      y: clampUnit(point.y),
+      row: point.row,
       facing: current.facing,
     },
   }
 }
 
 // Drop places whose publication is gone (undo, delete-forever, or an
-// import into a different history). Called on every save, so the
-// stored map never carries ghosts.
+// import into a different history), then close up any row left empty.
+// Called on every save, so the stored map never carries ghosts.
 export function pruneBookcaseLayout(layout, completions, donated = []) {
   const alive = new Set(readingItemsFrom(completions).map((item) => item.id))
   for (const id of donated) alive.delete(id)
@@ -299,7 +333,7 @@ export function pruneBookcaseLayout(layout, completions, donated = []) {
   for (const [publicationId, place] of Object.entries(layout)) {
     if (alive.has(publicationId)) pruned[publicationId] = place
   }
-  return pruned
+  return compactRows(pruned)
 }
 
 // Shape check for storage: the map must be an object of complete,
@@ -319,12 +353,11 @@ export function validateBookcaseLayout(layout) {
     if (typeof place !== 'object' || place === null || Array.isArray(place)) {
       throw new Error('A bookcase place must be an object.')
     }
-    for (const axis of ['x', 'y']) {
-      if (!Number.isFinite(place[axis]) || place[axis] < 0 || place[axis] > 1) {
-        throw new Error(
-          `A bookcase place needs an ${axis} fraction between 0 and 1.`,
-        )
-      }
+    if (!Number.isFinite(place.x) || place.x < 0 || place.x > 1) {
+      throw new Error('A bookcase place needs an x fraction between 0 and 1.')
+    }
+    if (!Number.isInteger(place.row) || place.row < 0) {
+      throw new Error('A bookcase place needs a whole-number row.')
     }
     if (!BOOK_FACING.includes(place.facing)) {
       throw new Error(

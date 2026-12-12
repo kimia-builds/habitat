@@ -8,7 +8,7 @@
 //   - Still no room: the end book furthest from the clicked one drops to
 //     the shelf below, landing at the same end it left, and pushes that
 //     shelf along (the same rules then apply there).
-//   - Off the bottom shelf, a book goes to the highest shelf with room.
+//   - Off the lowest shelf, it lands on the next row down (the shelf grows).
 //   - Nothing undoes itself when the cover is turned back.
 //
 // Lengths in here are the shelf drawing's own units, not fractions.
@@ -16,10 +16,10 @@
 import {
   BOOK_FACING,
   BOOK_GAP,
-  SHELF_BASELINES,
   SHELF_INSET,
   SHELF_WIDTH,
   bookcaseItems,
+  shelfRows,
 } from './bookcase.js'
 import { bookHeight, bookSize } from './bookSize.js'
 
@@ -40,14 +40,6 @@ const fits = (books) => lengthOf(books) <= RIGHT - LEFT + 1e-6
 function face(book, facing) {
   book.facing = facing
   book.width = widthOf(book)
-}
-
-function nearestShelf(y) {
-  return SHELF_BASELINES.reduce(
-    (best, line, row) =>
-      Math.abs(line - y) < Math.abs(SHELF_BASELINES[best] - y) ? row : best,
-    0,
-  )
 }
 
 // Mark which books are touching, and which of those runs lean on an end.
@@ -189,12 +181,14 @@ export function turnBook(
         BOOK_FACING.join(', '),
     )
   }
-  const shelves = SHELF_BASELINES.map(() => [])
-  for (const item of bookcaseItems(completions, layout, donated)) {
-    if (!item.shelved) continue
+  const books = bookcaseItems(completions, layout, donated).filter(
+    (item) => item.shelved,
+  )
+  const shelves = Array.from({ length: shelfRows(books) }, () => [])
+  for (const item of books) {
     const book = { id: item.id, type: item.type, mid: item.x * SHELF_WIDTH }
     face(book, item.facing)
-    shelves[nearestShelf(item.y)].push(book)
+    shelves[item.row].push(book)
   }
   shelves.forEach((shelf) => shelf.sort((a, b) => a.mid - b.mid))
 
@@ -213,22 +207,12 @@ export function turnBook(
   arrange(shelves[start], clicked)
 
   // Down one shelf at a time, as long as each arrival crowds out another.
-  for (let row = start + 1; sent.length && row < shelves.length; row++) {
-    const shelf = shelves[row]
+  for (let row = start + 1; sent.length; row++) {
+    const shelf = (shelves[row] ??= [])
     const arrivals = new Set(sent.map((a) => a.book))
     const pivot = land(shelf, sent)
     sent = makeRoom(shelf, arrivals, pivot)
     arrange(shelf, pivot)
-    changed.add(row)
-  }
-
-  // Off the bottom: the highest shelf with room (or, with none anywhere,
-  // the bottom shelf keeps it, crowded).
-  for (const arrival of sent) {
-    let row = shelves.findIndex((shelf) => fits([...shelf, arrival.book]))
-    if (row === -1) row = shelves.length - 1
-    const pivot = land(shelves[row], [arrival])
-    arrange(shelves[row], pivot)
     changed.add(row)
   }
 
@@ -237,7 +221,7 @@ export function turnBook(
     for (const book of shelves[row]) {
       next[book.id] = {
         x: Math.min(1, Math.max(0, book.mid / SHELF_WIDTH)),
-        y: SHELF_BASELINES[row],
+        row,
         facing: book.facing,
       }
     }
