@@ -18,7 +18,7 @@ describe('first-occurrence reveals read from narration slots (T3.4)', () => {
     for (const key of ['flora', 'magazine', 'novel', 'dictionary', 'fungi']) {
       const { unmount } = render(
         <FirstReveal
-          arrival={{ key, completionId: 'c1' }}
+          arrival={{ key, completionId: 'c1', shape: 'n10' }}
           worldSeed="seed"
           onDismiss={() => {}}
         />,
@@ -37,7 +37,7 @@ describe('first-occurrence reveals read from narration slots (T3.4)', () => {
     try {
       render(
         <FirstReveal
-          arrival={{ key: 'flora', completionId: 'c1' }}
+          arrival={{ key: 'flora', completionId: 'c1', shape: 'n10' }}
           worldSeed="seed"
           onDismiss={() => {}}
         />,
@@ -76,14 +76,14 @@ describe('the first flora is the real drawing (T5.3i)', () => {
   it('draws the find it was dealt, at its canon size', () => {
     const { container } = render(
       <FirstReveal
-        arrival={{ key: 'flora', completionId: 'c1' }}
+        arrival={{ key: 'flora', completionId: 'c1', shape: 'n10' }}
         worldSeed="seed"
         onDismiss={() => {}}
       />,
     )
     const svg = container.querySelector('.reveal-flora-art')
     expect(svg).not.toBeNull()
-    const { silhouette, sizeClass } = floraIdentity('c1', 'seed')
+    const { silhouette, sizeClass } = floraIdentity('c1', 'seed', 'n10')
     expect(svg.getAttribute('viewBox')).toBe(
       `0 0 ${silhouette.viewBox.w} ${silhouette.viewBox.h}`,
     )
@@ -99,7 +99,7 @@ describe('the first flora is the real drawing (T5.3i)', () => {
   it('leaves the drops with no canon on the shared glyph', () => {
     const { container } = render(
       <FirstReveal
-        arrival={{ key: 'fungi', completionId: 'c1' }}
+        arrival={{ key: 'fungi', completionId: 'c1', shape: 'n10' }}
         worldSeed="seed"
         onDismiss={() => {}}
       />,
@@ -113,7 +113,12 @@ describe('a first book arrives as its real cover (2026-10-11)', () => {
   it('draws the T5.3n book, not the old glyph', () => {
     const { container } = render(
       <FirstReveal
-        arrival={{ id: 'c1:0', key: 'dictionary', completionId: 'c1' }}
+        arrival={{
+          id: 'c1:0',
+          key: 'dictionary',
+          completionId: 'c1',
+          shape: 'n10',
+        }}
         worldSeed="seed"
         onDismiss={() => {}}
       />,

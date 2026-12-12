@@ -17,6 +17,7 @@
 
 import { countOn } from './completions.js'
 import { EXPEDITION_STEPS_PER_COMPLETION } from './constants.js'
+import { floraShapeForNewFind } from './floraShapes.js'
 import { rollDrops } from './drops.js'
 import { literacyPoints } from './meters.js'
 import {
@@ -55,13 +56,24 @@ export function deliverDrops(completion, habit, existing, worldSeed) {
     stepIndex: existing.length * EXPEDITION_STEPS_PER_COMPLETION,
     difficulty: habit.difficulty,
   })
-  if (!drops.some((drop) => drop.kind === 'reading')) {
-    return { ...completion, drops }
+  const shaped = drops.map((drop) =>
+    drop.kind === 'flora'
+      ? {
+          ...drop,
+          shape: floraShapeForNewFind(
+            existing.length * EXPEDITION_STEPS_PER_COMPLETION,
+            worldSeed,
+          ),
+        }
+      : drop,
+  )
+  if (!shaped.some((drop) => drop.kind === 'reading')) {
+    return { ...completion, drops: shaped }
   }
   const stage = readingStageFor(literacyPoints(readingItemsFrom(existing)))
   return {
     ...completion,
-    drops: drops.map((drop, index) =>
+    drops: shaped.map((drop, index) =>
       drop.kind === 'reading'
         ? {
             ...drop,

@@ -6,11 +6,13 @@
  * It puts together the four things the code knows about a flora, each settled
  * on its own and living in its own file:
  *
- *   the SHAPE  — one of Kimia's four Inkscape traces (floraSilhouettes.js)
+ *   the SHAPE  — one of Kimia's sixteen traces, one per Map region
+ *                (floraSilhouettes.js, newFloraSilhouettes.js)
  *   the SIZE   — small, its place in the one scale the whole cast
  *                shares (floraCanon.js), never a number typed in by hand
  *   the FILL   — one of six colours, plain (floraFills.js, floraColours.js)
- *   WHICH ONE  — the three above dealt from the save's seed (floraDeal.js)
+ *   WHICH ONE  — the shape from the region (game/floraShapes.js); size
+ *                and fill dealt from the save's seed (floraDeal.js)
  *
  * A SCREEN CHOOSES A BASE, NOT A SIZE — the friends' rule, and the same `base`
  * number serves both families. `base` is how much room the LARGEST FRIEND gets
@@ -54,8 +56,12 @@ const GLOW_FRACTION = 0.017
  * stands its flora on a ground line, so it needs the height before it can say
  * where the top goes. Same deal, same answer as <Flora> itself.
  */
-export function floraBox(completionId, worldSeed, base) {
-  const { silhouette, sizeClass } = floraIdentity(completionId, worldSeed)
+export function floraBox(completionId, worldSeed, shape, base) {
+  const { silhouette, sizeClass } = floraIdentity(
+    completionId,
+    worldSeed,
+    shape,
+  )
   return {
     width: floraWidth(sizeClass, silhouette, base),
     height: floraHeight(sizeClass, base),
@@ -64,7 +70,8 @@ export function floraBox(completionId, worldSeed, base) {
 
 /**
  * `completionId` the completion that dropped this find — which flora it is
- * `worldSeed`    this save's seed; the two together deal shape, size and fill
+ * `worldSeed`    this save's seed; the two together deal size and fill
+ * `shape`        which drawing — the find's own (game/floraShapes.js)
  * `base`         how much room the LARGEST FRIEND gets on this screen
  * `unit`         the unit `base` is in — '' for a drawing's own units (inside
  *                another svg, which is how the Abode draws), or 'rem'
@@ -76,12 +83,13 @@ export function floraBox(completionId, worldSeed, base) {
  * `className`    extra classes for the svg
  *
  * Nothing is drawn rather than something wrong being drawn: an unknown find
- * cannot happen (every deal lands on one of the four shapes), so there is no
- * empty case to handle here.
+ * cannot happen (floraDeal.js refuses an unknown shape), so there is no empty
+ * case to handle here.
  */
 function Flora({
   completionId,
   worldSeed,
+  shape,
   base,
   unit = '',
   x,
@@ -90,7 +98,7 @@ function Flora({
   className = '',
   ...rest
 }) {
-  const identity = floraIdentity(completionId, worldSeed)
+  const identity = floraIdentity(completionId, worldSeed, shape)
   const { silhouette, sizeClass, fill } = identity
   const { viewBox, d, transform } = silhouette
   const id = `flora-${idPrefix}${floraFillKey(identity)}`.replace(/\|/g, '-')

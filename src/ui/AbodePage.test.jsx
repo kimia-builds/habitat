@@ -10,17 +10,17 @@ import AbodePage from './AbodePage.jsx'
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from './worldCanvas.js'
 import { ABODE_SKIES, DEFAULT_ABODE_SKY } from '../game/abode.js'
 import { FLORA_CANON } from './floraCanon.js'
-import { floraIdentity } from './floraDeal.js'
 import { friendBox } from './tracedFriends.js'
 
 afterEach(cleanup)
 
 // One flora find, as game/flora.js's floraFinds reports it.
-const find = (completionId, status) => ({
+const find = (completionId, status, shape = 'n10') => ({
   completionId,
   habitId: 'h1',
   dayKey: '2026-07-16',
   status,
+  shape,
 })
 
 // One gathered flora on the ground, as game/abode.js's abodeItems
@@ -621,16 +621,8 @@ describe('the four skies (T5.4)', () => {
 // pixel size; they assert RATIOS, so tuning the scene's base is free and
 // bending a proportion is not.
 describe('the real flora on the ground', () => {
-  // Two finds dealt different shapes, found by asking the deal itself.
-  function twoShapes() {
-    const found = new Map()
-    for (let i = 0; i < 200 && found.size < 2; i++) {
-      const id = `c${i}`
-      found.set(floraIdentity(id, 'seed').silhouette.key, id)
-    }
-    const [first, second] = found.values()
-    return { first, second }
-  }
+  // Two finds from two regions, so two different shapes.
+  const twoShapes = () => ({ first: 'c1', second: 'c2' })
 
   function floraOnGround(container) {
     return [...container.querySelectorAll('.abode-flora-art')]
@@ -640,8 +632,8 @@ describe('the real flora on the ground', () => {
     const { first, second } = twoShapes()
     const { container } = render(
       <AbodePage
-        finds={[find(first, 'gathered'), find(second, 'gathered')]}
-        items={[item(first), item(second, { x: 0.7 })]}
+        finds={[find(first, 'gathered'), find(second, 'gathered', '1')]}
+        items={[item(first), item(second, { x: 0.7, shape: '1' })]}
         {...defaults()}
       />,
     )
@@ -659,8 +651,8 @@ describe('the real flora on the ground', () => {
     const { first, second } = twoShapes()
     const { container } = render(
       <AbodePage
-        finds={[find(first, 'gathered'), find(second, 'gathered')]}
-        items={[item(first), item(second, { x: 0.7 })]}
+        finds={[find(first, 'gathered'), find(second, 'gathered', '1')]}
+        items={[item(first), item(second, { x: 0.7, shape: '1' })]}
         {...defaults()}
       />,
     )
@@ -710,7 +702,7 @@ describe('the real flora on the ground', () => {
     const { first, second } = twoShapes()
     const { container } = render(
       <AbodePage
-        finds={[find(first, 'pending'), find(second, 'pending')]}
+        finds={[find(first, 'pending'), find(second, 'pending', '1')]}
         items={[]}
         {...defaults()}
       />,

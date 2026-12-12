@@ -2216,7 +2216,9 @@ describe('drop arrival + first-occurrence reveals (T3.2)', () => {
     fireEvent.click(row('walk').getByRole('button', { name: '+1' }))
 
     // The drop was rolled at tap time and STORED on the completion.
-    expect(stored().completions[0].drops).toEqual([{ kind: 'flora' }])
+    expect(stored().completions[0].drops).toEqual([
+      { kind: 'flora', shape: 'n10' },
+    ])
 
     // A first: the neon reveal is up, and only its button dismisses it.
     expect(

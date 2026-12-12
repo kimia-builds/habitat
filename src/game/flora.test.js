@@ -36,12 +36,14 @@ describe('flora finds derived from history', () => {
         habitId: 'walk',
         dayKey: '2026-07-14',
         status: 'pending',
+        shape: 'n10',
       },
       {
         completionId: 'c4',
         habitId: 'walk',
         dayKey: '2026-07-16',
         status: 'pending',
+        shape: 'n10',
       },
     ])
   })
@@ -64,6 +66,7 @@ describe('flora finds derived from history', () => {
         habitId: 'walk',
         dayKey: '2026-07-16',
         status: 'pending',
+        shape: 'n10',
       },
     ])
   })

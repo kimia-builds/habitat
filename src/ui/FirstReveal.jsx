@@ -51,6 +51,7 @@ function FirstReveal({ arrival, worldSeed, onDismiss }) {
           <Flora
             completionId={arrival.completionId}
             worldSeed={worldSeed}
+            shape={arrival.shape}
             base={REVEAL_BASE_REM}
             unit="rem"
             idPrefix="first-reveal-"

@@ -361,7 +361,8 @@ function AbodePage({
   // size class were dealt from the seed); a curiosity is still a
   // placeholder glyph with no canon to ask.
   function boxOf(item) {
-    if (item.kind !== 'object') return floraBox(item.id, worldSeed, SCENE_BASE)
+    if (item.kind !== 'object')
+      return floraBox(item.id, worldSeed, item.shape, SCENE_BASE)
     const drawn = DRAWN_CURIOSITIES[item.objectKey]
     if (drawn) {
       const { w, h } = objectSize(curiosityCanonKey(drawn), SCENE_BASE)
@@ -635,6 +636,7 @@ function AbodePage({
                   <Flora
                     completionId={find.completionId}
                     worldSeed={worldSeed}
+                    shape={find.shape}
                     base={DOORSTEP_BASE}
                     unit="rem"
                     idPrefix={`doorstep-${find.completionId}-`}
@@ -800,6 +802,7 @@ function AbodePage({
                         <Flora
                           completionId={item.id}
                           worldSeed={worldSeed}
+                          shape={item.shape}
                           base={SCENE_BASE}
                           idPrefix={`${item.id}-`}
                           className={floraClass}

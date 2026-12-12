@@ -595,6 +595,8 @@ function AppBody({ data, setData }) {
         key: dropKey(drop),
         amount: drop.kind === 'fungi' ? drop.amount : null,
         publicationId: drop.kind === 'reading' ? drop.publicationId : null,
+        // Every drop announced here is new, so a flora carries its shape.
+        shape: drop.kind === 'flora' ? drop.shape : null,
         first: !seen.has(dropKey(drop)),
       }
     })

@@ -166,6 +166,7 @@ function ShelfItem({
           <Flora
             completionId={arrival.completionId}
             worldSeed={worldSeed}
+            shape={arrival.shape}
             base={SHELF_BASE_REM}
             unit="rem"
             idPrefix={`arrival-${arrival.id}-`}

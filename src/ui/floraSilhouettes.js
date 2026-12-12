@@ -1,10 +1,9 @@
 /*
- * floraSilhouettes.js — the four shapes N-Z-D's flora grow in (T5.3g)
+ * floraSilhouettes.js — the first four of N-Z-D's flora shapes (T5.3g)
  * =============================================================================
- * N-Z-D grows FOUR flora silhouettes and only four (design-bible §9a). Every one
- * of the 48 collectible flora is one of these shapes, in one of two sizes,
- * wearing one of the six fills — 4 × 2 × 6 = 48. These four drawings are the
- * whole shape vocabulary of the family.
+ * N-Z-D grows SIXTEEN flora silhouettes, one per Map region (design-bible
+ * §9a): these four plus the twelve in newFloraSilhouettes.js. Which region
+ * has which is in game/floraShapes.js.
  *
  * WHERE THEY COME FROM. Kimia drew eight flora candidates in July and traced
  * seven of them in Inkscape; on 2026-08-19 she chose four. Each trace is a

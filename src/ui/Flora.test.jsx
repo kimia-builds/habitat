@@ -14,6 +14,7 @@ function draw(completionId, props = {}) {
     <Flora
       completionId={completionId}
       worldSeed={SEED}
+      shape="n10"
       base={BASE}
       {...props}
     />,
@@ -24,7 +25,7 @@ function draw(completionId, props = {}) {
 describe('a flora drawn for real', () => {
   it('stands at the size the canon gives its dealt class', () => {
     const svg = draw('c1')
-    const { silhouette, sizeClass } = floraIdentity('c1', SEED)
+    const { silhouette, sizeClass } = floraIdentity('c1', SEED, 'n10')
     expect(svg.getAttribute('height')).toBe(
       String(floraHeight(sizeClass, BASE)),
     )
@@ -40,7 +41,7 @@ describe('a flora drawn for real', () => {
 
   it('is a plain fill in its own colour over an opaque dark ground', () => {
     const svg = draw('c1')
-    const { silhouette, fill } = floraIdentity('c1', SEED)
+    const { silhouette, fill } = floraIdentity('c1', SEED, 'n10')
     const paths = [...svg.querySelectorAll('path')]
     // aura, ground, colour — and no hair, no clip: the textures are gone.
     expect(paths).toHaveLength(3)
@@ -71,7 +72,7 @@ describe('a flora drawn for real', () => {
 
   it('glows its own body colour, in the drawing rather than around it', () => {
     const svg = draw('c1')
-    const { fill } = floraIdentity('c1', SEED)
+    const { fill } = floraIdentity('c1', SEED, 'n10')
     const aura = svg.querySelector('path[filter]')
     expect(aura.getAttribute('fill')).toBe(fill.hex)
     expect(aura.getAttribute('filter')).toMatch(/^url\(#/)
@@ -86,12 +87,14 @@ describe('a flora drawn for real', () => {
         <Flora
           completionId="c1"
           worldSeed={SEED}
+          shape="n10"
           base={BASE}
           idPrefix="first-"
         />
         <Flora
           completionId="c1"
           worldSeed={SEED}
+          shape="n10"
           base={BASE}
           idPrefix="second-"
         />
@@ -106,7 +109,7 @@ describe('a flora drawn for real', () => {
 describe('the room a find needs', () => {
   it('is the same answer the drawing gives itself', () => {
     const svg = draw('c2')
-    const box = floraBox('c2', SEED, BASE)
+    const box = floraBox('c2', SEED, 'n10', BASE)
     expect(svg.getAttribute('width')).toBe(String(box.width))
     expect(svg.getAttribute('height')).toBe(String(box.height))
   })

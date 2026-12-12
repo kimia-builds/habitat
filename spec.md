@@ -268,7 +268,11 @@ opening its own growing world:
   through it.
   Shapes and keepsakes already discovered **keep dropping for the rest of
   the game**, but a region's **local flora is always the most common** in
-  that region. **A flora drop stores its shape** (one of the 16, from the
+  that region. _(Built 2026-12-12: a find's shape follows its region. Flora
+  found before then, which had no stored shape, **take the local flora of
+  the region they were found in** — Kimia's call 2026-12-12, replacing her
+  2026-10-09 "keep the look they have now". The reveals, the mother tree
+  and the keepsake are not built yet.)_ **A flora drop stores its shape** (one of the 16, from the
   regions discovered so far); size and colour are dealt.
 
 ### Stream 2 — Literacy & society: earning our place

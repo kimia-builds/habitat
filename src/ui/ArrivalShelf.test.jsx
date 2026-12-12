@@ -46,7 +46,13 @@ const startDelays = (container) =>
 describe('the star-shimmer on a landing drop (§5)', () => {
   it('shimmers an everyday drop', () => {
     const { container } = shelf([
-      { id: 'a1', completionId: 'a1', key: 'flora', status: 'pending' },
+      {
+        id: 'a1',
+        completionId: 'a1',
+        key: 'flora',
+        shape: 'n10',
+        status: 'pending',
+      },
     ])
     expect(container.querySelectorAll('.shimmer')).toHaveLength(1)
     // The stars are decoration and must stay out of the reading order.
@@ -61,7 +67,13 @@ describe('the star-shimmer on a landing drop (§5)', () => {
     // left as accents, and it is half white, half charm-coloured. Both
     // halves are pinned decisions, so both are worth failing over.
     const { container } = shelf([
-      { id: 'a1', completionId: 'a1', key: 'flora', status: 'pending' },
+      {
+        id: 'a1',
+        completionId: 'a1',
+        key: 'flora',
+        shape: 'n10',
+        status: 'pending',
+      },
     ])
     const stars = [...container.querySelectorAll('.shimmer-star')]
     const dots = stars.filter((s) => s.querySelector('circle'))
@@ -87,6 +99,7 @@ describe('the star-shimmer on a landing drop (§5)', () => {
         id: 'a1',
         completionId: 'a1',
         key: 'flora',
+        shape: 'n10',
         status: 'pending',
         awaitingReveal: true,
       },
@@ -127,7 +140,13 @@ describe('the star-shimmer on a landing drop (§5)', () => {
     // Three at once — a check-in closing. The newest sits on top and
     // sparkles at once; each one below starts a stagger later.
     const { container } = shelf([
-      { id: 'a1', completionId: 'a1', key: 'flora', status: 'pending' },
+      {
+        id: 'a1',
+        completionId: 'a1',
+        key: 'flora',
+        shape: 'n10',
+        status: 'pending',
+      },
       { id: 'a2', key: 'novel' },
       { id: 'a3', key: 'fungi', amount: 3 },
     ])
@@ -151,6 +170,7 @@ describe('the star-shimmer on a landing drop (§5)', () => {
       id: 'a1',
       completionId: 'a1',
       key: 'flora',
+      shape: 'n10',
       status: 'pending',
     }
     const { container, rerender } = shelf([{ ...first, awaitingReveal: true }])
@@ -180,8 +200,20 @@ describe('the real flora and friends on the shelf (T5.3i)', () => {
 
   it('draws an arriving flora as the flora it is, not one shared glyph', () => {
     const { container } = shelf([
-      { id: 'a1', completionId: 'c1', key: 'flora', status: 'pending' },
-      { id: 'a2', completionId: 'c2', key: 'flora', status: 'pending' },
+      {
+        id: 'a1',
+        completionId: 'c1',
+        key: 'flora',
+        shape: 'n10',
+        status: 'pending',
+      },
+      {
+        id: 'a2',
+        completionId: 'c2',
+        key: 'flora',
+        shape: 'n10',
+        status: 'pending',
+      },
     ])
     // Newest sits on top, so the shelf reverses: c2 is drawn first.
     const drawn = [...container.querySelectorAll('.arrival-flora-art')]
@@ -190,7 +222,7 @@ describe('the real flora and friends on the shelf (T5.3i)', () => {
       [drawn[0], 'c2'],
       [drawn[1], 'c1'],
     ]) {
-      const { silhouette, sizeClass } = floraIdentity(id, 'seed')
+      const { silhouette, sizeClass } = floraIdentity(id, 'seed', 'n10')
       // The shape on screen is the one this find was dealt…
       expect(svg.getAttribute('viewBox')).toBe(
         `0 0 ${silhouette.viewBox.w} ${silhouette.viewBox.h}`,
@@ -205,7 +237,13 @@ describe('the real flora and friends on the shelf (T5.3i)', () => {
 
   it('measures a friend and a flora on one shelf against one base', () => {
     const { container } = shelf([
-      { id: 'a1', completionId: 'c1', key: 'flora', status: 'pending' },
+      {
+        id: 'a1',
+        completionId: 'c1',
+        key: 'flora',
+        shape: 'n10',
+        status: 'pending',
+      },
       {
         id: 'a2',
         completionId: 'c2',
@@ -215,7 +253,7 @@ describe('the real flora and friends on the shelf (T5.3i)', () => {
     ])
     const flora = container.querySelector('.arrival-flora-art')
     const friend = container.querySelector('.friend-art')
-    const { sizeClass } = floraIdentity('c1', 'seed')
+    const { sizeClass } = floraIdentity('c1', 'seed', 'n10')
     // The chitu is the scale's own anchor, so its width gives back the base
     // this shelf chose, and the flora must be its canon share of that.
     const base = rem(friend.style.width) / friendBox('chitu', 1).width

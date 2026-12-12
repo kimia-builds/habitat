@@ -278,9 +278,11 @@ tracker. Everything after this is delight, informed by real use.
             shown, judged, next. **The game logic for the five steps is
             built after the drawings**, in its own sessions.
             - [x] **The 12 new silhouettes** — drawn, traced and held in
-                  `src/ui/newFloraSilhouettes.js`; not yet dealt (the deal
-                  keeps the original four until a shape is stored on the
-                  drop). See history.md.
+                  `src/ui/newFloraSilhouettes.js`. See history.md.
+            - [x] **Regional shapes in the game** _(done 2026-12-12 — step 3
+                  of the five: new finds store their shape, older finds take
+                  their region's. `game/floraShapes.js`; `FLORA_LOCAL_SHARE`
+                  0.6 is a placeholder for Kimia to tune)_
             - [x] **Landmark size and look** _(done 2026-10-09 — 300px tall at
                   Abode scale, `LANDMARK_SCALE` in floraCanon.js; looks like
                   its ordinary flora, size is the only difference. Not yet

@@ -1,29 +1,14 @@
 /*
- * floraDeal.js — which of the 24 a flora find is (T5.3i, Kimia 2026-08-21)
+ * floraDeal.js — what a flora find looks like (T5.3i, Kimia 2026-08-21)
  * =============================================================================
- * A flora find used to be nothing but the word "flora". The drop record on the
- * completion is `{ kind: 'flora' }` and carries no shape, no size and no fill —
- * which was right while the flora were placeholder sprigs and every find looked
- * the same, and is not enough the moment the real drawings go on screen.
- *
- * KIMIA'S CALL (2026-08-21): **deal it from the save's seed.** The same trick
- * that decides which colour a friend was dealt decides which of the 24 a find
- * is — nothing new is written into the save, the answer is the same one for
- * ever, and flora she gathered weeks ago get their looks too rather than only
- * the ones found from today. (The alternative on the table was writing the
- * identity onto the drop, which needs a storage version and still leaves every
- * existing find to be dealt some other way.)
- *
- * THE 24 ARE A CATALOGUE, NOT 24 UNIQUE PLANTS. Two finds that deal the same
- * shape, size and fill ARE the same flora, and they look identical on purpose —
- * that is what "4 silhouettes × 6 fills = 24 collectible flora"
- * (design-bible §9a) means. A fill is one of six plain colours since T5.3k
- * (2026-10-08); the flora are re-dealt from them, so a find gathered earlier
- * may now be a different colour. Shape and size are separate rolls and do not
- * move.
+ * The SHAPE is not dealt here any more (2026-12-12): it follows the Map
+ * region the find was made in (game/floraShapes.js), and the caller passes
+ * it in. SIZE and FILL are still dealt from the save's seed, so the answer
+ * for one find is the same for ever and nothing about them is written into
+ * the save. A fill is one of six plain colours since T5.3k.
  *
  * ONE SIZE (Kimia, 2026-11-15; built 2026-12-12). Every find is small, so a
- * catalogue entry is a shape and a fill. The deal still answers with a
+ * catalogue entry is a shape and a fill (16 × 6). The deal still answers with a
  * `sizeClass`, which is what the drawing asks the canon about.
  *
  * WHY THIS FILE IS IN src/ui/ AND NOT src/game/. Shape, size and fill are all
@@ -37,6 +22,9 @@ import { randomUnit } from '../game/drops.js'
 import { FLORA_SIZE_CLASSES } from './floraCanon.js'
 import { FLORA_FILLS } from './floraFills.js'
 import { FLORA_SILHOUETTES } from './floraSilhouettes.js'
+import { NEW_FLORA_SILHOUETTES } from './newFloraSilhouettes.js'
+
+const SILHOUETTES = [...FLORA_SILHOUETTES, ...NEW_FLORA_SILHOUETTES]
 
 // The size classes a FIND may be dealt: the collectible ones, and only those.
 // Landmarks are a separate class (design-bible §9a) — giant, one per Map region.
@@ -56,11 +44,12 @@ function pick(list, roll) {
  * `completionId` the completion that dropped the find — how flora are keyed
  *                everywhere else in the game (game/flora.js)
  * `worldSeed`    this save's seed
+ * * `shape`        the drawing's key, from game/floraShapes.js
  *
  * Returns the three things the drawing needs, as the objects themselves rather
  * than keys to look up: `{ silhouette, sizeClass, fill }`.
  */
-export function floraIdentity(completionId, worldSeed) {
+export function floraIdentity(completionId, worldSeed, shape) {
   if (typeof completionId !== 'string' || completionId === '') {
     throw new Error(
       'floraIdentity needs the id of the completion that dropped the find.',
@@ -69,14 +58,15 @@ export function floraIdentity(completionId, worldSeed) {
   if (typeof worldSeed !== 'string' || worldSeed === '') {
     throw new Error("floraIdentity needs this save's world seed.")
   }
-  // Three separate rolls off three descriptive seed strings, the drops.js
+  const silhouette = SILHOUETTES.find((s) => s.key === shape)
+  if (!silhouette) {
+    throw new Error(`floraIdentity needs the find's shape — got "${shape}".`)
+  }
+  // Separate rolls off three descriptive seed strings, the drops.js
   // idiom — so shape, size and fill vary independently instead of marching in
   // step the way three slices of one number would.
   return {
-    silhouette: pick(
-      FLORA_SILHOUETTES,
-      randomUnit(`${worldSeed}|flora-shape|${completionId}`),
-    ),
+    silhouette,
     sizeClass: pick(
       DEALT_SIZE_CLASSES,
       randomUnit(`${worldSeed}|flora-size|${completionId}`),

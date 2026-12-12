@@ -3997,6 +3997,19 @@ way the flora traces are, so the script was not kept.
   `keepsakeShapes.test.js` pins sixteen entries, one per region, flora and
   flora shape.
 
+## T5.3l build notes — the regional shapes reach the game (2026-12-12)
+
+Kimia asked to see the correct silhouettes on the live site. A find's
+shape now follows the Map region it was made in (`game/floraShapes.js`,
+one key per region in world-building.md's order). New finds store `shape`
+on the drop: the local flora 60% of the time (`FLORA_LOCAL_SHARE`, a
+placeholder), else one from a region already discovered. **Older finds take
+their region's flora** — Kimia's call that day, replacing "keep the look
+they have now", so she can see the change at once. Nothing is written into
+old saves, and the storage version is unchanged (`shape` is optional).
+Size and colour are dealt as before. The painted interiors (§9d) are still
+to come.
+
 ## T5.3l build notes — the twelve silhouettes (2026-10-09)
 
 Kimia drew the twelve new flora and they were traced into flat single-path

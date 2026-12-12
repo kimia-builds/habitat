@@ -29,6 +29,8 @@
 // whose completion no longer exists (its tap was undone, or its habit
 // deleted forever) simply stops existing — as if the find never was.
 
+import { floraShapeOf } from './floraShapes.js'
+
 // The three decisions that can be recorded. 'pending' is the absence
 // of an entry, never a stored value.
 export const FLORA_DECISIONS = ['gathered', 'left', 'composted']
@@ -49,17 +51,19 @@ export function floraStatus(decisions, completionId) {
 }
 
 // Every flora find in this history, in arrival order:
-//   { completionId, habitId, dayKey, status }
+//   { completionId, habitId, dayKey, status, shape }
 // Decisions for completions that no longer exist are ignored.
 export function floraFinds(completions, decisions) {
   const finds = []
-  for (const completion of completions) {
-    if (!completion.drops.some((drop) => drop.kind === 'flora')) continue
+  for (const [stepIndex, completion] of completions.entries()) {
+    const drop = completion.drops.find((d) => d.kind === 'flora')
+    if (!drop) continue
     finds.push({
       completionId: completion.id,
       habitId: completion.habitId,
       dayKey: completion.dayKey,
       status: floraStatus(decisions, completion.id),
+      shape: floraShapeOf(drop, stepIndex),
     })
   }
   return finds

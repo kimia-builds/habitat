@@ -8,12 +8,8 @@
  * fattened at her request (their fine arms were thin and patchy); the other ten
  * are straight traces.
  *
- * THEY ARE NOT DEALT YET. floraDeal.js still rolls its shape from the original
- * four only, on purpose: adding twelve to that list would re-roll the shape of
- * every flora already gathered, and the plan keeps existing finds looking as
- * they do now. Shapes will be STORED ON THE DROP once the region logic is built
- * (plan.md T5.3l, "the game logic for the five steps is built after the
- * drawings"); until then these twelve sit ready and nothing reads them.
+ * IN THE GAME since 2026-12-12: a find's shape follows the Map region it
+ * was made in (game/floraShapes.js).
  *
  * KEYS AND LABELS. Keys 'n01'..'n12' follow the order of her files and are kept
  * distinct from the original four ('1', '2', '3', '6') so the two lists can be

@@ -324,6 +324,12 @@ export const MAP_REGION_STEPS = EXPEDITION_FIVE_YEAR_STEPS / MAP_REGION_COUNT
 // (game/map.js) are built and tested, waiting for T6.1 to fill it.
 export const LANDMARK_FLORA = new Set([])
 
+// How often a new flora find is the LOCAL flora of the region we are in;
+// the rest of the time it is one from a region already discovered. Kimia
+// asked for the local one to be the most common (2026-10-09); this number
+// is Claude's placeholder, to be tuned in play.
+export const FLORA_LOCAL_SHARE = 0.6
+
 // ───────────────────────── T3.2: drop arrival ─────────────────────────
 
 // How long an arriving drop sits at the top of the page before fading

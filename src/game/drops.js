@@ -177,7 +177,8 @@ export function rollFungi(tapFacts) {
 // ── Drop records ────────────────────────────────────────────────────
 
 // One drop record, as stored on a completion (T3.2). Shapes:
-//   { kind: 'flora' }
+//   { kind: 'flora', shape: 'n10' }  (shape added on arrival, see
+//   floraShapes.js; absent on older finds)
 //   { kind: 'reading', readingType: 'magazine' | 'novel' | 'dictionary',
 //     publicationId: 's3-magazine-07' }   (T6.24 — which text the book
 //   holds; absent on books received before then)
@@ -189,7 +190,16 @@ export function validateDrop(drop) {
   if (typeof drop !== 'object' || drop === null) {
     throw new Error('A drop must be an object.')
   }
-  if (drop.kind === 'flora') return
+  // `shape` names a flora drawing; finds from before 2026-12-12 have none.
+  if (drop.kind === 'flora') {
+    if (
+      drop.shape !== undefined &&
+      (typeof drop.shape !== 'string' || drop.shape === '')
+    ) {
+      throw new Error('A flora drop’s shape must be the name of a drawing.')
+    }
+    return
+  }
   if (drop.kind === 'reading') {
     if (!READING_TYPES.includes(drop.readingType)) {
       throw new Error(
