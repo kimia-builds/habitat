@@ -45,8 +45,14 @@ import rassatt
 r=rassatt.clean_rassatt()
 out['rassatt']=dict(silhouette=path(r['sil']), shades=[], layers=[path(b) for b in r['layers']], greys=rassatt.GREYS)
 print('rassatt', [len(path(b)) for b in r['layers']])
+# THE MEUHY (2026-12-12, meuhy.py): a light trace; its few loose flecks and
+# pinholes removed. Already stacked in the game's own paint order.
+import meuhy
+r=meuhy.clean_meuhy()
+out['meuhy']=dict(silhouette=path(r['sil']), shades=[], layers=[path(b) for b in r['layers']], greys=meuhy.GREYS)
+print('meuhy', [len(path(b)) for b in r['layers']])
 head='''/*
- * cleanedFriends.js — seven friends cleaned: krupengk, zala, chitu, hamdi bulo, liwi bi-jiji, woigolp, rassatt
+ * cleanedFriends.js — eight friends cleaned: krupengk, zala, chitu, hamdi bulo, liwi bi-jiji, woigolp, rassatt, meuhy
  * =============================================================================
  * CANDIDATES ON THE WORKBENCH, not yet in the game. Kimia found these two
  * traces too grainy, with "gaping holes under the eyes, filled with weird
@@ -108,6 +114,9 @@ head='''/*
  * had lost most of the lower fan: the gaps between its blades and the loose
  * strands below them are filled in the darkest shade, down to the point at
  * the bottom, so it is one silhouette and all five eyes sit on the body.
+ *
+ * THE MEUHY is the eighth (2026-12-12). A light trace: only a few loose
+ * flecks and pinholes, which are removed. Nothing else is changed.
  *
  * MADE BY tools/art-pipeline (raw.py, then export.py). Do not edit by hand.
  * =========================================================================== */

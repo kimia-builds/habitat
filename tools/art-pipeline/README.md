@@ -93,8 +93,13 @@ What "cleaning" means, and Kimia's rules for it:
   `python rassatt.py` writes `rassatt_before.png` and
   `rassatt_after.png`.
 
+- **The meuhy** (`meuhy.py`) is already stacked in the file, so it only
+  loses its loose flecks and pinholes; the two lightest bands keep their
+  small glints. `python meuhy.py` writes `meuhy_before.png` and
+  `meuhy_after.png`.
+
 Each friend needs its own look and its own dials: which of the three
-problems it has is decided by eye, on the workbench, with Kimia. Three
+problems it has is decided by eye, on the workbench, with Kimia. Two
 friends are still to do (plan.md T5.3p).
 
 ## Checking nothing moved

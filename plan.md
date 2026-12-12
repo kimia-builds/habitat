@@ -320,16 +320,17 @@ tracker. Everything after this is delight, informed by real use.
             cleaned, two flora painted (keys `6` and `1`). NOTHING IS IN
             THE GAME YET. As ever, one visible slice at a time, each
             judged by Kimia on the workbench before the next.
-        - [ ] **p1 The chitu, judged** — its tendrils are reattached
-              (2026-11-15) and she has not seen it yet. Adjust or accept.
+        - [ ] **p1 The chitu, judged** — rebuilt and seen on 2026-11-16,
+              then parked: "still not good enough". Needs another look
+              with her.
         - [ ] **p2 Clean the other seven friends** — plip, baluhm, liwi
               bi-jiji, meuhy, rassatt, woigolp, hamdi bulo. _(Hamdi bulo
               done and approved 2026-11-16. Woigolp done and approved the
               same day. Liwi bi-jiji cleaned, not explicitly approved.
-              Rassatt cleaned, on the shelf beside its original, not yet
-              judged. The chitu is parked: "still not good enough".
-              That leaves meuhy, plip and baluhm, which have almost no
-              specks.)_ One at a
+              Rassatt approved 2026-12-12. Meuhy cleaned, on the shelf
+              beside its original, not yet judged. The chitu is parked:
+              "still not good enough". That leaves plip and baluhm, which
+              have almost no specks.)_ One at a
               time on the shelf. For each, look first and say which of
               the three repairs it needs (specks, holes, loose limbs);
               reattach, never remove. She cannot see the larger friends
