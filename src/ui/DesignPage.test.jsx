@@ -8,7 +8,7 @@
 // filter textures and the abode sky — and the last test guards the
 // emptying itself, by failing if a settled family creeps back on.
 
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import DesignPage from './DesignPage.jsx'
 import { TEXTURES } from './textures.jsx'
@@ -64,6 +64,8 @@ describe('DesignPage workbench', () => {
       [
         ...waiting.map((f) => `textures — ${f}`),
         'curiosities',
+        // opened 2026-12-12: the size of the sixteen keepsakes, by eye
+        'keepsake size',
         // opened 2026-11-15: cleaned friends beside shaded pastel flora
         'friends and flora, one recipe',
       ].sort(),
@@ -106,6 +108,22 @@ describe('DesignPage workbench', () => {
     // columns' bark and the discs' pits (Curiosity.jsx).
     expect(container.querySelector('#curio-bark-vertical')).not.toBeNull()
     expect(container.querySelector('#curio-pores-sunken')).not.toBeNull()
+  })
+
+  it('stands all sixteen keepsakes beside their plants and grows them together', () => {
+    render(<DesignPage onBack={vi.fn()} />)
+    const shelf = screen.getByLabelText('keepsake size')
+    const widths = () =>
+      [...shelf.querySelectorAll('svg.keepsake')].map((svg) =>
+        Number.parseFloat(svg.getAttribute('width')),
+      )
+    const before = widths()
+    expect(before).toHaveLength(16)
+    expect(shelf.querySelectorAll('svg.flora:not(.keepsake)')).toHaveLength(16)
+    fireEvent.change(shelf.querySelector('input[type="range"]'), {
+      target: { value: '2' },
+    })
+    widths().forEach((w, i) => expect(w).toBeCloseTo(before[i] * 2, 3))
   })
 
   it('leads back to the habits', () => {

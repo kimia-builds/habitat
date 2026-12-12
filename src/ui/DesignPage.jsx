@@ -50,6 +50,12 @@
 // shows exactly what that ground will show, side by side and in the
 // friends' and flora's own scale.
 
+import { useState } from 'react'
+import Flora from './Flora.jsx'
+import Keepsake from './Keepsake.jsx'
+import { keepsakeThing } from './arrivalText.js'
+import { KEEPSAKE_SHAPES } from './keepsakeShapes.js'
+import { REGION_FLORA_SHAPES } from '../game/floraShapes.js'
 import Curiosity, { CuriosityDefs, curiosityCanonKey } from './Curiosity.jsx'
 import { OBJECT_CANON, objectSize } from './objectCanon.js'
 import { baseWhereSmallestIs } from './friendCanon.js'
@@ -325,10 +331,71 @@ function OneRecipeShelf() {
   )
 }
 
+/*
+ * KEEPSAKE SIZE (T5.3l, opened 2026-12-12). The one question left about how a
+ * keepsake is drawn: how big. Each stands on the ground beside its own plant,
+ * the plant at its real Abode size, and one slider grows all sixteen
+ * keepsakes together. At 1× they are what the game draws today: the longest
+ * side as long as a small flora is tall.
+ */
+const KEEPSAKE_BASE = baseWhereSmallestIs(24) // px — the Abode's own base
+
+function KeepsakeSizeShelf() {
+  const [times, setTimes] = useState(1)
+  const base = KEEPSAKE_BASE * times
+  const longest = Math.round(floraHeight('small', base))
+  return (
+    <section className="design-family" aria-label="keepsake size">
+      <h3>keepsake size</h3>
+      <label className="curio-name keepsake-slider">
+        <input
+          type="range"
+          min="0.75"
+          max="2.5"
+          step="0.05"
+          value={times}
+          onChange={(event) => setTimes(Number(event.target.value))}
+        />{' '}
+        {times.toFixed(2)}× · longest side {longest}px (the plant is{' '}
+        {Math.round(floraHeight('small', KEEPSAKE_BASE))}px tall)
+      </label>
+      <ul className="keepsake-shelf">
+        {KEEPSAKE_SHAPES.map(({ flora }, region) => (
+          <li key={flora} className="curio-item">
+            <span className="keepsake-pair">
+              <Flora
+                completionId={`shelf-${flora}`}
+                worldSeed="shelf"
+                shape={REGION_FLORA_SHAPES[region]}
+                base={KEEPSAKE_BASE}
+                unit="px"
+                idPrefix="shelf-"
+              />
+              <Keepsake
+                findId={`shelf-${flora}`}
+                region={region}
+                worldSeed="shelf"
+                base={base}
+                unit="px"
+                idPrefix="shelf-"
+              />
+            </span>
+            <span className="curio-name">
+              {flora} · {keepsakeThing(region, 'en')}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function DesignPage({ onBack }) {
   return (
     <section className="stub-page design-page">
       <h2>design assets</h2>
+
+      <KeepsakeSizeShelf />
 
       <OneRecipeShelf />
 

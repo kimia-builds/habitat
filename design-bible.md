@@ -351,8 +351,8 @@ Shapes and sizes do not move (they are separate rolls). Accepted.
 **A FLORA IS ONE SOLID SHAPE (Kimia, 2026-12-12).** One flat fill in the
 flora's own pastel, no outline and no texture, glowing in the same colour.
 The fill is opaque: **no star of the nebula behind may show through a
-flora's body.** (Keepsakes still wear the earlier outline recipe until
-T5.3p p8 decides.) The textures stay in the library (§8).
+flora's body.** (Keepsakes are drawn the same way, in their own four
+colours.) The textures stay in the library (§8).
 
 **Leaves.** A species may have leaves or not. Leaf shape is **consistent
 within** a species and can vary **wildly between** species — with only
