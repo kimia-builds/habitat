@@ -27,6 +27,9 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   thickness** (Kimia): thin square magazines, medium rounded novels, thick
   dictionaries with rounded spines and square covers. Art only leans by
   type. No ribbons, folded corners or thumb notches. design-bible §10b.
+- 2026-12-12: **Eighteen reading-material artworks locked in** (Kimia,
+  after one round of fixes; not built yet): six each leaning magazine, novel
+  and dictionary, picked by seed. design-bible §10b.
 - 2026-11-16: The cleaned chitu is good enough for now (Kimia). After
   the outline, shading and eye passes she stopped iterating: accepted as
   it stands on the workbench, not declared finished. It can be reopened

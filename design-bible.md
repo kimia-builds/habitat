@@ -1144,6 +1144,24 @@ art cannot be relied on for that.
 - **Rejected:** ribbons, a folded paper corner, thumb notches ("cratering")
   on dictionaries.
 
+**Artwork set (Kimia, 2026-12-12) — locked in, not built yet.** Eighteen
+designs, each a cover with its matching spine; the seed picks one and the
+publication keeps it, face-out or spine-out. Reference sheet:
+`design/reading-material-artwork.svg`. Its colours are only for show, and
+it is drawn at one illustrative height; colour and height are picked
+separately.
+
+| Set | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| M, panels | headline, two panels, text | headline, three columns | split-square triangles | wave panel, text | quarter-circle tiles | half-circle over three down triangles |
+| N, whimsy | dunes, sun, star | ringed planet (straight ring) | arch window | peaks, sun, stars | one bold S curve | nested arches, triangle |
+| D, lines and emblems | ring, three dots | triangle with dot | double arch | extra double lines (4 cover, 3 spine) | yin-yang wave, two dots | triangle up, triangle down |
+
+- **Curves finish cleanly:** a line that reaches a frame or fold runs right
+  into it, with no gap or near-miss.
+- **Open:** how strongly the seed keeps a type to its own set (art is a
+  leaning, not a rule).
+
 ### 11. Environment assets
 
 #### 11a. Sky
