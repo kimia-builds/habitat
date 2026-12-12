@@ -30,6 +30,9 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 - 2026-12-12: **Eighteen reading-material artworks locked in** (Kimia,
   after one round of fixes; not built yet): six each leaning magazine, novel
   and dictionary, picked by seed. design-bible §10b.
+- 2026-12-12: **Each reading type draws only from its own artworks, and
+  publications lose their glow** (Kimia). The build is named "books update".
+  design-bible §10b.
 - 2026-11-16: The cleaned chitu is good enough for now (Kimia). After
   the outline, shading and eye passes she stopped iterating: accepted as
   it stands on the workbench, not declared finished. It can be reopened

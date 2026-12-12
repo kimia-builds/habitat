@@ -15,6 +15,11 @@ Session-start reading — kept deliberately light (2026-07-21):
   reading — open it only when you need the story of how a rule came
   to be.
 
+**"books update"** as a prompt means: build the reading-material redesign
+in design-bible.md §10b, "Books update — decided, ready to build" (not a
+plan.md task, by Kimia's choice; read that section and its two sheets in
+`design/`).
+
 If anything is ambiguous, ask Kimia before coding — never guess and
 never invent requirements.
 

@@ -1116,6 +1116,12 @@ versions of in-game objects, evenly simplified, a stylistic choice only.
 All of it is Kimia-made, never AI-generated (the standing content rule,
 CLAUDE.md). The cover is not canonically tied to the text inside.
 
+##### Books update — decided, ready to build
+
+"Books update" is Kimia's name for building everything from here to §11.
+Where it differs from the description above (colours, sizes, beads, band,
+glow, "only the eye"), this wins.
+
 **C1 reading material, general (Kimia, 2026-12-12) — chosen, not built
 yet.** The next look for publications, brought in line with the cleaner
 lines of the habit sections. Everything above still describes what the app
@@ -1131,7 +1137,6 @@ art cannot be relied on for that.
 | Novel | 15 | corner radius 3, one fold | corner radius 5, one fold | whimsy |
 | Dictionary | 27 | corner radius 10, double lines | square corners, double fold | extra double lines |
 
-- **Art is a leaning, not a rule:** any type may carry any design.
 - **Folds and lines:** a cover's fold is 8 units in from the left (a
   dictionary's second at 13); a magazine or novel spine's fold is 10 up from
   the foot (magazines show staples instead). Staples sit 18 in from top and
@@ -1140,7 +1145,8 @@ art cannot be relied on for that.
   about type. Cover width is 0.66 of height.
 - **Colour:** the six charm colours (`src/tokens.css`), any type any colour.
   Body at 14% fill with a 1.5 edge in the full colour; art is solid.
-- **Glow:** the sheet shows none. Not yet decided for the real app.
+- **Glow:** none. Publications lose their glow everywhere, drop popups
+  included (Kimia, 2026-12-12).
 - **Rejected:** ribbons, a folded paper corner, thumb notches ("cratering")
   on dictionaries.
 
@@ -1159,8 +1165,12 @@ separately.
 
 - **Curves finish cleanly:** a line that reaches a frame or fold runs right
   into it, with no gap or near-miss.
-- **Open:** how strongly the seed keeps a type to its own set (art is a
-  leaning, not a rule).
+- **No mixing:** a magazine only ever gets an M design, a novel an N, a
+  dictionary a D (Kimia, 2026-12-12). This replaces "any type may carry any
+  design" above; colour and height stay open to every type.
+- **Still to ask Kimia before building:** the sheets leave out the eye that
+  opens a publication for reading. The control has to stay reachable; how it
+  looks on the new books is not decided.
 
 ### 11. Environment assets
 
