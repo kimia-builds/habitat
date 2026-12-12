@@ -38,7 +38,8 @@ changes means accepted.
 
 Batch 9: the 38 slots for plants, keepsakes and mother trees. Until you
 approve them, these show **nothing** in Farsi mode. Plant names are spelled
-letter by letter, like the other N-Z-D names.
+letter by letter, like the other N-Z-D names. A short a, e or o is shown with its
+vowel mark (your call); long vowels and a final “a” stay as letters.
 
 ### name.flora.unif
 - **English:** unif
@@ -49,7 +50,7 @@ letter by letter, like the other N-Z-D names.
 ### name.flora.gaba
 - **English:** gaba
 - **Where it shows:** What the native plant gaba is called on screen.
-- **Draft:** گابا
+- **Draft:** گَبا
 - **Notes:**
 
 ### name.flora.simeen
@@ -67,7 +68,7 @@ letter by letter, like the other N-Z-D names.
 ### name.flora.jembesh
 - **English:** jembesh
 - **Where it shows:** What the native plant jembesh is called on screen.
-- **Draft:** جمبش
+- **Draft:** جِمبِش
 - **Notes:**
 
 ### name.flora.siki
@@ -79,7 +80,7 @@ letter by letter, like the other N-Z-D names.
 ### name.flora.honima
 - **English:** honima
 - **Where it shows:** What the native plant honima is called on screen.
-- **Draft:** هونیما
+- **Draft:** هُنیما
 - **Notes:**
 
 ### name.flora.bumyaab
@@ -91,14 +92,14 @@ letter by letter, like the other N-Z-D names.
 ### name.flora.zecht
 - **English:** zecht
 - **Where it shows:** What the native plant zecht is called on screen.
-- **Draft:** زچت
+- **Draft:** زِچت
 - **Question:** Should the “ch” in zecht be چ (as drafted, like “church”) or خ (like “loch”)?
 - **Notes:**
 
 ### name.flora.pataya
 - **English:** pataya
 - **Where it shows:** What the native plant pataya is called on screen.
-- **Draft:** پاتایا
+- **Draft:** پَتَیا
 - **Notes:**
 
 ### name.flora.budir
@@ -110,7 +111,7 @@ letter by letter, like the other N-Z-D names.
 ### name.flora.hayunti
 - **English:** hayunti
 - **Where it shows:** What the native plant hayunti is called on screen.
-- **Draft:** هایونتی
+- **Draft:** هَیونتی
 - **Notes:**
 
 ### name.flora.duripila
@@ -128,13 +129,13 @@ letter by letter, like the other N-Z-D names.
 ### name.flora.dalat
 - **English:** dalat
 - **Where it shows:** What the native plant dalat is called on screen.
-- **Draft:** دالات
+- **Draft:** دَلَت
 - **Notes:**
 
 ### name.flora.kiyajong-ha
 - **English:** kiyajong-ha
 - **Where it shows:** What the native plant kiyajong-ha is called on screen.
-- **Draft:** کیاجونگ‌ها
+- **Draft:** کیَجُنگ‌ها
 - **Notes:**
 
 ### story.keepsakes.things.unif
