@@ -979,6 +979,10 @@ the same way. The smokes (one each) and the symbol objects wear them.
 The disc is yellow and the three stones pink, orange and blue. The log is
 black, its grain in lighter blacks.
 
+**The logs.** Two shapes, straight and curved (Kimia, 2026-12-12). The
+curve turns 110° from end to end and the grain bends with it
+(`src/ui/bentLog.js`).
+
 **Light.** May glow or not (no obligation).
 
 **Scale & price.** Wide size range; **price correlates directly with

@@ -26,6 +26,7 @@ describe('the object canon', () => {
     expect(OBJECT_CANON_ORDER).toEqual([
       'column-thin',
       'column-tall',
+      'column-bent',
       'oval-small',
       'oval-large',
       'smoke',
@@ -62,6 +63,7 @@ describe('the object canon', () => {
     )
     expect(bigger).toEqual([
       'column-tall',
+      'column-bent',
       'oval-small',
       'oval-large',
       'smoke',

@@ -18,6 +18,9 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 - 2026-12-12 (Kimia): party mode fades in and out gently instead of
   switching at once; a 1.2-second cross-fade of the scene. Built.
+- 2026-12-12 (Kimia, judged on the workbench): the Market also sells a
+  curved log, curve C of four (110° end to end), beside the straight one.
+  Built.
 - 2026-12-12 (Kimia): of four black bark logs shown on the nebula skies,
   she picked B, the second faintest grain. Built.
 - 2026-12-12 (Kimia, judged on the workbench): the disc is yellow; the
@@ -8278,3 +8281,10 @@ canon size). The thin column and small disc left the stall because the
 slider covers them; owned copies still draw. The log on sale takes the
 tall column's proportions. The stall now offers 17 items. Checked in the
 browser: bought a resized log and a resized smoke and saw both in the Abode.
+
+## T5.3j build notes — the curved log (2026-12-12)
+
+A second log, `column-bent` (pool slot 6:1): the tall column cut into 48
+slices, each turned a little further along the curve so the grain bends
+with it (`ui/bentLog.js`). Its size range is the straight log's lengths
+measured once bent. The stall now offers 18 items.

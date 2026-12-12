@@ -335,8 +335,8 @@ describe('validatePurchases', () => {
 describe('the playtest stall', () => {
   it('offers only drawn curiosities, each once, at a real tier', () => {
     const stall = playtestStall()
-    expect(stall).toHaveLength(17)
-    expect(new Set(stall.map((object) => object.key)).size).toBe(17)
+    expect(stall).toHaveLength(18)
+    expect(new Set(stall.map((object) => object.key)).size).toBe(18)
     for (const object of stall) {
       expect(DRAWN_CURIOSITIES[object.key]).toBeDefined()
       expect(MARKET_PRICE_TIERS).toContain(object.price)

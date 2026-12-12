@@ -66,6 +66,8 @@
  * that way below rather than 'small'/'large' pretending otherwise.
  * =========================================================================== */
 
+import { bentLogLayout } from './bentLog.js'
+
 /*
  * The Abode's base at the moment these were measured: how many pixels one unit
  * of the shared scale was worth on the screen Kimia was looking at. See the
@@ -73,6 +75,9 @@
  * rounding here moves a drawn edge by three ten-thousandths of a pixel.)
  */
 const ABODE_BASE_PX = 172.5
+
+// The curved log is the tall column bent, so its box is worked out from that.
+const BENT = bentLogLayout(40, 300)
 
 /*
  * KIMIA'S NUMBERS, VERBATIM. These double as the DRAWING SIZES: every object is
@@ -82,6 +87,8 @@ const ABODE_BASE_PX = 172.5
 const SIZES_IN_ABODE_PX = {
   'column-thin': { w: 10, h: 60 },
   'column-tall': { w: 40, h: 300 },
+  // Not a number of hers: the tall column after curve C (2026-12-12).
+  'column-bent': { w: BENT.width, h: BENT.height },
   'oval-small': { w: 200, h: 150 },
   'oval-large': { w: 400, h: 300 },
   smoke: { w: 250, h: 250 },
@@ -116,6 +123,8 @@ export const OBJECT_CANON = Object.fromEntries(
  */
 export const OBJECT_SIZE_RANGES = {
   'column-tall': [75, 300],
+  // The same lengths of log as the straight one, measured once bent.
+  'column-bent': [75, 300].map((n) => Math.round((n * BENT.height) / 300)),
   'oval-large': [200, 400],
   smoke: [125, 320],
   stone: [100, 320],

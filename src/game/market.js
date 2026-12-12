@@ -174,6 +174,8 @@ export const DRAWN_CURIOSITIES = {
   '5:1': 'smoke-green',
   '5:2': 'smoke-blue',
   '6:0': 'smoke-purple',
+  // The curved log (2026-12-12).
+  '6:1': 'column-bent',
 }
 
 // TEMPORARY (Kimia, 2026-10-09). Until the Map work lands, the stall
@@ -187,6 +189,7 @@ export const DRAWN_CURIOSITIES = {
 // covers them — but copies already bought are still drawn.
 const PLAYTEST_SLOTS = [
   '0:2',
+  '6:1',
   '1:2',
   '1:0',
   '2:0',

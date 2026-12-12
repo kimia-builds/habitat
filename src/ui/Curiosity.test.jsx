@@ -33,6 +33,7 @@ const CHARMS = [
 const DRAWN = [
   'column-thin',
   'column-tall',
+  'column-bent',
   'oval-small',
   'oval-large',
   'smoke',
@@ -236,7 +237,9 @@ describe('in party mode', () => {
       const { container } = render(
         <Curiosity objectKey={key} base={100} unit="px" dark />,
       )
-      const painted = container.querySelector('path[d], svg g g')
+      const painted = CHARMS.includes(key)
+        ? container.querySelector('svg g g')
+        : container.querySelector('[filter]')
       const paint = painted.getAttribute('fill')
       if (paint && paint !== 'none') expect(paint).toBe(FLORA_PARTY_DARK)
       else expect(painted.getAttribute('style')).toContain('rgb(36, 36, 36)')
@@ -252,7 +255,7 @@ describe('in party mode', () => {
           <Curiosity objectKey={key} base={100} unit="px" dark />
         </>,
       )
-      const filter = container.querySelector('path').getAttribute('filter')
+      const filter = container.querySelector('[filter]').getAttribute('filter')
       const id = filter.slice('url(#'.length, -1)
       expect(id).toMatch(/-dark$/)
       expect(container.querySelector(`filter#${id}`)).not.toBeNull()

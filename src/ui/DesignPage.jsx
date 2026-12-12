@@ -53,19 +53,12 @@
 import Curiosity, { CuriosityDefs, curiosityCanonKey } from './Curiosity.jsx'
 import { OBJECT_CANON, objectSize } from './objectCanon.js'
 import { baseWhereSmallestIs } from './friendCanon.js'
-import {
-  TEXTURES,
-  TextureDefs,
-  pumicePits,
-  BlackBarkFilter,
-} from './textures.jsx'
+import { TEXTURES, TextureDefs, pumicePits } from './textures.jsx'
 import { eyeToneFor } from './eye.jsx'
 import { FLORA_SILHOUETTES } from './floraSilhouettes.js'
 import { floraHeight } from './floraCanon.js'
 import { FRIEND_COLOURS } from './friendColours.js'
 import { friendArt, friendBox } from './tracedFriends.js'
-import BentLog from './BentLog.jsx'
-import { AbodeSky, ABODE_PALETTES } from './sky.jsx'
 import PaintedFlora from './PaintedFlora.jsx'
 import { PAINTED_FLORA } from './paintedFlora.js'
 
@@ -332,54 +325,10 @@ function OneRecipeShelf() {
   )
 }
 
-/*
- * THE CURVED LOG (2026-12-12): which bend? The straight log stands first, then
- * four bends of the same length, on a nebula sky because the log is black.
- */
-const BENDS = [
-  ['now', () => 0],
-  ['A', (t) => (t - 0.5) * 30],
-  ['B', (t) => (t - 0.5) * 65],
-  ['C', (t) => (t - 0.5) * 110],
-  ['D', (t) => 35 * Math.cos(2 * Math.PI * t)],
-]
-
-function CurvedLogShelf() {
-  return (
-    <section className="design-family" aria-label="curved logs">
-      <h3>curved logs</h3>
-      <svg width="0" height="0" aria-hidden="true" className="texture-defs">
-        <defs>
-          <BlackBarkFilter id="trial-bent-bark" />
-        </defs>
-      </svg>
-      <div className="trial-sky">
-        <div className="trial-sky-layer">
-          <AbodeSky palette={ABODE_PALETTES[0]} />
-        </div>
-        <ul className="trial-shelf">
-          {BENDS.map(([label, angleAt]) => (
-            <li key={label} className="curio-item">
-              <BentLog
-                id={`bent-log-${label}`}
-                angleAt={angleAt}
-                filterId="trial-bent-bark"
-              />
-              <span className="curio-name">{label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
 function DesignPage({ onBack }) {
   return (
     <section className="stub-page design-page">
       <h2>design assets</h2>
-
-      <CurvedLogShelf />
 
       <OneRecipeShelf />
 

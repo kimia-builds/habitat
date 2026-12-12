@@ -31,7 +31,7 @@
  * is explicitly not exhaustive.
  */
 
-import { Fragment } from 'react'
+import { Fragment, useId } from 'react'
 import { CHARM_SHAPES, OBJECT_SHAPE_OVERRIDES } from './CharmSymbol.jsx'
 import { MARKET_COLOURS } from './marketColours.js'
 import { FLORA_PARTY_DARK } from './floraColours.js'
@@ -41,6 +41,7 @@ import {
   objectDrawnBox,
   objectUnitScale,
 } from './objectCanon.js'
+import { bentLogLayout } from './bentLog.js'
 import { wobblyBlob, wobblyEllipse, wobblyRect } from './handDrawn.js'
 import {
   BarkFilter,
@@ -233,6 +234,13 @@ const RECIPES = {
     seed: 41,
   },
   'column-tall': {
+    outline: columnOutline,
+    surface: 'bark-vertical',
+    seed: 77,
+  },
+  // The curved log (2026-12-12): the tall column's recipe, bent (bentLog.js).
+  'column-bent': {
+    bent: true,
     outline: columnOutline,
     surface: 'bark-vertical',
     seed: 77,
@@ -464,6 +472,54 @@ export function CuriosityDefs({ keys }) {
  * Nothing is drawn rather than something wrong being drawn: an unknown key is a
  * bug elsewhere and there is no sensible object to substitute.
  */
+/*
+ * The curved log: the straight log's outline and filter, drawn once per slice
+ * and turned along the curve. Sized from the chosen box, so the grain stays
+ * one size like every other object's.
+ */
+const SLICE_OVERLAP = 1.5 // drawing units, so no hairline shows between slices
+const SLICE_PAD = 8 // room around the log for its hand-drawn wobble
+
+function BentLog({ box, recipe, filter, fill }) {
+  const clip = `bent-${useId().replace(/\W/g, '')}`
+  // How much the chosen size shrinks or grows the canon's curved log.
+  const k = box.h / objectDrawnBox('column-bent').h
+  const straight = objectDrawnBox('column-tall')
+  const w = straight.w * k
+  const h = straight.h * k
+  const { slices, step, left, top } = bentLogLayout(w, h)
+  return (
+    <>
+      <clipPath id={clip}>
+        <path d={recipe.outline({ w, h }, recipe.seed)} />
+      </clipPath>
+      <g transform={`translate(${-left} ${-top})`}>
+        {slices.map(({ x, y, angle }, i) => {
+          const before = i === 0 ? SLICE_PAD : SLICE_OVERLAP / 2
+          const after = i === slices.length - 1 ? SLICE_PAD : SLICE_OVERLAP / 2
+          return (
+            <g
+              key={i}
+              transform={`translate(${x} ${y}) rotate(${angle}) translate(${-w / 2} ${-(i + 0.5) * step})`}
+            >
+              <g clipPath={`url(#${clip})`}>
+                <rect
+                  x={-SLICE_PAD}
+                  y={i * step - before}
+                  width={w + 2 * SLICE_PAD}
+                  height={step + before + after}
+                  fill={fill}
+                  filter={filter}
+                />
+              </g>
+            </g>
+          )
+        })}
+      </g>
+    </>
+  )
+}
+
 function Curiosity({
   objectKey,
   base,
@@ -555,11 +611,20 @@ function Curiosity({
       aria-hidden="true"
       {...rest}
     >
-      <path
-        d={recipe.outline(box, recipe.seed)}
-        fill={dark ? FLORA_PARTY_DARK : surface.colour}
-        filter={`url(#curio-${recipe.surface}${dark ? '-dark' : ''})`}
-      />
+      {recipe.bent ? (
+        <BentLog
+          box={box}
+          recipe={recipe}
+          fill={dark ? FLORA_PARTY_DARK : surface.colour}
+          filter={`url(#curio-${recipe.surface}${dark ? '-dark' : ''})`}
+        />
+      ) : (
+        <path
+          d={recipe.outline(box, recipe.seed)}
+          fill={dark ? FLORA_PARTY_DARK : surface.colour}
+          filter={`url(#curio-${recipe.surface}${dark ? '-dark' : ''})`}
+        />
+      )}
     </svg>
   )
 }

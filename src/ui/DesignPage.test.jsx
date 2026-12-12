@@ -64,8 +64,6 @@ describe('DesignPage workbench', () => {
       [
         ...waiting.map((f) => `textures — ${f}`),
         'curiosities',
-        // opened 2026-12-12: which bend for the curved log
-        'curved logs',
         // opened 2026-11-15: cleaned friends beside shaded pastel flora
         'friends and flora, one recipe',
       ].sort(),
