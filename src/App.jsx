@@ -166,7 +166,7 @@ function scrollToTop() {
 // component, which therefore gets its own words from the ordinary hook
 // like everything else.
 function AppBody({ data, setData }) {
-  const { t } = useText()
+  const { t, language } = useText()
   // The SAVED DEFAULT VIEW, read once at mount (T6.23e, spec §5b): the
   // charms this browser opens on and the tiles it opens with dimmed. It
   // lives under its own localStorage key outside the versioned envelope,
@@ -1676,6 +1676,7 @@ function AppBody({ data, setData }) {
               arrivalNote={arrivalNote(
                 arrivals.filter((a) => a.habitId === habit.id && !a.discovery),
                 t,
+                language,
               )}
               todayCount={countOn(data.completions, habit.id, today)}
               required={requiredPerDay(habit, today)}

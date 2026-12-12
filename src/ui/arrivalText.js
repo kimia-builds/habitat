@@ -7,33 +7,38 @@ import { narrationSlot } from '../content/narration.js'
 import { KEEPSAKE_SHAPES } from './keepsakeShapes.js'
 
 // The words for one region's flora and keepsake, or null where blank.
-export function regionSpecies(region) {
-  return floraName(KEEPSAKE_SHAPES[region].flora)
+export function regionSpecies(region, language) {
+  return floraName(KEEPSAKE_SHAPES[region].flora, language)
 }
 
-export function keepsakeThing(region) {
-  return narrationSlot(`keepsakes.things.${KEEPSAKE_SHAPES[region].flora}`)
+export function keepsakeThing(region, language) {
+  return narrationSlot(
+    `keepsakes.things.${KEEPSAKE_SHAPES[region].flora}`,
+    undefined,
+    language,
+  )
 }
 
 // The sentence a keepsake arrives with: the fuller one the first time that
 // plant yields, the plain one after.
-export function keepsakeLine(region, first) {
-  const thing = keepsakeThing(region)
-  const species = regionSpecies(region)
+export function keepsakeLine(region, first, language) {
+  const thing = keepsakeThing(region, language)
+  const species = regionSpecies(region, language)
   if (!thing) return null
   return first && species
-    ? narrationSlot('keepsakes.firstLine', { species, thing })
-    : narrationSlot('keepsakes.foundLine', { thing })
+    ? narrationSlot('keepsakes.firstLine', { species, thing }, language)
+    : narrationSlot('keepsakes.foundLine', { thing }, language)
 }
 
 // One arrival, named: "a flora find", "a novel", "2 fungi", "a plip"…
-// `t` is the translator (useText), so the words come from the copy deck.
-export function arrivalLabel(arrival, t) {
+// `t` and `language` both come from useText: the translator for the
+// interface words, the language for Kimia's story and names.
+export function arrivalLabel(arrival, t, language) {
   switch (arrival.key) {
     case 'flora':
       return t('arrival.flora')
     case 'keepsake':
-      return keepsakeThing(arrival.region) ?? t('arrival.keepsake')
+      return keepsakeThing(arrival.region, language) ?? t('arrival.keepsake')
     case 'magazine':
       return t('arrival.magazine')
     case 'novel':
@@ -51,7 +56,8 @@ export function arrivalLabel(arrival, t) {
       // better than a species name Claude invented.
       const key = FRIEND_CATEGORIES[arrival.friend.category].key
       return (
-        friendDisplayName(key, arrival.friend.individual) ?? t('arrival.friend')
+        friendDisplayName(key, arrival.friend.individual, language) ??
+        t('arrival.friend')
       )
     }
     default:
@@ -61,10 +67,10 @@ export function arrivalLabel(arrival, t) {
 
 // The quiet note beside the habit that was tapped: everything its
 // still-visible arrivals delivered, in one gentle sentence.
-export function arrivalNote(arrivals, t) {
+export function arrivalNote(arrivals, t, language) {
   if (arrivals.length === 0) return null
   const list = arrivals
-    .map((arrival) => arrivalLabel(arrival, t))
+    .map((arrival) => arrivalLabel(arrival, t, language))
     .join(` ${t('arrival.and')} `)
   return t('arrival.note', { list })
 }

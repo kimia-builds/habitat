@@ -2721,13 +2721,25 @@ const STORY_DECK = {
   },
 }
 
+// A Farsi line that OPENS with the Latin "N-Z-D" would otherwise be laid
+// out left to right (the page takes each line's direction from its first
+// letter), throwing its punctuation to the wrong end. An invisible
+// right-to-left mark in front settles it. The words are untouched, and a
+// new line that starts that way is handled without anyone remembering to.
+function keepDirection(code, text) {
+  return code === 'fa' && text.startsWith('N-Z-D') ? `\u200f${text}` : text
+}
+
 // The deck, read the way the rest of the app has always read it: one
 // block per language, key → words. Derived, never edited by hand.
 // (Languages are listed in LANGUAGES below; each entry carries one line
 // per language.)
 function readLanguage(code) {
   return Object.fromEntries(
-    Object.entries(DECK).map(([key, entry]) => [key, entry[code]]),
+    Object.entries(DECK).map(([key, entry]) => [
+      key,
+      keepDirection(code, entry[code]),
+    ]),
   )
 }
 const en = readLanguage('en')
@@ -2756,7 +2768,7 @@ export function nest(prefix, code) {
     const path = key.slice(prefix.length + 1).split('.')
     let node = tree
     for (const step of path.slice(0, -1)) node = node[step] ??= {}
-    node[path[path.length - 1]] = entry[code]
+    node[path[path.length - 1]] = keepDirection(code, entry[code])
   }
   return tree
 }

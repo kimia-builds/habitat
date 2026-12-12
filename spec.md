@@ -1124,7 +1124,9 @@ and nothing is lost by finding that out late.
     broken control, not restraint, and this fallback is what lets a
     language be filled one word at a time without the app ever being
     half-broken. **Story and names** blanks stay silent, exactly as
-    before: never invented prose, never an invented name.
+    before: never invented prose, never an invented name. Every screen,
+    including the two safety messages, shows the chosen language's words
+    (built 2026-12-12).
   - English is the fallback and so is the one language that must never
     contain a blank; tests enforce that, that every language carries the
     same keys, and — from T6.14 — that no component holds a hardcoded

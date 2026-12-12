@@ -32,10 +32,10 @@ import ReadingPicture, { readingPictureFor } from './readingPictures.jsx'
 import { spreadLayout } from './spreadLayout.js'
 
 function SpreadPopup({ item, onClose }) {
-  const { t } = useText()
-  const label = arrivalLabel({ key: item.type }, t)
+  const { t, language } = useText()
+  const label = arrivalLabel({ key: item.type }, t, language)
   const pages = readingTextFor(item.publicationId)
-  const emptyLine = narrationSlot('spreadPopup.emptyState')
+  const emptyLine = narrationSlot('spreadPopup.emptyState', undefined, language)
   const layout = pages ? spreadLayout(pages) : null
 
   useEffect(() => {

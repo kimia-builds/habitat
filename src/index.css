@@ -827,7 +827,10 @@ body {
    on every screen that draws one. Flora.jsx puts the plant's own colour on the element
    as currentColor, so the light is the plant's own (design-bible §3). The
    reveal below keeps its brighter POP, which comes later in this file. */
+/* The glow reaches past the drawing's own frame, which is drawn tight
+   around the shape — so the frame must not cut it off. */
 .flora {
+  overflow: visible;
   filter: drop-shadow(0 0 var(--glow-lifted) currentColor);
 }
 
@@ -2357,8 +2360,15 @@ body {
   margin: 0 auto;
 }
 
+/* A mother tree can be far wider than a message card, so its card widens
+   to hold it and its glow. */
+.reveal:has(.reveal-tree-art) {
+  max-width: 100%;
+  padding-inline: var(--space-7);
+}
+
 .reveal-tree-art {
-  max-width: 80vw;
+  max-width: 100%;
   max-height: 45vh;
 }
 

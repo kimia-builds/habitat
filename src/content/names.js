@@ -7,7 +7,8 @@
 //
 // Blank-rule (names half of the deck): a slot left as '' shows nothing
 // in the app rather than inventing a name, and never falls back to
-// another language.
+// another language. Every reader takes the language Habitat is speaking
+// (useText().language); left out, it reads English.
 //
 // ABOUT THE KEYS (plip, baluhm, …). Those are internal ids, not the
 // names themselves — they are how the code, the CSS animations and the
@@ -27,12 +28,21 @@
 // a single hamdi bulo, 55 friendships in a lifetime; the number is the
 // order they arrive in.
 
-import { nest } from './ui.js'
+import { DEFAULT_LANGUAGE, LANGUAGES, nest } from './ui.js'
 
-// English names, derived from the deck: { species: { plip: … },
-// individuals: { plip: { 1: … } } }. Tests may overwrite slots, so this
-// is a plain mutable object.
-export const NAMES = nest('name', 'en')
+// The names in every language, derived from the deck: { species:
+// { plip: … }, individuals: { plip: { 1: … } } }. Tests may overwrite
+// slots, so these are plain mutable objects.
+export const NAMES_BY_LANGUAGE = Object.fromEntries(
+  LANGUAGES.map((code) => [code, nest('name', code)]),
+)
+
+// The English table.
+export const NAMES = NAMES_BY_LANGUAGE[DEFAULT_LANGUAGE]
+
+function namesIn(language) {
+  return NAMES_BY_LANGUAGE[language] ?? NAMES
+}
 
 // ─────────────────────────── the plumbing ────────────────────────────
 // Both readers return the trimmed words or null when a slot is blank,
@@ -46,32 +56,32 @@ function filled(value) {
 }
 
 // What this species is called, or null while its slot is blank.
-export function speciesName(key) {
-  return filled(NAMES.species?.[key])
+export function speciesName(key, language) {
+  return filled(namesIn(language).species?.[key])
 }
 
 // What this native plant is called, or null while its slot is blank.
-export function floraName(key) {
-  return filled(NAMES.flora?.[key])
+export function floraName(key, language) {
+  return filled(namesIn(language).flora?.[key])
 }
 
 // What more than one of this species are called (the Guest Book's
 // subheadings), or null while its slot is blank. A slot of its own, never
 // the singular with a letter added: languages make plurals differently.
-export function pluralName(key) {
-  return filled(NAMES.plural?.[key])
+export function pluralName(key, language) {
+  return filled(namesIn(language).plural?.[key])
 }
 
 // What this particular friend is called, or null while its slot is
 // blank. `individual` is 1-based, in arrival order.
-export function individualName(key, individual) {
-  return filled(NAMES.individuals?.[key]?.[individual])
+export function individualName(key, individual, language) {
+  return filled(namesIn(language).individuals?.[key]?.[individual])
 }
 
 // The name to show for one friend: their own if they have one, else
 // their species', else nothing. This is the ladder the whole app uses —
 // every screen that names a friend calls this, so a name Kimia writes
 // appears everywhere at once.
-export function friendDisplayName(key, individual) {
-  return individualName(key, individual) ?? speciesName(key)
+export function friendDisplayName(key, individual, language) {
+  return individualName(key, individual, language) ?? speciesName(key, language)
 }

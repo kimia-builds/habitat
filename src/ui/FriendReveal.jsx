@@ -45,16 +45,16 @@ import { useText } from './language.jsx'
 const REVEAL_BASE_REM = baseWhereSmallestIs(2.25)
 
 function FriendReveal({ arrival, worldSeed, firstOfCategory, onDismiss }) {
-  const { t } = useText()
+  const { t, language } = useText()
   const key = FRIEND_CATEGORIES[arrival.friend.category].key
   // Null until Kimia names the species (T6.1a) — the reveal then carries
   // the art, her narration and the button, and no name line.
-  const name = friendDisplayName(key, arrival.friend.individual)
+  const name = friendDisplayName(key, arrival.friend.individual, language)
   const title = firstOfCategory
-    ? narrationSlot(`friendIntros.${key}.title`)
+    ? narrationSlot(`friendIntros.${key}.title`, undefined, language)
     : null
   const line = firstOfCategory
-    ? narrationSlot(`friendIntros.${key}.line`)
+    ? narrationSlot(`friendIntros.${key}.line`, undefined, language)
     : null
   return (
     <div

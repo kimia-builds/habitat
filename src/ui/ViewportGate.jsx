@@ -22,6 +22,7 @@
 
 import { useEffect, useState } from 'react'
 import { blockedMessage } from '../content/blocked.js'
+import { savedLanguage } from '../storage/storage.js'
 
 // The threshold, lowered from 1024px to 740px on 2026-08-12 (Kimia's
 // call, T5.2d): the window was being cut off long before the layout
@@ -62,13 +63,22 @@ function ViewportGate({ children }) {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  if (width >= MIN_APP_WIDTH) return children
+  const blocked = width < MIN_APP_WIDTH
+
+  // The blocked screen stands outside the app's language provider, so it
+  // reads the saved choice itself and tells the page which language it is
+  // in — which is what gives Farsi its direction and lettering.
+  useEffect(() => {
+    if (blocked) document.documentElement.lang = savedLanguage()
+  }, [blocked])
+
+  if (!blocked) return children
 
   // Too narrow: the app is not mounted at all. One message, its words a
   // Kimia-written content slot; while the slot is blank the screen stays
   // calm and wordless rather than showing invented copy (design-notes
   // §7). Same deep-space near-black as the rest of Habitat.
-  const message = blockedMessage()
+  const message = blockedMessage(savedLanguage())
   return (
     <main className="viewport-block">
       {message && <p className="viewport-block-message">{message}</p>}

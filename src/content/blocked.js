@@ -12,7 +12,7 @@
 // in another language falls back to English) and sits in the interface
 // half of the deck.
 
-import { UI } from './ui.js'
+import { DEFAULT_LANGUAGE, UI } from './ui.js'
 
 export const BLOCKED = {
   message: UI.en['blocked.message'],
@@ -21,7 +21,11 @@ export const BLOCKED = {
 // The message text, trimmed, or null when the slot is still blank — so
 // the screen shows nothing rather than an empty paragraph or invented
 // copy (mirrors narrationSlot in narration.js).
-export function blockedMessage() {
-  const text = typeof BLOCKED.message === 'string' ? BLOCKED.message.trim() : ''
+export function blockedMessage(language = DEFAULT_LANGUAGE) {
+  // Interface rule: a blank in another language falls back to English.
+  const translated =
+    language === DEFAULT_LANGUAGE ? '' : UI[language]?.['blocked.message']
+  const chosen = translated?.trim() ? translated : BLOCKED.message
+  const text = typeof chosen === 'string' ? chosen.trim() : ''
   return text === '' ? null : text
 }

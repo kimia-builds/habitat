@@ -47,10 +47,10 @@ const CARD_BASE_REM = baseWhereSmallestIs(2.25)
 // Same standing as the charms' shape names: heard, never seen.
 
 function FriendCard({ friend, worldSeed, onClose }) {
-  const { t } = useText()
+  const { t, language } = useText()
   const key = FRIEND_CATEGORIES[friend.category].key
-  const name = friendDisplayName(key, friend.individual)
-  const cardText = narrationSlot(`friendCards.${key}`)
+  const name = friendDisplayName(key, friend.individual, language)
+  const cardText = narrationSlot(`friendCards.${key}`, undefined, language)
   return (
     <div
       className="reveal-overlay"
@@ -77,7 +77,7 @@ function FriendCard({ friend, worldSeed, onClose }) {
 }
 
 function GuestBookPage({ friends, worldSeed, onBack }) {
-  const { t } = useText()
+  const { t, language } = useText()
   // The friend whose card is open right now — screen state only; like
   // reading, opening a card is tracked nowhere.
   const [selected, setSelected] = useState(null)
@@ -95,8 +95,12 @@ function GuestBookPage({ friends, worldSeed, onBack }) {
           {FRIEND_CATEGORIES.map(({ key }, category) => {
             const members = friends.filter((f) => f.category === category)
             if (members.length === 0) return null
-            const heading = pluralName(key)
-            const about = narrationSlot(`friendCards.${key}`)
+            const heading = pluralName(key, language)
+            const about = narrationSlot(
+              `friendCards.${key}`,
+              undefined,
+              language,
+            )
             return (
               <div className="guestbook-species" key={key}>
                 {heading && <h3>{heading}</h3>}
@@ -107,7 +111,11 @@ function GuestBookPage({ friends, worldSeed, onBack }) {
                 >
                   {members.map((friend) => {
                     const key = FRIEND_CATEGORIES[friend.category].key
-                    const name = friendDisplayName(key, friend.individual)
+                    const name = friendDisplayName(
+                      key,
+                      friend.individual,
+                      language,
+                    )
                     return (
                       <li key={friend.completionId}>
                         <button

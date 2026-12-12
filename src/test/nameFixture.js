@@ -12,30 +12,34 @@
 // here and restores afterwards. Tests assert the behaviour — a name
 // shows, a blank shows nothing — never a particular word.
 
-import { NAMES } from '../content/names.js'
+import { NAMES_BY_LANGUAGE } from '../content/names.js'
 
-const ORIGINAL = structuredClone(NAMES)
+const ORIGINAL = structuredClone(NAMES_BY_LANGUAGE)
 
 // Give one species a name for the duration of a test.
-export function setSpeciesName(key, name) {
-  NAMES.species[key] = name
+export function setSpeciesName(key, name, language = 'en') {
+  NAMES_BY_LANGUAGE[language].species[key] = name
 }
 
 // Give one individual friend a name. `individual` is 1-based.
-export function setIndividualName(key, individual, name) {
-  NAMES.individuals[key][individual] = name
+export function setIndividualName(key, individual, name, language = 'en') {
+  NAMES_BY_LANGUAGE[language].individuals[key][individual] = name
 }
 
-// Wipe every slot — the state Habitat ships in until Kimia writes.
+// Wipe every slot, in every language — the state Habitat ships in until
+// Kimia writes.
 export function blankAllNames() {
-  for (const key of Object.keys(NAMES.species)) NAMES.species[key] = ''
-  for (const roster of Object.values(NAMES.individuals)) {
-    for (const n of Object.keys(roster)) roster[n] = ''
+  for (const names of Object.values(NAMES_BY_LANGUAGE)) {
+    for (const key of Object.keys(names.species)) names.species[key] = ''
+    for (const roster of Object.values(names.individuals)) {
+      for (const n of Object.keys(roster)) roster[n] = ''
+    }
   }
 }
 
-// Put the real file back. Call in afterEach, always.
 export function restoreNames() {
-  NAMES.species = structuredClone(ORIGINAL.species)
-  NAMES.individuals = structuredClone(ORIGINAL.individuals)
+  for (const [language, names] of Object.entries(NAMES_BY_LANGUAGE)) {
+    names.species = structuredClone(ORIGINAL[language].species)
+    names.individuals = structuredClone(ORIGINAL[language].individuals)
+  }
 }

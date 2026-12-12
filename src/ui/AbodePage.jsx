@@ -231,9 +231,9 @@ function prefersReducedMotion() {
 }
 
 // What a find is called: a keepsake by Kimia's words for it.
-function findName(find, t) {
+function findName(find, t, language) {
   if (find.keepsakeRegion === undefined) return t('abode.floraFind')
-  return keepsakeThing(find.keepsakeRegion) ?? t('arrival.keepsake')
+  return keepsakeThing(find.keepsakeRegion, language) ?? t('arrival.keepsake')
 }
 
 function AbodePage({
@@ -250,7 +250,7 @@ function AbodePage({
   onChooseSky,
   onBack,
 }) {
-  const { t } = useText()
+  const { t, language } = useText()
   const svgRef = useRef(null)
   const zoneRef = useRef(null)
   // The item currently being dragged: its live place in the scene, the
@@ -753,7 +753,9 @@ function AbodePage({
                     unit="rem"
                     idPrefix={`doorstep-${find.completionId}-`}
                   />
-                  <span className="abode-name">{findName(find, t)}</span>
+                  <span className="abode-name">
+                    {findName(find, t, language)}
+                  </span>
                   <button
                     className="pebble arrival-choice"
                     onClick={() => onDecide(find.completionId, 'gathered')}
@@ -829,7 +831,7 @@ function AbodePage({
                       aria-label={
                         item.kind === 'object'
                           ? t('abode.curiosity')
-                          : findName(item, t)
+                          : findName(item, t, language)
                       }
                       className="abode-flora-hold"
                       transform={

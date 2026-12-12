@@ -14,7 +14,7 @@
 // (a blank in another language falls back to English). It sits in the
 // interface half of the deck for that reason.
 
-import { UI } from './ui.js'
+import { DEFAULT_LANGUAGE, UI } from './ui.js'
 
 export const MISHAP = {
   message: UI.en['mishap.message'],
@@ -22,7 +22,10 @@ export const MISHAP = {
 
 // The message text, trimmed, or null when the slot is blank — mirrors
 // blockedMessage() in blocked.js.
-export function mishapMessage() {
-  const text = typeof MISHAP.message === 'string' ? MISHAP.message.trim() : ''
+export function mishapMessage(language = DEFAULT_LANGUAGE) {
+  const translated =
+    language === DEFAULT_LANGUAGE ? '' : UI[language]?.['mishap.message']
+  const chosen = translated?.trim() ? translated : MISHAP.message
+  const text = typeof chosen === 'string' ? chosen.trim() : ''
   return text === '' ? null : text
 }

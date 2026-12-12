@@ -96,7 +96,7 @@ const FIREWORK_WINS = new Set(['streakRecord', 'livedDays'])
 //
 // A record streak has two slots because a habit setting its first-ever
 // record has no old best to name.
-function slotFor(win) {
+function slotFor(win, t) {
   if (win.type !== 'streakRecord') {
     return { path: `cameos.${win.type}`, vars: { n: win.n } }
   }
@@ -104,7 +104,10 @@ function slotFor(win) {
     path: win.previous > 0 ? 'cameos.streakRecord' : 'cameos.streakRecordFirst',
     vars: {
       n: win.n,
-      unit: win.unit,
+      // 'day' or 'week', said in the language on screen.
+      unit: t(
+        win.unit === 'week' ? 'fieldNotes.unitWeek' : 'fieldNotes.unitDay',
+      ),
       habit: win.habitName,
       previous: win.previous,
     },
@@ -123,10 +126,10 @@ function slotFor(win) {
 const OPENABLE = 'streakRecord'
 
 function Cameo({ win, worldSeed, onExpire, onOpen }) {
-  const { t } = useText()
+  const { t, language } = useText()
   const key = FRIEND_CATEGORIES[win.friend.category].key
-  const slot = slotFor(win)
-  const message = narrationSlot(slot.path, slot.vars)
+  const slot = slotFor(win, t)
+  const message = narrationSlot(slot.path, slot.vars, language)
   const openable = win.type === OPENABLE && onOpen !== undefined
   const linger = openable ? CAMEO_OPENABLE_LINGER_MS : CAMEO_LINGER_MS
   // The visit's whole length is one timer; the CSS fade is driven from

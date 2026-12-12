@@ -46,26 +46,36 @@ const STREAMS = {
   fungi: 'fungi',
 }
 
-function wordsFor(arrival) {
+function wordsFor(arrival, language) {
   if (arrival.key === 'keepsake') {
-    return { title: keepsakeLine(arrival.region, true), line: null }
+    return { title: keepsakeLine(arrival.region, true, language), line: null }
   }
   if (arrival.key === 'newFlora' || arrival.key === 'motherTree') {
-    const species = regionSpecies(arrival.region)
+    const species = regionSpecies(arrival.region, language)
     return {
-      title: narrationSlot(`${arrival.key}.title`),
-      line: species ? narrationSlot(`${arrival.key}.line`, { species }) : null,
+      title: narrationSlot(`${arrival.key}.title`, undefined, language),
+      line: species
+        ? narrationSlot(`${arrival.key}.line`, { species }, language)
+        : null,
     }
   }
   return {
-    title: narrationSlot(`firstReveals.${arrival.key}.title`),
-    line: narrationSlot(`firstReveals.${arrival.key}.line`),
+    title: narrationSlot(
+      `firstReveals.${arrival.key}.title`,
+      undefined,
+      language,
+    ),
+    line: narrationSlot(
+      `firstReveals.${arrival.key}.line`,
+      undefined,
+      language,
+    ),
   }
 }
 
 function FirstReveal({ arrival, worldSeed, onDismiss }) {
-  const { t } = useText()
-  const { title, line } = wordsFor(arrival)
+  const { t, language } = useText()
+  const { title, line } = wordsFor(arrival, language)
   const discovery = arrival.key === 'newFlora' || arrival.key === 'motherTree'
   return (
     <div

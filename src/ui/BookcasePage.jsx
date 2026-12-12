@@ -83,7 +83,7 @@ function BookcasePage({
   onDonate,
   onBack,
 }) {
-  const { t } = useText()
+  const { t, language } = useText()
   const shelved = items.filter((item) => item.shelved)
   const waiting = items.filter((item) => !item.shelved)
   const rows = shelfRows(shelved)
@@ -313,7 +313,7 @@ function BookcasePage({
             <h3>{t('abode.waitingToDecide')}</h3>
             <ul className="abode-list" aria-label={t('abode.waitingToDecide')}>
               {waiting.map((item) => {
-                const label = arrivalLabel({ key: item.type }, t)
+                const label = arrivalLabel({ key: item.type }, t, language)
                 return (
                   <li key={item.id} className="abode-row book-waiting">
                     <span
@@ -369,7 +369,7 @@ function BookcasePage({
               />
             ))}
             {ordered.map((item) => {
-              const label = arrivalLabel({ key: item.type }, t)
+              const label = arrivalLabel({ key: item.type }, t, language)
               const place = placeOf(item)
               const { width, height } = bookSize(
                 item.type,

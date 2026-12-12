@@ -153,7 +153,8 @@ built on top of a live, in-use app.
   keyed file, and Habitat now speaks Farsi as well as English: a switch
   at the foot of every page changes the language, and in Farsi the words
   read right to left in their own typeface, with Persian digits and the
-  Persian calendar, while the layout stays exactly where it is. And the habit list
+  Persian calendar, while the layout stays exactly where it is. The newest plants and
+  keepsakes are still waiting for their Farsi words. And the habit list
   is learning new ways to be LOOKED at: every tile carries an eye, and
   closing it dims that habit and drifts it down out of your eyeline
   without switching anything off. Two words beside the six charms narrow

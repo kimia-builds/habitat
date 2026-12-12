@@ -94,7 +94,7 @@ function ShelfItem({
   onDecide,
   onRead,
 }) {
-  const { t } = useText()
+  const { t, language } = useText()
   const [held, setHeld] = useState(false)
   // EVERY arrival shimmers (Kimia's call 2026-08-16, T5.2e). It used to
   // be everyday drops only: a friend and a first-occurrence find owed a
@@ -202,8 +202,8 @@ function ShelfItem({
             two read as one thing. */}
         <span className="arrival-caption">
           {(arrival.key === 'keepsake' &&
-            keepsakeLine(arrival.region, arrival.first)) ||
-            arrivalLabel(arrival, t)}
+            keepsakeLine(arrival.region, arrival.first, language)) ||
+            arrivalLabel(arrival, t, language)}
         </span>
       </button>
       {deciding && (

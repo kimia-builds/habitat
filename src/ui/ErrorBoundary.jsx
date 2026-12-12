@@ -14,6 +14,7 @@
 
 import { Component } from 'react'
 import { mishapMessage } from '../content/mishap.js'
+import { savedLanguage } from '../storage/storage.js'
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -30,13 +31,16 @@ class ErrorBoundary extends Component {
   // The details, for whoever is looking at the console. Deliberately
   // console-only: the screen stays calm and wordless about specifics.
   componentDidCatch(error, info) {
+    // The app (and its language provider) is gone by now, so the page is
+    // told its language here, for Farsi's direction and lettering.
+    document.documentElement.lang = savedLanguage()
     console.error('Habitat hit an unexpected error:', error, info)
   }
 
   render() {
     if (!this.state.failed) return this.props.children
 
-    const message = mishapMessage()
+    const message = mishapMessage(savedLanguage())
     return (
       <main className="mishap" role="alert">
         {message && <p className="mishap-message">{message}</p>}

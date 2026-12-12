@@ -578,6 +578,20 @@ export function saveData(data) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
 }
 
+// The saved language, for the two safety screens that stand outside the
+// app (the width gate and the error message). It only looks: no upgrade,
+// no validation, no writing — and any trouble reading reads as English,
+// because these screens must never fail.
+export function savedLanguage() {
+  try {
+    const language = JSON.parse(localStorage.getItem(STORAGE_KEY)).settings
+      .language
+    return isLanguage(language) ? language : DEFAULT_LANGUAGE
+  } catch {
+    return DEFAULT_LANGUAGE
+  }
+}
+
 // True when the app holds anything worth warning about before an import
 // overwrites it (the import UI in T1.3 must check this and ask first).
 export function hasData() {

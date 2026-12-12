@@ -16,6 +16,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia): the story and names follow the language now, even
+  though the slots with no Farsi yet (plant names, keepsake names, the
+  keepsake, new-plant and mother-tree lines) show nothing in Farsi mode
+  until written. The story half's silent-blank rule stands.
 - 2026-12-12 (Kimia, asked before building keepsakes and mother trees):
   mother trees already walked past are met after the update, one per
   completion, in region order; keepsake size is the small flora's for now;
@@ -8202,3 +8206,19 @@ the English word for now. No first-time warning yet (its own task).
 - Not built: the Map pictures and mother tree marker; Farsi for the new
   slots; a decided keepsake size.
 
+## Farsi story and names reach the screen (2026-12-12)
+
+Since T6.14 the screens had read the English story and names whatever
+language was on; T6.19 filled the Farsi slots but nothing read them.
+
+- `narration.js` and `names.js` now hold a table per language, and every
+  reader takes the language. `src/ui/farsiStory.test.jsx` fails if a
+  screen calls one without it.
+- The width-gate and error messages sit outside the language provider, so
+  they read the saved choice through `savedLanguage()` (storage.js).
+- The record-streak visit now says "day" / "week" in Farsi too.
+- A Farsi line that opens on "N-Z-D" gets an invisible right-to-left mark,
+  or the browser lays the whole line out left to right.
+- Checked in the browser pane: Guest Book and width gate in Farsi.
+- Still to write: the Farsi for the 38 mother-tree and keepsake slots
+  (16 plant names, 16 keepsake names, 6 lines). Silent in Farsi until then.
