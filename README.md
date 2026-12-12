@@ -124,7 +124,7 @@ built on top of a live, in-use app.
   shows the creatures themselves: ten hand-drawn species, each at its true
   size against the others, from a plip the height of a line of text to a
   chitu seven times across. The abode has its plants now too: a flora find
-  is one of forty-eight — four shapes, two sizes and six furred fills —
+  is one of twenty-four — four shapes and six colours —
   dealt from the same shuffle, standing at its true height beside the
   friends who come to visit. They arrive as themselves too: the drop that
   lands at the top of the habit list is the plant you found, and the first

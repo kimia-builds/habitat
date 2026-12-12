@@ -226,9 +226,8 @@ silhouette, no shadow. Each family adds only what makes it itself.
 #### 9a. Flora
 
 **SUPERSEDED IN PART (2026-11-15) — read §9d with this section.** The
-flora's look (a neon outline over a faint fill), its six neon colours and
-its two sizes are all replaced by decisions in §9d that are not built
-yet. Everything below still describes what the game draws today, and the
+flora's look (a neon outline over a faint fill) and its six neon colours
+are replaced by decisions in §9d that are not built yet. Everything below still describes what the game draws today, and the
 shapes, species, regions, landmarks and keepsakes are unchanged.
 
 **Form.** No stems or trunks. Reads like a floating lily pad, sunflower
@@ -248,9 +247,8 @@ distinct native flora**. Colours are plain fills and textures are gone, so
 which is why the count is 16 and not 4. The flora are those shapes in
 different sizes and colours, and the arithmetic is exact.
 
-- **192 collectible** — **16 silhouettes × 2 sizes × 6 colours = 192.**
-  Every species comes in two sizes, and every size wears any of the six
-  colours. Placeable in the Abode, gatherable and compostable.
+- **96 collectible** — **16 silhouettes × 6 colours = 96.** Every
+  species comes in one size, small, and wears any of the six colours. Placeable in the Abode, gatherable and compostable.
 - **16 landmark ("mother tree")** — **each species' one super-sized
   tree.** Giant, too big to carry, **one per Map region, enforced**
   (2026-07-24; mechanics in spec §5): its discovery shows a **permanent marker on the
@@ -296,7 +294,7 @@ different sizes and colours, and the arithmetic is exact.
 **A region's flora arrives in five steps, in this order:** (1) a picture
 or symbol of it on the newly discovered region of the Map; (2) a
 new-flora reveal dialogue; (3) its shape begins to drop, in the existing
-two sizes and six colours; (4) about **midway through the region**, a
+one size and six colours; (4) about **midway through the region**, a
 discovery dialogue for its mother tree; (5) its keepsake begins to drop.
 Known shapes and keepsakes keep dropping for the rest of the game, but
 **the local flora is always the most common in its own region.**
@@ -308,32 +306,15 @@ Each is a single Inkscape path, held verbatim in
 `src/ui/floraSilhouettes.js`. They are not NAMED yet; that is T6.1, and
 the names come from her.
 
-**Size is a canon, not a per-drawing choice, and it is SET for the two
-collectible classes** (Kimia, 2026-08-19, `src/ui/floraCanon.js`):
+**Size is a canon, not a per-drawing choice** (`src/ui/floraCanon.js`).
 
 - **A flora's size is its HEIGHT** — not its width and not its bulk. How
   tall it stands next to you is what size means for a plant.
-- **All four species share the two classes.** A species is not big or
-  small; a flora is. The shapes differ, the sizes do not.
-- **The two sizes are PLACES IN THE WHOLE SIZING TABLE, not one friend's
-  height each** (her call, 2026-08-19). They were arrived at through two
-  particular friends — the large class a chitu's height, the small class
-  half a zala's — and she ruled that framing out once the sizes were
-  settled: a flora sits where it sits among everything that grows and
-  walks on N-Z-D, and must not be hostage to two individuals who may be
-  redrawn. **Small 0.28, large 0.77**, in the one shared scale; a large
-  flora is 2.75× the height of a small one. Both locked.
-- Where that puts them, on the whole cast ordered by height: **the small
-  class falls between the plip and the baluhm; the large class between
-  the meuhy and the hamdi bulo** (a hair under the chitu). Those places
-  are what `floraCanon.test.js` guards, rebuilding the ladder from
-  `friendCanon.js` and the drawings on every run.
-- Two asides worth keeping, both from getting it wrong first: the rassatt
-  was her original peg for the large class, and measured by HEIGHT it is
-  2.6% shorter than the zala (it is wide and low), which would have made
-  two classes the same size — the friends' canon stores WIDTHS, so rank by
-  width says nothing about rank by height. And the small class was a whole
-  zala until she saw it drawn and halved it.
+- **ONE SIZE: small, 0.28** in the one shared scale (Kimia, 2026-11-15;
+  built 2026-12-12). All species share it. It falls between the plip and
+  the baluhm, which is what `floraCanon.test.js` guards, rebuilding the
+  ladder from `friendCanon.js` and the drawings on every run. The large
+  class of 2026-08-19 is retired (history.md).
 - **The numbers live in the FRIENDS' scale**, not a private flora one:
   both files count in the same unitless units, whose 1 is the largest
   friend's width. That is the whole point — flora, friends and one day
@@ -368,8 +349,8 @@ The six are **not yet named** (Kimia names things; the old four were
 named by her picks). They run from green to blue with no fixed split —
 **two greens-ish, four blues-ish; she explicitly dropped the "three and
 three" target.** The count is set by the arithmetic: with textures gone a
-colour IS the whole fill, and 4 shapes × 2 sizes × 6 colours keeps the
-collectible total at 48. The colours are rich and vivid where the friend
+colour IS the whole fill, and 4 shapes × 6 colours makes the
+collectible total 24 today. The colours are rich and vivid where the friend
 pastels are soft (`friendColours.js`), which is also the other half of the
 friend/flora boundary. They came from four rounds on the workbench (a
 sweep of the range, finer cobalt / turquoise / aquamarine steps, and
@@ -406,19 +387,17 @@ an axis of variation.
 **Fruit.** Tiny shrubs may bear none; larger flora may. Each species has
 **exactly one** fruit type, in any rounded or blobby form.
 
-**THE SHAPE IS STORED ON THE DROP; SIZE AND COLOUR ARE DEALT (Kimia, 2026-10-09).** A
+**THE SHAPE IS STORED ON THE DROP; COLOUR IS DEALT (Kimia, 2026-10-09).** A
 flora drop records its **shape** (one of the 16, chosen from the shapes of
 the regions discovered so far, weighted toward the local one); its size and
 colour are still rolled from the save's own seed and the find's completion
 id (`src/ui/floraDeal.js`), the same trick that deals a friend its colour.
 Storing the shape means a find keeps its species even if an earlier tap is
 undone at a region boundary. (Until T5.3l is built the code still deals
-all three.) **Large and small come half and half** (her
-call, same day) — a large flora stands 2.75x a small one, so the mix is what a
-ground looks like, and even odds is the flattest answer.
+the shape too.)
 
 **Two finds of the same shape, size and colour ARE the same flora** and look
-identical on purpose: that is what a catalogue of 48 means, rather than 48
+identical on purpose: that is what a catalogue means, rather than one
 templates for unique plants.
 
 **THE FLORA REACHED THE GAME on 2026-08-21** (T5.3i): the Abode first — the
@@ -431,7 +410,7 @@ friends, and the same base serves both families because the two canons speak
 one scale: the Abode sizes up from the smallest thing that can stand on it,
 which is a plip and not a small flora.
 
-**Axes of variation: size and colour.** That is the whole list (2026-08-19
+**Axis of variation: colour.** That is the whole list (2026-08-19
 — it replaces the earlier "overall size · leaf shape · presence/absence
 of fruit · surface texture", which was written when there were 64 shapes
 to tell apart). **Not** varied: growth habit, body plan — and glow
@@ -915,8 +894,7 @@ painted flora are not.
 **ONE FLORA SIZE: SMALL** (Kimia, 2026-11-15). The large collectible
 class is retired: a flora in the Abode is always the small size (0.28 in
 the shared scale, §9a). Seen at that size the painted shading reads as
-finer and closer to the friends' detail. Consequences, to be built in
-T5.3p and not before:
+finer and closer to the friends' detail. Built 2026-12-12:
 
 - The collectibles become **16 silhouettes × 6 colours = 96**, not 192.
 - A find no longer rolls a size. Flora already gathered as large become
@@ -1205,7 +1183,7 @@ than flora is what makes the family buildable at all — see §9a.
 
 | Family              | Count | Assets per unit                                        |
 | ------------------- | ----- | ------------------------------------------------------ |
-| Flora — silhouettes | 16    | 4 drawn, 12 new; one drawing each; 192 collectibles = 16 × 2 sizes × 6 colours (becomes 96 = 16 × 6 when §9d's one size is built) |
+| Flora — silhouettes | 16    | 4 drawn, 12 new; one drawing each; 96 collectibles = 16 × 6 colours  |
 | Flora — colours     | 6     | green to blue, no fixed split; a plain fill, no drawing or texture of their own (becomes six pastels over a painted interior, §9d) |
 | Flora — paintings   | 16    | one grey interior per silhouette (§9d); 2 made, 14 to go |
 | Flora — landmark    | 16    | each species' one mother tree, super-sized; body + Map marker |

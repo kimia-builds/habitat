@@ -46,7 +46,6 @@ const FRIEND_VIEWBOX = {
 // should be, because no single friend owns a flora's height any more.
 const NEIGHBOURS = {
   small: { taller_than: 'plip', shorter_than: 'baluhm' },
-  large: { taller_than: 'meuhy', shorter_than: 'hamdi-bulo' },
 }
 
 // A friend's canon number is its WIDTH; its own drawing then says how tall that
@@ -56,7 +55,7 @@ function friendHeight(key) {
   return FRIEND_CANON[key] * (h / w)
 }
 
-// The whole cast plus the two flora classes, shortest first — the sizing table
+// The whole cast plus the flora class, shortest first — the sizing table
 // the flora now answer to, rebuilt from source rather than trusted.
 function sizingTable() {
   return [
@@ -69,26 +68,25 @@ function sizingTable() {
 }
 
 describe('the flora size canon', () => {
-  test('has exactly the two size classes, and no third', () => {
+  test('has exactly one size class a find can be', () => {
     // The landmark (LANDMARK_SCALE) is set apart on purpose: a find is never
-    // dealt one. If a third DEALT class ever appears it must be because Kimia
+    // dealt one. If a second DEALT class ever appears it must be because Kimia
     // asked for it, which means this test changes in the same breath.
-    expect(Object.keys(FLORA_CANON).sort()).toEqual(['large', 'small'])
-    expect(FLORA_SIZE_CLASSES).toEqual(['small', 'large'])
+    expect(Object.keys(FLORA_CANON).sort()).toEqual(['small'])
+    expect(FLORA_SIZE_CLASSES).toEqual(['small'])
   })
 
   test('the landmark is set apart from the dealt classes and towers over them', () => {
-    expect(LANDMARK_SCALE).toBeGreaterThan(FLORA_CANON.large)
+    expect(LANDMARK_SCALE).toBeGreaterThan(FLORA_CANON.small)
     expect(FLORA_SIZE_CLASSES).not.toContain('landmark')
     // 300px where a plip is 24px (Kimia, 2026-10-09).
     expect(landmarkHeight(baseWhereSmallestIs(24))).toBeCloseTo(300, -1)
   })
 
-  test('every size is a positive number, and large is the larger', () => {
+  test('every size is a positive number', () => {
     for (const cls of FLORA_SIZE_CLASSES) {
       expect(FLORA_CANON[cls]).toBeGreaterThan(0)
     }
-    expect(FLORA_CANON.large).toBeGreaterThan(FLORA_CANON.small)
   })
 
   // THE HEART OF IT. Each class holds a place in the one table everything is
@@ -109,29 +107,14 @@ describe('the flora size canon', () => {
     expect(wrong).toEqual([])
   })
 
-  test('the table has no two things at exactly the same height by accident', () => {
-    // Not a rule — the baluhm and krupengk are deliberately equal in WIDTH, and
-    // things may legitimately land close. This checks the far weaker thing that
-    // matters: the two flora classes are distinct entries, not a duplicate of
-    // each other.
-    const table = sizingTable()
-    const flora = table.filter((row) => row.key.startsWith('flora:'))
-    expect(flora).toHaveLength(2)
-    expect(flora[0].height).not.toBe(flora[1].height)
-  })
-
   test('the sizing table holds every drawn thing, flora included', () => {
     const table = sizingTable()
-    expect(table).toHaveLength(FRIEND_CANON_ORDER.length + 2)
+    expect(table).toHaveLength(FRIEND_CANON_ORDER.length + 1)
     // Sorted shortest first, which is what makes "between these two" mean
     // anything at all.
     for (let i = 1; i < table.length; i++) {
       expect(table[i].height).toBeGreaterThanOrEqual(table[i - 1].height)
     }
-  })
-
-  test('the two classes are far enough apart to read as two sizes', () => {
-    expect(FLORA_CANON.large / FLORA_CANON.small).toBeGreaterThan(1.2)
   })
 
   test('the numbers are chosen, not the residue of a calculation', () => {
@@ -195,9 +178,9 @@ describe('asking the canon for a size', () => {
 
   // An unknown class is a bug somewhere else. A flora drawn large is visible
   // and obviously wrong; one drawn at zero or NaN would simply vanish.
-  test('an unknown size class falls back to the large one rather than vanishing', () => {
-    expect(floraScale('enormous')).toBe(FLORA_CANON.large)
-    expect(floraScale(undefined)).toBe(FLORA_CANON.large)
+  test('an unknown size class falls back to the small one rather than vanishing', () => {
+    expect(floraScale('enormous')).toBe(FLORA_CANON.small)
+    expect(floraScale(undefined)).toBe(FLORA_CANON.small)
   })
 })
 

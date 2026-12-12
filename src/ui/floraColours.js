@@ -3,7 +3,7 @@
  * =============================================================================
  * THE SIX COLOURS OF N-Z-D'S FLORA (Kimia, 2026-10-08, T5.3k). The ordinary
  * flora wear **six colours in total**, and a colour is the WHOLE fill now — the
- * hair textures are gone (4 silhouettes × 2 sizes × 6 colours = 48 collectible
+ * hair textures are gone (4 silhouettes × 6 colours = 24 collectible
  * flora). They replace the four of 2026-08-19 (emerald, leaf, sky, azure),
  * which she judged too tame.
  *

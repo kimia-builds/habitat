@@ -6,7 +6,7 @@
  * is the plain colour, so the six fills ARE the six colours and the arithmetic
  * still holds:
  *
- *     4 silhouettes × 2 sizes × 6 colours = 48 collectible flora
+ *     4 silhouettes × 6 colours = 24 collectible flora
  *
  * A find's fill is rolled evenly from these (floraDeal.js): every colour turns
  * up one time in six.

@@ -344,11 +344,8 @@ tracker. Everything after this is delight, informed by real use.
               black of 2026-11-12). Fold §9d into §9a and §9c so the
               bible describes one present, and retire the workbench
               shelf.
-        - [ ] **p7 One flora size** — retire the large class in
-              `floraCanon.js` and `floraDeal.js` (a find no longer rolls
-              a size), fix the tests that guard two classes, and update
-              spec §5 and the bible's counts to 96. Gathered large flora
-              become small. Mother trees and `LANDMARK_SCALE` untouched.
+        - [x] **p7 One flora size** _(done 2026-12-12, ahead of the painted
+              flora on Kimia's call; build notes in history.md)_
         - [ ] **p8 Keepsakes** — decide with Kimia whether the sixteen
               take the same recipe, and their size.
         - [ ] **p9 Weight** — the layered artwork is heavy: three

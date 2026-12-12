@@ -6,20 +6,15 @@
  * it does it in THE SAME SCALE, so a flora and a friend standing in the Abode
  * together are true to each other and not merely each true to their own family.
  *
- * KIMIA'S CALLS (2026-08-19):
- *   • There are exactly TWO size classes, and all four silhouettes share them.
- *     A species is not big or small; a flora is. (The landmark super-size is a
- *     third size, set below as LANDMARK_SCALE — and deliberately NOT a class
- *     of FLORA_CANON, so the deal can never hand one out as a find.)
+ * KIMIA'S CALLS:
+ *   • There is exactly ONE size a find comes in: small (2026-11-15, built
+ *     2026-12-12). The large class of 2026-08-19 is retired, and large flora
+ *     already gathered are now small. (The landmark super-size is set below as
+ *     LANDMARK_SCALE — and deliberately NOT a class of FLORA_CANON, so the
+ *     deal can never hand one out as a find.)
  *   • A flora's size is its HEIGHT. Not its width, not its bulk: how tall it
  *     stands next to you is what "size" means for a plant.
- *   • **The two sizes are places in the whole table, not one friend's height
- *     each.** They were worked out from two particular friends — the large
- *     class was a chitu's height, the small class half a zala's — and she
- *     ruled that out once the sizes were settled: a flora should sit where it
- *     sits among everything that grows and walks on N-Z-D, not be tied to two
- *     individuals who might be redrawn. So the numbers below are entries in the
- *     scale in their own right, and the table under them is what they answer to.
+ *   • The size is a place in the whole table, not one friend's height.
  *
  * ═══ HEIGHTS HERE, WIDTHS IN friendCanon.js — READ THIS BEFORE USING EITHER ═══
  * Both files speak the same unitless scale, whose 1 is the chitu's WIDTH. What
@@ -50,7 +45,7 @@
  * Everything Habitat draws, tallest last, in the one shared scale. The friends'
  * figures are not stored here — they are their canon WIDTHS turned into heights
  * by their own drawings, and friendCanon.js remains the only place they live.
- * This is the picture the two flora numbers were chosen against, written out so
+ * This is the picture the flora number was chosen against, written out so
  * a person can see the whole ladder at a glance:
  *
  *     plip           0.147
@@ -62,7 +57,6 @@
  *     zala           0.562
  *     woigolp        0.694
  *     meuhy          0.721
- *     LARGE FLORA    0.770   ← between the meuhy and the hamdi bulo
  *     chitu          0.770
  *     hamdi bulo     1.157
  *
@@ -73,23 +67,17 @@
  * to any one friend's height.
  * ────────────────────────────────────────────────────────────────────────── */
 
-// THE CANON. Both numbers are heights, as fractions of the chitu's width — the
+// THE CANON. A height, as fractions of the chitu's width — the
 // same 1 that friendCanon.js counts in.
 //
-// Two figures, unlike friendCanon.js's six. That file needs six because its
-// numbers are RATIOS READ OFF A DRAWING, where a rounding error is a drawing
-// being wrong; these two are choices, and a chosen number should look chosen.
-// (They began life as 0.280993 and 0.770215, the leftovers of the friend
-// arithmetic they were derived from; Kimia rounded them when they stopped being
-// derived. The drawn size moved by a third of one percent — no eye can see it.)
+// One figure, chosen rather than read off a drawing, so it looks chosen.
 export const FLORA_CANON = {
   small: 0.28,
-  large: 0.77,
 }
 
 // THE LANDMARK — the mother tree, one per Map region (design-bible §9a). Kimia,
 // 2026-10-09: it stands 300px tall on the Abode's ground (where a plip is 24px),
-// which is 1.74 in this scale — about 2.3x a large flora. Its look is the
+// which is 1.74 in this scale — about 6x a small flora. Its look is the
 // ordinary flora's, unchanged; size is its ONLY distinguishing factor. It is
 // kept apart from FLORA_CANON on purpose: FLORA_CANON is the sizes a find may be
 // DEALT, and a landmark is too big to carry, so it must never join that list.
@@ -100,15 +88,15 @@ export function landmarkHeight(base) {
   return LANDMARK_SCALE * base
 }
 
-// The two classes in order, for anything that walks them both.
-export const FLORA_SIZE_CLASSES = ['small', 'large']
+// The classes a find may be dealt: one, since 2026-12-12.
+export const FLORA_SIZE_CLASSES = ['small']
 
 // Where this size class stands in the scale. An unknown class means a bug
-// elsewhere; answer with the large one, because a flora drawn too big is a far
-// better failure than one drawn at zero and invisible.
+// elsewhere; answer with the small one, because a flora drawn at the usual size
+// is a far better failure than one drawn at zero and invisible.
 export function floraScale(sizeClass) {
   const scale = FLORA_CANON[sizeClass]
-  return typeof scale === 'number' ? scale : FLORA_CANON.large
+  return typeof scale === 'number' ? scale : FLORA_CANON.small
 }
 
 // How TALL a flora of this class is where the largest friend is `base` wide.

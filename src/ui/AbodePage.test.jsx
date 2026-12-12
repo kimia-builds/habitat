@@ -621,26 +621,27 @@ describe('the four skies (T5.4)', () => {
 // pixel size; they assert RATIOS, so tuning the scene's base is free and
 // bending a proportion is not.
 describe('the real flora on the ground', () => {
-  // Two finds dealt different size classes, found by asking the deal itself.
-  function twoClasses() {
-    const found = {}
-    for (let i = 0; i < 200 && (!found.small || !found.large); i++) {
+  // Two finds dealt different shapes, found by asking the deal itself.
+  function twoShapes() {
+    const found = new Map()
+    for (let i = 0; i < 200 && found.size < 2; i++) {
       const id = `c${i}`
-      found[floraIdentity(id, 'seed').sizeClass] ??= id
+      found.set(floraIdentity(id, 'seed').silhouette.key, id)
     }
-    return found
+    const [first, second] = found.values()
+    return { first, second }
   }
 
   function floraOnGround(container) {
     return [...container.querySelectorAll('.abode-flora-art')]
   }
 
-  it('draws each find at its own dealt shape and size, never one flora size', () => {
-    const { small, large } = twoClasses()
+  it('draws each find at its own dealt shape and size, at the one flora size', () => {
+    const { first, second } = twoShapes()
     const { container } = render(
       <AbodePage
-        finds={[find(small, 'gathered'), find(large, 'gathered')]}
-        items={[item(small), item(large, { x: 0.7 })]}
+        finds={[find(first, 'gathered'), find(second, 'gathered')]}
+        items={[item(first), item(second, { x: 0.7 })]}
         {...defaults()}
       />,
     )
@@ -650,20 +651,16 @@ describe('the real flora on the ground', () => {
     const heights = [a, b]
       .map((svg) => Number(svg.getAttribute('height')))
       .sort((x, y) => x - y)
-    // The canon's two classes are 0.28 and 0.77 of the same base, so a large
-    // flora stands 2.75x a small one — here, as everywhere.
-    expect(heights[1] / heights[0]).toBeCloseTo(
-      FLORA_CANON.large / FLORA_CANON.small,
-      5,
-    )
+    // One size for every find: different shapes, the same height.
+    expect(heights[1]).toBeCloseTo(heights[0], 5)
   })
 
   it('stands every flora on its own foot, whatever its height', () => {
-    const { small, large } = twoClasses()
+    const { first, second } = twoShapes()
     const { container } = render(
       <AbodePage
-        finds={[find(small, 'gathered'), find(large, 'gathered')]}
-        items={[item(small), item(large, { x: 0.7 })]}
+        finds={[find(first, 'gathered'), find(second, 'gathered')]}
+        items={[item(first), item(second, { x: 0.7 })]}
         {...defaults()}
       />,
     )
@@ -677,11 +674,11 @@ describe('the real flora on the ground', () => {
   })
 
   it('measures the visiting friends against the same base as the flora', () => {
-    const { small } = twoClasses()
+    const { first } = twoShapes()
     const { container } = render(
       <AbodePage
-        finds={[find(small, 'gathered')]}
-        items={[item(small)]}
+        finds={[find(first, 'gathered')]}
+        items={[item(first)]}
         friends={[friend(0, 1, 'f1'), friend(8, 1, 'f2')]}
         {...defaults()}
       />,
@@ -710,10 +707,10 @@ describe('the real flora on the ground', () => {
   })
 
   it('shows the finds waiting to be decided as the flora they are', () => {
-    const { small, large } = twoClasses()
+    const { first, second } = twoShapes()
     const { container } = render(
       <AbodePage
-        finds={[find(small, 'pending'), find(large, 'pending')]}
+        finds={[find(first, 'pending'), find(second, 'pending')]}
         items={[]}
         {...defaults()}
       />,
@@ -724,11 +721,8 @@ describe('the real flora on the ground', () => {
       .map((svg) => parseFloat(svg.getAttribute('height')))
       .sort((x, y) => x - y)
     // The doorstep sizes from the smallest FLORA rather than the smallest
-    // friend — it holds nothing else — but the two classes keep their ratio.
-    expect(heights[1] / heights[0]).toBeCloseTo(
-      FLORA_CANON.large / FLORA_CANON.small,
-      5,
-    )
+    // friend — it holds nothing else — but every find is the same height.
+    expect(heights[1]).toBeCloseTo(heights[0], 5)
   })
 })
 

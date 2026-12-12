@@ -7,7 +7,7 @@
  * on its own and living in its own file:
  *
  *   the SHAPE  — one of Kimia's four Inkscape traces (floraSilhouettes.js)
- *   the SIZE   — small or large, its place in the one scale the whole cast
+ *   the SIZE   — small, its place in the one scale the whole cast
  *                shares (floraCanon.js), never a number typed in by hand
  *   the FILL   — one of six colours, plain (floraFills.js, floraColours.js)
  *   WHICH ONE  — the three above dealt from the save's seed (floraDeal.js)

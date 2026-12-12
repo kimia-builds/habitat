@@ -60,8 +60,8 @@ import { useText } from './language.jsx'
 // a plip gets in the Guest Book list, judged there and the same here.
 //
 // So the shelf's items are no longer all one 1.5rem square. A plip arrives
-// small and a hamdi bulo arrives large, a large flora arrives taller than a
-// small one — because they ARE. Everything without a canon (publications,
+// small and a hamdi bulo arrives large, a flora arrives smaller than most
+// friends — because it IS. Everything without a canon (publications,
 // fungi) keeps the old even glyph; those are objects, not living things, and
 // their own sizes arrive with their art. (Publications' did, 2026-10-11 —
 // see SHELF_BOOK_REM_PER_UNIT.)

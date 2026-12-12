@@ -39,30 +39,21 @@ describe('which flora a find is', () => {
   // deliberately unset (design-bible §9a), and a find must never be dealt one.
   // If a landmark class is ever added to floraCanon.js, this fails loudly and
   // somebody has to decide — instead of the deal quietly handing out giants.
-  it('never deals a find anything but the two collectible sizes', () => {
+  it('never deals a find anything but the small size', () => {
     const dealt = new Set(
       ids(500).map((id) => floraIdentity(id, 'seed').sizeClass),
     )
-    expect([...dealt].sort()).toEqual(['large', 'small'])
+    expect([...dealt].sort()).toEqual(['small'])
   })
 
-  // Kimia's call, 2026-08-21: a find is as likely to be large as small.
-  it('deals large and small half and half', () => {
-    const large = ids(2000).filter(
-      (id) => floraIdentity(id, 'seed').sizeClass === 'large',
-    ).length
-    expect(large / 2000).toBeGreaterThan(0.45)
-    expect(large / 2000).toBeLessThan(0.55)
-  })
-
-  it('reaches every one of the 48 — nothing is unreachable', () => {
+  it('reaches every one of the 24 — nothing is unreachable', () => {
     const seen = new Set()
     for (const id of ids(3000)) {
       const { silhouette, sizeClass, fill } = floraIdentity(id, 'seed')
       seen.add(`${silhouette.key}|${sizeClass}|${fill.id}`)
     }
     expect(seen.size).toBe(
-      FLORA_SILHOUETTES.length * 2 * FLORA_FILLS.length, // 4 x 2 x 6
+      FLORA_SILHOUETTES.length * FLORA_FILLS.length, // 4 x 6
     )
   })
 

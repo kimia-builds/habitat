@@ -20,8 +20,7 @@ import { useText } from './language.jsx'
 // and nothing beside it, and only flora among the living things reach it — the
 // friends have their own reveal — so it sizes from the smallest FLORA rather
 // than the smallest friend. 4rem is what the placeholder sprig stood at here,
-// so a small flora arrives exactly as big as the drawing it replaces, and a
-// large one arrives 2.75x that, as it must.
+// so a flora arrives exactly as big as the drawing it replaces.
 const REVEAL_BASE_REM = floraBaseWhereSmallestIs(4)
 
 // HOW BIG THE FIRST BOOK IS (2026-10-11): the real T5.3n cover, in the

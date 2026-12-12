@@ -2261,8 +2261,8 @@ body {
 }
 
 /* THE FIRST FLORA (T5.3i). Its size comes from the canon, not from here, so
-   this rule sets none — a small find arrives at the 4rem the placeholder
-   sprig stood at and a large one arrives 2.75x that. What it keeps is the
+   this rule sets none — a find arrives at the 4rem the placeholder
+   sprig stood at. What it keeps is the
    reveal's neon POP, and it can keep it honestly now: Flora.jsx puts the
    plant's own colour on the element, so the brightest step of the glow scale
    lands in the plant's own light rather than in a colour chosen for it. */

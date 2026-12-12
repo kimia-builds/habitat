@@ -44,7 +44,6 @@
  *     THIN COLUMN     0.348  ← between a small flora and a baluhm
  *     baluhm          0.397
  *     zala            0.600
- *     large flora     0.770
  *     chitu           1.000
  *     hamdi bulo      1.157
  *     SMALL OVAL      1.159  ← as wide as the biggest friend

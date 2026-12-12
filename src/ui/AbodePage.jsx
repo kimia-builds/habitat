@@ -99,11 +99,8 @@ const OLD_SCENE_SCALE = 2.4
 // reads and let everything else follow. 24px is what a plip gets in the
 // Guest Book list, judged there and the same size on screen here.
 //
-// What that makes, for a person reading rather than computing: a small
-// flora 48px tall, a large flora 133px, and the largest friend 173px
-// wide. The small flora landing on the placeholder sprig's old 48px is
-// a coincidence, and a welcome one — the plants that were here yesterday
-// are the size they were, and the large ones are the new thing.
+// What that makes, for a person reading rather than computing: a flora 48px
+// tall and the largest friend 173px wide.
 const SCENE_BASE = baseWhereSmallestIs(24)
 
 // A held item grows a touch to show it is in hand. This is a SCALE on
@@ -115,10 +112,8 @@ const HELD_SCALE = 26 / 20
 
 // THE DOORSTEP'S OWN BASE. The little list of finds waiting to be decided is
 // not the ground: it holds flora and nothing else, so it sizes from the
-// smallest FLORA rather than from the smallest friend. A small flora stands
-// 1.6rem — about a line of text — which puts a large one at 4.4rem, and that
-// unevenness is the honest answer: a large flora IS 2.75x a small one, and a
-// list that squared them into matching thumbnails would teach the opposite.
+// smallest FLORA rather than from the smallest friend. A flora stands 1.6rem,
+// about a line of text.
 const DOORSTEP_BASE = floraBaseWhereSmallestIs(1.6)
 
 // A curiosity that has no drawing yet is still a placeholder glyph, and
