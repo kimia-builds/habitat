@@ -16,6 +16,11 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia, judged on the workbench): the disc is yellow; the
+  three stones are red (built as the main six's pink, to be confirmed),
+  orange and blue. The bark log is black, not brown, with its grain in
+  lighter shades of black; it is meant to be seen on the nebula. Grain
+  strength still to be picked.
 - 2026-12-12 (Kimia, the Market): everything that decorates the Abode
   wears the flora's and keepsakes' soft pastels; no white; black or dark
   is for the bark logs only. The main six are green, blue, purple,

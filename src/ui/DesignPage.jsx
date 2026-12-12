@@ -53,15 +53,8 @@
 import Curiosity, { CuriosityDefs, curiosityCanonKey } from './Curiosity.jsx'
 import { OBJECT_CANON, objectSize } from './objectCanon.js'
 import { baseWhereSmallestIs } from './friendCanon.js'
-import {
-  TEXTURES,
-  TextureDefs,
-  pumicePits,
-  SunkenPoresFilter,
-  CrateredFilter,
-} from './textures.jsx'
+import { TEXTURES, TextureDefs, pumicePits } from './textures.jsx'
 import { AbodeSky, ABODE_PALETTES } from './sky.jsx'
-import { MARKET_COLOURS } from './marketColours.js'
 import { eyeToneFor } from './eye.jsx'
 import { FLORA_SILHOUETTES } from './floraSilhouettes.js'
 import { floraHeight } from './floraCanon.js'
@@ -204,25 +197,8 @@ function CuriosityShelf() {
  * darker bark and is choosing the disc and stone colours. Comes down once
  * she has picked.
  */
-const MAIN_SIX = Object.entries(MARKET_COLOURS)
-
-const TRIALS = [
-  {
-    name: 'discs',
-    objectKey: 'oval-small',
-    Filter: SunkenPoresFilter,
-    options: MAIN_SIX,
-  },
-  {
-    name: 'stones',
-    objectKey: 'stone-1',
-    Filter: CrateredFilter,
-    options: MAIN_SIX,
-  },
-]
-
 /*
- * THE BLACK LOG (Kimia, 2026-12-12): the log is black, and only its grain is
+ * TEMPORARY, until Kimia picks a grain. THE BLACK LOG (Kimia, 2026-12-12): the log is black, and only its grain is
  * lighter, in shades of black. So the bark's own relief is lit in white and
  * then everything below the ridges is pushed down to black; `grain` is how
  * light the tallest ridge gets (0–1). Shown on the nebula skies, because that
@@ -320,50 +296,6 @@ function BlackBarkShelf() {
         ))}
       </div>
     </section>
-  )
-}
-
-function ColourTrialShelf() {
-  return (
-    <>
-      <BlackBarkShelf />
-      {TRIALS.map(({ name, objectKey, Filter, options }) => (
-        <section
-          key={name}
-          className="design-family"
-          aria-label={`colours — ${name}`}
-        >
-          <h3>colours — {name}</h3>
-          <svg width="0" height="0" aria-hidden="true" className="texture-defs">
-            <defs>
-              {options.map(([label, hex]) => (
-                <Filter
-                  key={label}
-                  id={`trial-${objectKey}-${label}`}
-                  light={hex}
-                />
-              ))}
-            </defs>
-          </svg>
-          <ul className="trial-shelf">
-            {options.map(([label, hex]) => (
-              <li key={label} className="curio-item">
-                <Curiosity
-                  objectKey={objectKey}
-                  base={CURIO_BASE}
-                  unit="px"
-                  trial={{
-                    filterId: `trial-${objectKey}-${label}`,
-                    colour: hex,
-                  }}
-                />
-                <span className="curio-name">{label}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </>
   )
 }
 
@@ -506,7 +438,7 @@ function DesignPage({ onBack }) {
     <section className="stub-page design-page">
       <h2>design assets</h2>
 
-      <ColourTrialShelf />
+      <BlackBarkShelf />
 
       <OneRecipeShelf />
 

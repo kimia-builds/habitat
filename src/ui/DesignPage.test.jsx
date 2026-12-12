@@ -66,8 +66,6 @@ describe('DesignPage workbench', () => {
         'curiosities',
         // temporary colour trials (2026-12-12), until Kimia has picked
         'colours — bark logs',
-        'colours — discs',
-        'colours — stones',
         // opened 2026-11-15: cleaned friends beside shaded pastel flora
         'friends and flora, one recipe',
       ].sort(),

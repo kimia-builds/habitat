@@ -47,7 +47,6 @@ import {
   CrateredFilter,
   SmokeFilter,
   SunkenPoresFilter,
-  TEX_COLORS,
 } from './textures.jsx'
 
 /*
@@ -156,9 +155,8 @@ function smokeOutline(box, seed) {
 
 /*
  * THE STONES — "three of these should be organic random blob shapes", at 250
- * square, in the cratered stone's own colour and texture (Kimia, 2026-09-01;
- * asked on 2026-09-02 whether she wanted a colour of their own, as she picked
- * the discs' tangerine, she kept the library's cool grey).
+ * square, in the cratered stone texture (Kimia, 2026-09-01), each in its own
+ * pastel (2026-12-12).
  *
  * THREE SHAPES AT ONE SIZE — which is the discs' relationship stood on its
  * head, and it is why they are three recipes over ONE canon entry (see
@@ -269,19 +267,19 @@ const RECIPES = {
    */
   'stone-1': {
     outline: stoneOutline,
-    surface: 'stone-cratered',
+    surface: 'stone-pink',
     canon: 'stone',
     seed: 5,
   },
   'stone-2': {
     outline: stoneOutline,
-    surface: 'stone-cratered',
+    surface: 'stone-orange',
     canon: 'stone',
     seed: 12,
   },
   'stone-3': {
     outline: stoneOutline,
-    surface: 'stone-cratered',
+    surface: 'stone-blue',
     canon: 'stone',
     seed: 31,
   },
@@ -297,26 +295,6 @@ const RECIPES = {
  * and a dark brown column that lit itself up would read as alive.
  */
 const BROWN = '#8a5c3a'
-
-/*
- * The discs' orange: a bright tangerine (Kimia's pick of three, 2026-09-01).
- * Bright, but not neon — spec §7 keeps neon for POP moments, and this is a
- * thing that simply sits on the ground being orange.
- *
- * It is a LIGHTING colour, so what lands on screen is this hex dimmed by how
- * the surface faces the light: the flat of the disc comes out close to it, and
- * the inside of a pit much darker, which is what makes a pit look sunken.
- */
-const TANGERINE = '#ff9445'
-
-/*
- * The stones keep the texture library's own cool grey (Kimia, 2026-09-02,
- * asked whether she wanted to pick one as she picked the tangerine). It IS a
- * lighting colour: the cratered surface is lit from the same azimuth as the
- * bark furrows and the sunken pores, so a crater's far wall comes out much
- * darker than this and its near wall close to it.
- */
-const STONE_GREY = TEX_COLORS.crateredLight
 
 const SURFACES = {
   // Not a texture: a slight, even drift that keeps the charm's lines from being
@@ -355,8 +333,10 @@ const SURFACES = {
   // how they should read on a solid disc (textures.jsx says how it is done).
   'pores-sunken': {
     glow: false,
-    colour: TANGERINE,
-    Filter: ({ id }) => <SunkenPoresFilter id={id} light={TANGERINE} />,
+    colour: MARKET_COLOURS.yellow,
+    Filter: ({ id }) => (
+      <SunkenPoresFilter id={id} light={MARKET_COLOURS.yellow} />
+    ),
     DarkFilter: ({ id }) => (
       <SunkenPoresFilter id={id} light={FLORA_PARTY_DARK} />
     ),
@@ -382,12 +362,22 @@ const SURFACES = {
       },
     ]),
   ),
-  'stone-cratered': {
-    glow: false,
-    colour: STONE_GREY,
-    Filter: ({ id }) => <CrateredFilter id={id} light={STONE_GREY} />,
-    DarkFilter: ({ id }) => <CrateredFilter id={id} light={FLORA_PARTY_DARK} />,
-  },
+  // One colour to a stone (Kimia, 2026-12-12): her red, orange and blue.
+  ...Object.fromEntries(
+    ['pink', 'orange', 'blue'].map((name) => [
+      `stone-${name}`,
+      {
+        glow: false,
+        colour: MARKET_COLOURS[name],
+        Filter: ({ id }) => (
+          <CrateredFilter id={id} light={MARKET_COLOURS[name]} />
+        ),
+        DarkFilter: ({ id }) => (
+          <CrateredFilter id={id} light={FLORA_PARTY_DARK} />
+        ),
+      },
+    ]),
+  ),
 }
 
 export function curiosityRecipe(key) {

@@ -976,8 +976,8 @@ keepsakes: no white, and black or dark for the bark logs only. The main
 six are in `src/ui/marketColours.js` — green, blue, orange and pink from
 those two families, plus a yellow `#e0d194` and a lilac `#b494e0` mixed
 the same way. The smokes (one each) and the symbol objects wear them.
-The columns, discs and stones still wear their earlier colours until
-Kimia assigns new ones.
+The disc is yellow and the three stones pink, orange and blue. The log is
+to be black, its grain in lighter blacks; the shade is still being picked.
 
 **Light.** May glow or not (no obligation).
 
@@ -1018,11 +1018,11 @@ a curve. §2's ban on a hand-sketched world is intact; §4's "few straight
 lines" is what this serves. **Corners curve** rather than meeting sharp.
 
 **The four families drawn** (T5.3j, 2026-09-01 and 2026-09-02): the
-columns are dark brown and wear the bark surface turned 90° so its grain
-falls vertical; the discs are **bright tangerine** (her pick of three
-oranges) and wear the pores as sunken pits (§8); the three stones are
-three different lumps at one size, in the texture library's own cool grey
-(asked whether she wanted a colour of their own, she kept it); and the
+columns are dark brown (to become black with lighter-black grain, shade
+not yet picked) and wear the bark surface turned 90° so its grain
+falls vertical; the discs are **soft yellow** (2026-12-12) and wear the pores as sunken pits (§8); the three stones are
+three different lumps at one size, one **pink**, one **orange** and one
+**blue** (2026-12-12); and the
 smoke is baby pink and see-through. **None of them glows** — this line's
 "may glow or not" has been answered "not" every time it has been asked,
 because a made thing that lights itself reads as alive.

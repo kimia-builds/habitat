@@ -102,14 +102,15 @@ describe('a curiosity', () => {
     expect(fills[0]).toBe(fills[1])
   })
 
-  it('gives the three stones one size and one surface, and three shapes', () => {
+  it('gives the three stones one size and one texture, and three shapes', () => {
     // The discs' relationship upside down (Curiosity.jsx): the discs are one
     // shape at two sizes, the stones three shapes at one size. So everything
-    // that says WHAT they are must match, and the outline must not.
+    // that says WHAT they are must match; the outline and colour must not.
     const stones = ['stone-1', 'stone-2', 'stone-3']
     const recipes = stones.map(curiosityRecipe)
     for (const recipe of recipes) {
-      expect(recipe.surface).toBe(recipes[0].surface)
+      // one cratered texture, each stone in its own colour
+      expect(recipe.surface).toMatch(/^stone-/)
       expect(recipe.outline).toBe(recipes[0].outline)
       expect(recipe.canon).toBe('stone')
     }
@@ -117,7 +118,7 @@ describe('a curiosity', () => {
     const boxes = drawings.map((svg) => svg.getAttribute('viewBox'))
     expect(boxes).toEqual(['0 0 250 250', '0 0 250 250', '0 0 250 250'])
     const shapes = drawings.map((svg) => svg.querySelector('path'))
-    expect(new Set(shapes.map((p) => p.getAttribute('fill'))).size).toBe(1)
+    expect(new Set(shapes.map((p) => p.getAttribute('fill'))).size).toBe(3)
     expect(new Set(shapes.map((p) => p.getAttribute('d'))).size).toBe(3)
   })
 
@@ -183,8 +184,10 @@ describe('the defs a page needs', () => {
           `curio-smoke-${colour}`,
           `curio-smoke-${colour}-dark`,
         ]),
-        'curio-stone-cratered',
-        'curio-stone-cratered-dark',
+        ...['pink', 'orange', 'blue'].flatMap((colour) => [
+          `curio-stone-${colour}`,
+          `curio-stone-${colour}-dark`,
+        ]),
         'curio-charm-wobble',
       ].sort(),
     )
@@ -204,7 +207,7 @@ describe('the defs a page needs', () => {
           el.getAttribute('in2') === 'SourceAlpha' &&
           el.getAttribute('operator') === 'in',
       )
-    expect(clipped('#curio-stone-cratered')).toBe(true)
+    expect(clipped('#curio-stone-pink')).toBe(true)
     expect(clipped('#curio-smoke-pink')).toBe(false)
   })
 
