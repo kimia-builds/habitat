@@ -48,6 +48,7 @@
 // with it. As if it was never there.
 
 import { floraFinds } from './flora.js'
+import { keepsakeRegionOf } from './market.js'
 
 // ── The open ground's geometry ──────────────────────────────────────
 // Fractions of the scene. The sky reaches down to the horizon; the
@@ -142,6 +143,8 @@ export function abodeItems(completions, decisions, layout, purchases = []) {
     objectKey: purchase.objectKey,
     price: purchase.price,
     size: purchase.size,
+    colour: purchase.colour,
+    keepsakeRegion: keepsakeRegionOf(purchase.objectKey),
     boughtAt: purchase.boughtAt,
   }))
   return [...flora, ...objects].map((item, index) => {

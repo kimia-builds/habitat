@@ -100,7 +100,8 @@ day and Habitat became my real habit tracker; everything since has been
 built on top of a live, in-use app.
 
 - **Mother trees and keepsakes** — each region's plant is announced, its
-  mother tree is found midway, and the tree's keepsake starts to drop.
+  mother tree is found midway, and the tree's keepsake starts to drop;
+  once found, it can also be bought at the market.
   Their places on the map are still to come.
 - **M0–M4 — done.** Habits, the day/schedule engine and the morning
   check-in; the three meters and the field notes; the drops engine with

@@ -480,6 +480,11 @@ opening its own growing world:
 - **Each object's size is chosen at the stall (2026-12-12):** a slider
   under it, from small to large. The copy bought keeps that size. The
   price does not yet depend on it (prices are still placeholders).
+- **Keepsakes are sold too (2026-12-12):** only those from plants whose
+  keepsake has already dropped, so the stall spoils nothing. The buyer
+  picks one of the four keepsake colours and a size. A bought keepsake is
+  owned like any object: it goes to the Abode and sells back for exactly
+  its price.
 - **The stall's pool grows with the Map:** newly discovered regions add
   their goods to the rotation pool, so the Market gets _more_
   surprising over the years, never less. (Deliberate soft link:

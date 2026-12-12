@@ -13,6 +13,7 @@ import {
   walletTrueBalance,
   DRAWN_CURIOSITIES,
   playtestStall,
+  keepsakesForSale,
 } from './market.js'
 import {
   MAP_REGION_COUNT,
@@ -354,5 +355,43 @@ describe('the playtest stall', () => {
     expect(bought[0].size).toBe(120)
     expect(() => validatePurchases(bought)).not.toThrow()
     expect(() => validatePurchases([{ ...bought[0], size: -1 }])).toThrow()
+  })
+})
+
+describe('keepsakes for sale', () => {
+  const done = (...drops) => ({ dayKey: '2026-01-01', drops })
+
+  it('offers only the plants whose keepsake has dropped, once each', () => {
+    const completions = [
+      done({ kind: 'keepsake', region: 5 }),
+      done({ kind: 'motherTree', region: 1 }),
+      done({ kind: 'keepsake', region: 2 }),
+      done({ kind: 'keepsake', region: 5 }),
+    ]
+    expect(keepsakesForSale(completions).map((o) => o.key)).toEqual([
+      'keepsake:2',
+      'keepsake:5',
+    ])
+    expect(keepsakesForSale([])).toEqual([])
+  })
+
+  it('keeps the chosen colour and size on the copy bought', () => {
+    const [offer] = keepsakesForSale([done({ kind: 'keepsake', region: 2 })])
+    const owned = buyObject(
+      [],
+      { ...offer, colour: '#e094c7', size: 90 },
+      offer.price,
+      1,
+      'k1',
+    )
+    expect(owned[0]).toMatchObject({
+      objectKey: 'keepsake:2',
+      colour: '#e094c7',
+      size: 90,
+      price: offer.price,
+    })
+    expect(() => validatePurchases(owned)).not.toThrow()
+    expect(() => validatePurchases([{ ...owned[0], colour: 'red' }])).toThrow()
+    expect(sellObject(owned, 'k1')).toEqual([])
   })
 })

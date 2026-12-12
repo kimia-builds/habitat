@@ -217,7 +217,9 @@ tracker. Everything after this is delight, informed by real use.
                   2026-12-12; see history.md)_
             - [ ] **Still to come** (Kimia, 2026-12-12) — colours for the
                   columns, discs and stones (she assigns them); curved bark
-                  logs; arches, triangles, stars, crystals; keepsakes for sale.
+                  logs; arches, triangles, stars, crystals.
+            - [x] **Keepsakes for sale** _(done 2026-12-12; see
+                  history.md)_
             - [ ] **Play period, then decide** — Kimia lives with them for a
                   while and decides what to build for the market next. When
                   the Map work lands, delete `playtestStall()` and put the

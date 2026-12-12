@@ -74,6 +74,9 @@ const NOT_PEBBLES = {
     'are one radio group answering one question, never four actions',
   // The one moment Habitat is allowed to shout (design-notes §5): this
   // button belongs to the reveal and wears its neon, not the chrome's.
+  'market-colour':
+    'a keepsake colour choice at the stall — the colour IS the button, and ' +
+    'the four are one radio group',
   'reveal-button': 'dismisses a first-occurrence reveal or friend arrival',
   // A deliberately faint door, quieter than anything around it.
   'door-link': 'the workbench door at the foot of the home screen',

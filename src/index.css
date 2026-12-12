@@ -631,6 +631,26 @@ body {
   height: 160px;
 }
 
+/* A keepsake's four colours: small dots, the chosen one ringed. */
+.market-colours {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.market-colour {
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background-clip: content-box;
+  cursor: pointer;
+}
+
+.market-colour[aria-checked='true'] {
+  border-color: var(--text-dim-white);
+}
+
 .market-size {
   width: 8rem;
   accent-color: var(--fungi);

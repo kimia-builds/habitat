@@ -34,12 +34,14 @@
 
 import {
   MAP_REGION_COUNT,
+  MARKET_KEEPSAKE_PRICE,
   MARKET_OBJECTS_PER_REGION,
   MARKET_PRICE_TIERS,
   MARKET_ROTATION_LIVED_DAYS,
   MARKET_STALL_SIZE,
 } from './constants.js'
 import { fungusBalanceFrom } from './arrivals.js'
+import { regionsWith } from './discoveries.js'
 
 // ── Lived days & the rotation clock ─────────────────────────────────
 
@@ -68,6 +70,28 @@ export function rotationIndex(livedDays) {
 // layout entries, so its shape never changes.
 export function objectKey(region, objectIndex) {
   return `${region}:${objectIndex}`
+}
+
+// A keepsake's key names the region of the mother tree it comes from.
+const KEEPSAKE_KEY = /^keepsake:(\d+)$/
+
+// The region of a keepsake key, or undefined for any other object.
+export function keepsakeRegionOf(key) {
+  const match = KEEPSAKE_KEY.exec(key)
+  return match === null ? undefined : Number(match[1])
+}
+
+// The keepsakes on sale (Kimia, 2026-12-12): only the plants whose keepsake
+// has already dropped, so the stall never spoils one. Region order. Undoing
+// the only drop takes it off the stall again; a copy already bought stays.
+export function keepsakesForSale(completions) {
+  return [...regionsWith(completions, 'keepsake')]
+    .sort((a, b) => a - b)
+    .map((region) => ({
+      key: `keepsake:${region}`,
+      keepsakeRegion: region,
+      price: MARKET_KEEPSAKE_PRICE,
+    }))
 }
 
 function parseObjectKey(key) {
@@ -263,6 +287,8 @@ export function buyObject(
       boughtAt: now,
       // The size chosen on the stall's slider, when one was offered.
       ...(object.size ? { size: object.size } : {}),
+      // The colour chosen for a keepsake.
+      ...(object.colour ? { colour: object.colour } : {}),
     },
   ]
 }
@@ -335,7 +361,16 @@ export function validatePurchases(purchases) {
       throw new Error('Two purchases share an id.')
     }
     ids.add(purchase.id)
-    parseObjectKey(purchase.objectKey)
+    if (keepsakeRegionOf(purchase.objectKey) === undefined) {
+      parseObjectKey(purchase.objectKey)
+    }
+    // Optional: only keepsakes carry a chosen colour.
+    if (
+      purchase.colour !== undefined &&
+      !/^#[0-9a-f]{6}$/i.test(purchase.colour)
+    ) {
+      throw new Error('A purchase colour must be a hex colour.')
+    }
     if (!Number.isInteger(purchase.price) || purchase.price <= 0) {
       throw new Error('A purchase price must be a positive whole number.')
     }

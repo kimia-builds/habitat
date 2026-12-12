@@ -60,6 +60,7 @@ import Curiosity, {
 } from './Curiosity.jsx'
 import Find, { findBox, findColour } from './Find.jsx'
 import Friend from './Friend.jsx'
+import Keepsake, { keepsakeBox } from './Keepsake.jsx'
 import {
   Crumble,
   DragGhost,
@@ -478,6 +479,8 @@ function AbodePage({
   function boxOf(item) {
     if (item.kind !== 'object')
       return findBox(item, item.id, worldSeed, SCENE_BASE)
+    if (item.keepsakeRegion !== undefined)
+      return keepsakeBox(item.keepsakeRegion, SCENE_BASE, item.size)
     const drawn = DRAWN_CURIOSITIES[item.objectKey]
     if (drawn) {
       const { w, h } = objectDrawnBox(curiosityCanonKey(drawn), item.size)
@@ -491,6 +494,7 @@ function AbodePage({
   // be made of.
   function colourOf(item) {
     if (item.kind !== 'object') return findColour(item, item.id, worldSeed)
+    if (item.keepsakeRegion !== undefined) return item.colour
     return curiosityColour(DRAWN_CURIOSITIES[item.objectKey])
   }
 
@@ -506,6 +510,23 @@ function AbodePage({
           findId={item.id}
           worldSeed={worldSeed}
           base={SCENE_BASE}
+          idPrefix={idPrefix}
+          className="abode-flora-art"
+          dark={party}
+          x={cx - box.width / 2}
+          y={base - box.height}
+        />
+      )
+    }
+    if (item.keepsakeRegion !== undefined) {
+      return (
+        <Keepsake
+          findId={item.id}
+          region={item.keepsakeRegion}
+          worldSeed={worldSeed}
+          base={SCENE_BASE}
+          size={item.size}
+          colour={item.colour}
           idPrefix={idPrefix}
           className="abode-flora-art"
           dark={party}
@@ -842,7 +863,8 @@ function AbodePage({
                       role="button"
                       tabIndex={0}
                       aria-label={
-                        item.kind === 'object'
+                        item.kind === 'object' &&
+                        item.keepsakeRegion === undefined
                           ? t('abode.curiosity')
                           : findName(item, t, language)
                       }

@@ -19,7 +19,10 @@ import { useState } from 'react'
 import { DRAWN_CURIOSITIES } from '../game/market.js'
 import Curiosity, { CuriosityDefs, curiositySizes } from './Curiosity.jsx'
 import DropGlyph from './DropGlyph.jsx'
+import Keepsake from './Keepsake.jsx'
+import { KEEPSAKE_COLOURS } from './keepsakeColours.js'
 import ObjectGlyph from './ObjectGlyph.jsx'
+import { KEEPSAKE_SIZE_RANGE, KEEPSAKE_START_SIZE } from './objectCanon.js'
 import { useText } from './language.jsx'
 
 // THE STALL'S BASE: half the Abode's, so a large oval stands 200px wide
@@ -33,6 +36,8 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
   // Where each object's size slider has been left, by object key. Not saved:
   // only the size actually bought is kept, on the purchase itself.
   const [chosenSizes, setChosenSizes] = useState({})
+  // Likewise the colour picked for each keepsake.
+  const [chosenColours, setChosenColours] = useState({})
   // How many copies of each offered object Kimia already owns — said
   // quietly, since buying another is allowed.
   const ownedCounts = new Map()
@@ -63,11 +68,32 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                   const owned = ownedCounts.get(object.key) ?? 0
                   const affordable = wallet >= object.price
                   const drawn = DRAWN_CURIOSITIES[object.key]
-                  const sizes = curiositySizes(drawn)
+                  const keepsake = object.keepsakeRegion !== undefined
+                  const colour = keepsake
+                    ? (chosenColours[object.key] ?? KEEPSAKE_COLOURS[0].hex)
+                    : undefined
+                  const sizes = keepsake
+                    ? {
+                        min: KEEPSAKE_SIZE_RANGE[0],
+                        max: KEEPSAKE_SIZE_RANGE[1],
+                        start: KEEPSAKE_START_SIZE,
+                      }
+                    : curiositySizes(drawn)
                   const size = sizes && (chosenSizes[object.key] ?? sizes.start)
                   return (
                     <li key={object.key} className="market-item">
-                      {DRAWN_CURIOSITIES[object.key] ? (
+                      {keepsake ? (
+                        <span className="market-figure">
+                          <Keepsake
+                            region={object.keepsakeRegion}
+                            base={MARKET_BASE_PX}
+                            size={size}
+                            colour={colour}
+                            unit="px"
+                            idPrefix="market-"
+                          />
+                        </span>
+                      ) : drawn ? (
                         <span className="market-figure">
                           <Curiosity
                             objectKey={DRAWN_CURIOSITIES[object.key]}
@@ -82,6 +108,33 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                           worldSeed={worldSeed}
                           className="market-glyph"
                         />
+                      )}
+                      {keepsake && (
+                        <div
+                          className="market-colours"
+                          role="radiogroup"
+                          aria-label={t('market.colour')}
+                        >
+                          {KEEPSAKE_COLOURS.map(({ id, hex }, index) => (
+                            <button
+                              key={id}
+                              type="button"
+                              role="radio"
+                              aria-checked={hex === colour}
+                              aria-label={t('market.colourChoice', {
+                                n: index + 1,
+                              })}
+                              className="market-colour"
+                              style={{ background: hex }}
+                              onClick={() =>
+                                setChosenColours({
+                                  ...chosenColours,
+                                  [object.key]: hex,
+                                })
+                              }
+                            />
+                          ))}
+                        </div>
                       )}
                       {sizes && (
                         <input
@@ -118,7 +171,11 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                         })}
                         disabled={!affordable}
                         onClick={() =>
-                          onBuy(size ? { ...object, size } : object)
+                          onBuy({
+                            ...object,
+                            ...(size && { size }),
+                            ...(colour && { colour }),
+                          })
                         }
                       >
                         {t('market.buy')}

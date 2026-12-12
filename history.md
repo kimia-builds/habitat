@@ -16,6 +16,8 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia): the Market sells keepsakes — only ones already
+  found, in a colour the buyer chooses; prices are placeholders. Built.
 - 2026-12-12 (Kimia): the Abode's nebulae were too bright; the three
   nebula colours and the cloud of all four skies are darkened to 65%
   brightness, same hues. Built.
@@ -8291,3 +8293,14 @@ A second log, `column-bent` (pool slot 6:1): the tall column cut into 48
 slices, each turned a little further along the curve so the grain bends
 with it (`ui/bentLog.js`). Its size range is the straight log's lengths
 measured once bent. The stall now offers 18 items.
+
+## T5.3j build notes — keepsakes for sale (2026-12-12)
+
+`keepsakesForSale()` in `game/market.js` lists a plant once its keepsake
+has dropped; `App.jsx` adds these after the playtest stall's objects. A
+bought one is an ordinary purchase (`keepsake:<region>`) with `colour`
+and `size` saved on it, both optional, so no storage version bump. One
+placeholder price (`MARKET_KEEPSAKE_PRICE`, 12) and a proposed slider
+range of 60–240 (starting at 120, the size a dropped one stands). Undoing
+the only drop takes it off the stall; a copy already bought stays.
+Checked in the browser: picked a colour, bought one, saw it in the Abode.

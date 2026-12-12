@@ -139,3 +139,32 @@ describe('the stall', () => {
     ).toBe(false)
   })
 })
+
+describe('keepsakes at the stall', () => {
+  it('sells a keepsake in the colour and size picked', () => {
+    const spies = handlers()
+    render(
+      <MarketPage
+        stall={[{ key: 'keepsake:3', keepsakeRegion: 3, price: 12 }]}
+        purchases={[]}
+        wallet={20}
+        worldSeed="seed"
+        {...spies}
+      />,
+    )
+    const colours = screen.getAllByRole('radio')
+    expect(colours).toHaveLength(4)
+    fireEvent.click(colours[2])
+    fireEvent.change(screen.getByRole('slider', { name: 'size' }), {
+      target: { value: '90' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /buy/ }))
+    expect(spies.onBuy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        key: 'keepsake:3',
+        size: 90,
+        colour: '#e094a8',
+      }),
+    )
+  })
+})

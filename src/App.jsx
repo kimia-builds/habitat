@@ -62,6 +62,7 @@ import { regionsWith } from './game/discoveries.js'
 import { friendsFrom, withFriendDrop } from './game/friends.js'
 import {
   buyObject,
+  keepsakesForSale,
   playtestStall,
   sellObject,
   walletBalance,
@@ -2154,7 +2155,7 @@ function AppBody({ data, setData }) {
         <main className="app">
           {overlays}
           <MarketPage
-            stall={playtestStall()}
+            stall={[...playtestStall(), ...keepsakesForSale(played)]}
             purchases={data.purchases}
             wallet={walletBalance(played, data.purchases)}
             worldSeed={data.worldSeed}

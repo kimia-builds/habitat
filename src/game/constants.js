@@ -470,6 +470,10 @@ export const MARKET_OBJECTS_PER_REGION = 3
 // spread) — these numbers are both.
 export const MARKET_PRICE_TIERS = [6, 12, 18]
 
+// A keepsake bought at the stall (2026-12-12). A placeholder like the tiers
+// above: one price for every plant, colour and size.
+export const MARKET_KEEPSAKE_PRICE = 12
+
 // ───────────────────────── T4.6: home-screen cameos ─────────────────────────
 
 // The third (and last) moment a friend's signature animation may play

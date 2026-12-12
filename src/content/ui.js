@@ -563,6 +563,16 @@ const DECK = {
     en: 'size',
     fa: 'اندازه',
   },
+  'market.colour': {
+    note: 'Screen-reader name of the colour choices for a keepsake.',
+    en: 'colour',
+    fa: 'رنگ',
+  },
+  'market.colourChoice': {
+    note: 'Screen-reader name of one colour choice. {n} is which one.',
+    en: 'colour {n}',
+    fa: 'رنگ {n}',
+  },
   'market.buyLabel': {
     note: 'Screen-reader name of the buy button. {price} is the cost in fungi.',
     en: 'buy a curiosity for {price} fungi',
