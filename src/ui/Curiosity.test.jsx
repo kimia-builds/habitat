@@ -169,11 +169,13 @@ describe('the defs a page needs', () => {
     expect(filters.slice().sort()).toEqual(
       [
         'curio-bark-vertical',
+        'curio-bark-vertical-dark',
         'curio-pores-sunken',
+        'curio-pores-sunken-dark',
         'curio-smoke-pink',
-        // the smoke's party-mode twin
         'curio-smoke-pink-dark',
         'curio-stone-cratered',
+        'curio-stone-cratered-dark',
         'curio-charm-wobble',
       ].sort(),
     )
@@ -200,7 +202,7 @@ describe('the defs a page needs', () => {
   it('leaves out the surfaces this page does not draw', () => {
     const { container } = render(<CuriosityDefs keys={['oval-small']} />)
     const filters = [...container.querySelectorAll('filter')].map((f) => f.id)
-    expect(filters).toEqual(['curio-pores-sunken'])
+    expect(filters).toEqual(['curio-pores-sunken', 'curio-pores-sunken-dark'])
   })
 })
 
@@ -229,15 +231,19 @@ describe('in party mode', () => {
     }
   })
 
-  it('drops the textures, and keeps the smoke a charcoal puff', () => {
-    const smoke = render(
-      <Curiosity objectKey="smoke" base={100} unit="px" dark />,
-    ).container.querySelector('path')
-    expect(smoke.getAttribute('filter')).toMatch(/-dark\)$/)
-    cleanup()
-    const stone = render(
-      <Curiosity objectKey="stone-1" base={100} unit="px" dark />,
-    ).container.querySelector('path')
-    expect(stone.hasAttribute('filter')).toBe(false)
+  it('keeps each texture, worn in charcoal', () => {
+    for (const key of DRAWN.filter((k) => !CHARMS.includes(k))) {
+      cleanup()
+      const { container } = render(
+        <>
+          <CuriosityDefs keys={[key]} />
+          <Curiosity objectKey={key} base={100} unit="px" dark />
+        </>,
+      )
+      const filter = container.querySelector('path').getAttribute('filter')
+      const id = filter.slice('url(#'.length, -1)
+      expect(id).toMatch(/-dark$/)
+      expect(container.querySelector(`filter#${id}`)).not.toBeNull()
+    }
   })
 })

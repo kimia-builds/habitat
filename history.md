@@ -16,6 +16,8 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia, having seen it): in party mode the objects keep
+  their texture; only their colour goes charcoal.
 - 2026-12-12 (Kimia, judged on the workbench): a keepsake's longest side is 2.5 times a small flora's height. Keepsakes stay a flat shape with a glow; their four colours are now pastels like the flora's, still reds, pinks and oranges: `#e0b394`, `#e09994`, `#e094a8`, `#e094c7` (set A of three on the workbench). Keepsakes already found take the new colour in the same place.
 - 2026-12-12 (Kimia, v1 scope): (1) the book texts still unwritten and
   all remaining Farsi (in-book translations and the last interface
@@ -8241,7 +8243,6 @@ no story or name slot is blank in Farsi.
 ## T5.6 build notes — party mode, the curiosities too (2026-12-12)
 
 `Curiosity` and `ObjectGlyph` take `dark`, and the Abode passes its party
-state. Drawn curiosities are one flat `FLORA_PARTY_DARK` with no texture
-filter; charm objects keep their wobble; the smoke has a second filter in
-charcoal (`curio-smoke-pink-dark`), because without one it is a solid
-blob. Checked in the browser with all fourteen objects and one friend.
+state. Drawn curiosities are painted `FLORA_PARTY_DARK` and keep their
+texture: each textured surface has a second, charcoal filter
+(`curio-…-dark`). Charm objects keep their wobble. Checked in the browser with all fourteen objects and one friend.

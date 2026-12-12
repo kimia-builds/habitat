@@ -908,8 +908,8 @@ quiet mode and party mode.
   their own glow, so they are what the eye finds. Quiet mode is as ever;
   nothing is moved and nothing is stored. **Every other object goes the
   same charcoal, with no neon** — curiosities included (decided
-  2026-12-12): each keeps its shape, loses its texture and colour, and
-  the smoke stays a soft puff. Friends are the exception: they keep
+  2026-12-12): each keeps its shape and
+  texture and loses only its colour. Friends are the exception: they keep
   their glow.
 - Party mode is **greyed out and inactive until at least one friend has
   been found**. (Decided as "ship visible-but-dead in T4.5, alive in

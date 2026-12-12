@@ -325,6 +325,9 @@ const SURFACES = {
     glow: false,
     colour: BROWN,
     Filter: ({ id }) => <BarkFilter id={id} light={BROWN} turn="vertical" />,
+    DarkFilter: ({ id }) => (
+      <BarkFilter id={id} light={FLORA_PARTY_DARK} turn="vertical" />
+    ),
   },
   // Pores worn as pits rather than as raised bumps — Kimia's call when asked
   // how they should read on a solid disc (textures.jsx says how it is done).
@@ -332,6 +335,9 @@ const SURFACES = {
     glow: false,
     colour: TANGERINE,
     Filter: ({ id }) => <SunkenPoresFilter id={id} light={TANGERINE} />,
+    DarkFilter: ({ id }) => (
+      <SunkenPoresFilter id={id} light={FLORA_PARTY_DARK} />
+    ),
   },
   /*
    * The one surface that is not a surface: the smoke has no skin, it has a
@@ -348,6 +354,7 @@ const SURFACES = {
     glow: false,
     colour: STONE_GREY,
     Filter: ({ id }) => <CrateredFilter id={id} light={STONE_GREY} />,
+    DarkFilter: ({ id }) => <CrateredFilter id={id} light={FLORA_PARTY_DARK} />,
   },
 }
 
@@ -411,8 +418,7 @@ export function CuriosityDefs({ keys }) {
  *              another svg), or 'rem'
  * `x` / `y`    the top-left corner, when this sits inside another svg
  * `className`  extra classes for the svg
- * `dark`       party mode: one flat charcoal, the flora's, with no texture
- *              (the smoke stays a puff, in charcoal)
+ * `dark`       party mode: the flora's charcoal, texture kept
  *
  * Nothing is drawn rather than something wrong being drawn: an unknown key is a
  * bug elsewhere and there is no sensible object to substitute.
@@ -509,11 +515,7 @@ function Curiosity({
       <path
         d={recipe.outline(box, recipe.seed)}
         fill={dark ? FLORA_PARTY_DARK : surface.colour}
-        filter={
-          dark
-            ? surface.DarkFilter && `url(#curio-${recipe.surface}-dark)`
-            : `url(#curio-${recipe.surface})`
-        }
+        filter={`url(#curio-${recipe.surface}${dark ? '-dark' : ''})`}
       />
     </svg>
   )
