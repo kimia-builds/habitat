@@ -61,6 +61,8 @@ import { FRIEND_COLOURS } from './friendColours.js'
 import { friendArt, friendBox } from './tracedFriends.js'
 import PaintedFlora from './PaintedFlora.jsx'
 import { PAINTED_FLORA } from './paintedFlora.js'
+import DropGlyph from './DropGlyph.jsx'
+import { FUNGUS_OPTIONS } from './fungusOptions.js'
 
 // The §8 texture families still waiting to be judged, in the order the
 // design bible lists them, so the workbench reads like the catalogue.
@@ -325,10 +327,76 @@ function OneRecipeShelf() {
   )
 }
 
+/*
+ * THE FUNGUS SYMBOL (opened 2026-12-12). Kimia finds the mushroom too
+ * cartoony beside the friends and flora. Six candidates, painted the flora's
+ * way, each shown big and then at the two sizes the app really uses (the
+ * arrival shelf, 24px, and a Market price, 14px). The present mushroom leads
+ * the row for comparison.
+ */
+const FUNGUS_TONE = { hue: 40, saturation: 62, lift: 40 } // the amber it is now
+
+function FungusMark({ option, height, idPrefix }) {
+  const { d, layers } = FUNGUS_OPTIONS[option]
+  return (
+    <PaintedFlora
+      silhouette={{ viewBox: { w: 100, h: 100 }, d }}
+      layers={layers}
+      tone={FUNGUS_TONE}
+      height={height}
+      idPrefix={idPrefix}
+    />
+  )
+}
+
+function FungusShelf() {
+  return (
+    <section className="design-family" aria-label="fungus symbol options">
+      <h3>fungus symbol — options</h3>
+      <ul className="fungus-shelf">
+        <li className="fungus-option">
+          <DropGlyph kind="fungi" className="fungus-now" />
+          <span className="fungus-sizes">
+            <DropGlyph kind="fungi" />
+            <span className="market-price">
+              <DropGlyph kind="fungi" className="market-price-glyph" />
+              12
+            </span>
+          </span>
+          <span className="curio-name">now</span>
+        </li>
+        {Object.keys(FUNGUS_OPTIONS).map((key) => (
+          <li key={key} className="fungus-option">
+            <FungusMark option={key} height={150} idPrefix={`fungus-${key}`} />
+            <span className="fungus-sizes">
+              <FungusMark
+                option={key}
+                height={24}
+                idPrefix={`fungus-${key}-shelf`}
+              />
+              <span className="market-price">
+                <FungusMark
+                  option={key}
+                  height={14}
+                  idPrefix={`fungus-${key}-price`}
+                />
+                12
+              </span>
+            </span>
+            <span className="curio-name">{key.toUpperCase()}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function DesignPage({ onBack }) {
   return (
     <section className="stub-page design-page">
       <h2>design assets</h2>
+
+      <FungusShelf />
 
       <OneRecipeShelf />
 
