@@ -1171,6 +1171,8 @@ separately.
 - **Still to ask Kimia before building:** the sheets leave out the eye that
   opens a publication for reading. The control has to stay reachable; how it
   looks on the new books is not decided.
+  Kimia wants it to show on hover rather than sit there permanently
+  (2026-12-12); the exact mechanism is still open (plan T5.7).
 
 ### 11. Environment assets
 

@@ -408,6 +408,27 @@ tracker. Everything after this is delight, informed by real use.
       angle, **cancel** drops it; the angle rides on `abodeLayout`, no
       storage bump. Build notes in history.md)_
 
+- [ ] **T5.6 Giving things back, and the rotate toggle** _(designed with
+      Kimia 2026-12-12; spec §5b, design-notes §13e)_ — one visible change
+      at a time:
+      - [ ] Rotate toggle; selecting and the held words go.
+      - [ ] Drag below the frame to compost, with the first-time warning.
+      - [ ] Sell the same way.
+      - [ ] New flora: gather or compost.
+      - [ ] Donate books below the bookshelf.
+
+- [ ] **T5.7 The bookshelf rework** _(Kimia's brief, 2026-12-12; details
+      not yet agreed — settle each with her before building it)_
+      - [ ] The books update (design-bible §10b), with the reading eye
+            showing on hover instead of always (mechanism still open).
+      - [ ] Books snap like magnets: down onto a shelf, sideways against
+            the nearest book or edge, with the feel of the habit tiles.
+      - [ ] Turning a book gently pushes its neighbours and re-snugs them.
+      - [ ] The bookcase starts as one row and gains rows as books arrive.
+      - [ ] Full shelf: turning a book to face out turns other face-out
+            books to spine; if still short, the book furthest from it, at
+            either end, drops to the next shelf.
+
 ## M6 — Hardening & content (ongoing)
 
 - [x] **T6.24 Reading stages and the reading pool** _(done 2026-10-12 —

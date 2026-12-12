@@ -20,6 +20,22 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   counts, day fulfilled at N; extras kept).
 - 2026-07-12: habit list manually re-orderable (persists) and
   filterable by symbols (temporary, resets each visit).
+- 2026-12-12: **Giving things back is a drag, below the frame** (Kimia,
+  after playing a sketch; designed, not built). Flora are abundant and worth
+  little, so select, deselect and the words under a held item go. Drag to
+  move; drop in the space below the frame to **compost** (flora) or **sell**
+  (curiosities), and **donate** (books) below the bookshelf. The space shows
+  only while dragging and is deliberately out past the frame, even off
+  screen, so getting rid of something takes more intent than decorating. No
+  undo. The first time, a warning intervenes before the item goes and lets
+  the user keep it.
+- 2026-12-12: **Rotating is a toggle above the Abode** (Kimia; designed, not
+  built). Off: drag moves or gives back. On: drag turns. Replaces the
+  rotate / save / cancel words of 2026-10-08.
+- 2026-12-12: **A new flora offers gather or compost**; "leave it" goes
+  (Kimia; designed, not built).
+- 2026-12-12: **Books may be donated, and literacy is kept** (Kimia;
+  designed, not built). Replaces "reading material is never discarded".
 - 2026-12-12: **C1 is the chosen look for reading material** (Kimia, picked
   off sketches; not built yet): habit-tile style with a spine fold, the six
   charm colours, three sizes open to any type. design-bible §10b.

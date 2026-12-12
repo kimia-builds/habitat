@@ -242,6 +242,8 @@ opening its own growing world:
   nothing is ever truly lost, so there's no pressure to hoard.
   **Composting yields nothing** (no fungi) — flora are discoveries, not
   money.
+  _(To build, decided 2026-12-12: "leave it" becomes **compost**, and
+  composting is a drag — §5b, "Giving things back".)_
 - Gathered flora live in the **Abode**, arrangeable like everything
   else there.
 - **Each region's native flora and its mother tree (2026-10-09,
@@ -284,6 +286,9 @@ opening its own growing world:
 - Reading material is **never discarded** — every piece goes straight to
   the Bookcase and fills the **literacy meter**, our growing command of
   the local language.
+  _(To build, decided 2026-12-12: this changes — books may be **donated**
+  (§5b, "Giving things back"). A donated book leaves the shelf for good;
+  the literacy it gave is kept.)_
 - **Two separate measures, two separate rewards (Kimia 2026-10-08).**
   The **literacy level** (the bar) is fed by reading drops and decides
   which **friend** drops can happen. The **reading stage** (new) is a
@@ -611,6 +616,27 @@ region discovery expands what the Market can offer.
   (gather / leave it) sit in a plain list above the ground. Bare ground
   when empty — no prose, no dates. Titled **your abode**. Carries the
   **quiet / party mode toggle** (below).
+- **Giving things back [TO-BUILD — decided 2026-12-12, plan T5.6].**
+  Replaces holding an item and pressing a word under it.
+  - **No selecting.** In the Abode, dragging moves a thing.
+  - **Rotate is a toggle above the Abode.** While on, dragging turns a
+    thing like a dial and nothing can be moved or given back. There is no
+    save or cancel; a turn keeps itself.
+  - **One space below the frame,** shown only while something is being
+    dragged. It reads **compost** for a flora, **sell** for a curiosity
+    and, below the bookshelf, **donate** for a book. It is meant to be out
+    past the frame, even off screen: the page always has room to scroll to
+    it, and it never floats up to meet the pointer.
+  - **No undo.**
+  - **First time only, for each of the three:** a plain explanation appears
+    before the item goes, with the choice to go ahead or keep it. A sold
+    curiosity can be bought back at the same price when it returns to the
+    Market, so its explanation must not say it is gone for ever. The words
+    are Kimia's (blank slots until she writes them).
+  - **A new flora** offers **gather** or **compost** as pressed choices;
+    that compost counts as the first time too. One left undecided still
+    waits in the Abode.
+  - Composting and donating yield nothing; selling returns fungi as now.
 - **Guest Book** (via the rail's _community_): friends made so far.
   Titled **local community**.
 - **Field notes:** the weekly view (T2.3) — browsable weeks in the

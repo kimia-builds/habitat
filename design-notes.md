@@ -2056,6 +2056,22 @@ a press on a real control (rail, pebbles, sky swatches, party switch), so
 those keep working while the rest of the screen is the dial. The item turns
 about the middle of its held-size figure.
 
+**Giving things back (decided 2026-12-12, to build — replaces the held
+words and the turning mode above; rules in spec §5b).** A flora is common
+and worth little, so it gets two things: move it, or give it back.
+
+- The space below the frame is a soft patch of soil, there only while
+  dragging. Over it, the patch glows in the item's colour and the item
+  shrinks a little.
+- On release a flora crumbles into about thirty specks of its own colour,
+  which drift up and away; the patch pulses once. Reduced motion: it simply
+  goes. How selling and donating look on release is judged when built (a
+  sale still brings its fungi).
+- **Rotate toggle** above the Abode; while on, drag around a thing to turn
+  it.
+- Her verdict on the sketch: the rotate play "is great", as is the soil
+  showing "only … when the dragging begins".
+
 **Flora at rest (decided 2026-10-08, T5.3k).** Every flora glows at the
 level a clicked one used to brighten to; clicking now only magnifies it.
 Friends rest at that same level.
