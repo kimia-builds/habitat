@@ -105,7 +105,7 @@ describe('the open ground', () => {
 })
 
 describe('the waiting list', () => {
-  it('keeps undecided flora apart from the ground, with gather / leave it', () => {
+  it('keeps undecided flora apart from the ground, with gather / compost', () => {
     const spies = defaults()
     render(<AbodePage finds={[find('c1', 'pending')]} items={[]} {...spies} />)
     expect(
@@ -113,7 +113,7 @@ describe('the waiting list', () => {
     ).toBeDefined()
     fireEvent.click(screen.getByRole('button', { name: 'gather' }))
     expect(spies.onDecide).toHaveBeenCalledWith('c1', 'gathered')
-    fireEvent.click(screen.getByRole('button', { name: 'leave it' }))
+    fireEvent.click(screen.getByRole('button', { name: 'compost' }))
     expect(spies.onDecide).toHaveBeenCalledWith('c1', 'left')
   })
 
@@ -129,66 +129,93 @@ describe('the waiting list', () => {
   })
 })
 
-describe('holding and composting', () => {
-  it('a click (press without movement) holds a flora, revealing its name and the quiet compost button', () => {
-    const spies = defaults()
-    render(
-      <AbodePage
-        finds={[find('c1', 'gathered')]}
-        items={[item('c1')]}
-        {...spies}
-      />,
-    )
-    expect(screen.queryByRole('button', { name: 'compost' })).toBeNull()
+// The soil below the frame. jsdom lays nothing out, so give it a place:
+// under the 240 x 160 test frame.
+function placeSoil() {
+  const soil = document.querySelector('.abode-giveback')
+  soil.getBoundingClientRect = () => ({
+    left: 20,
+    top: 200,
+    right: 220,
+    bottom: 260,
+    width: 200,
+    height: 60,
+  })
+  return soil
+}
+
+const dragTo = (thing, x, y) => {
+  fireEvent.pointerDown(thing, { clientX: 72, clientY: 93 })
+  fireEvent.pointerMove(window, { clientX: x, clientY: y })
+}
+
+describe('giving things back (T5.6)', () => {
+  it('nothing is selected: a tap only brings a thing to the front', () => {
+    const spies = { ...defaults(), onRaise: vi.fn() }
+    render(<AbodePage finds={[]} items={[item('c1')]} {...spies} />)
     const flora = screen.getByRole('button', { name: 'a flora find' })
     fireEvent.pointerDown(flora, { clientX: 72, clientY: 90 })
     fireEvent.pointerUp(window, { clientX: 72, clientY: 90 })
-    expect(screen.getByRole('button', { name: 'compost' })).toBeDefined()
+    expect(spies.onRaise).toHaveBeenCalledWith('c1')
+    expect(screen.queryByRole('button', { name: 'compost' })).toBeNull()
     expect(spies.onMove).not.toHaveBeenCalled()
+  })
 
-    fireEvent.click(screen.getByRole('button', { name: 'compost' }))
+  it('the soil is there only while dragging', () => {
+    render(<AbodePage finds={[]} items={[item('c1')]} {...defaults()} />)
+    const soil = placeSoil()
+    expect(soil.classList.contains('shown')).toBe(false)
+    dragTo(screen.getByRole('button', { name: 'a flora find' }), 100, 100)
+    expect(soil.classList.contains('shown')).toBe(true)
+    fireEvent.pointerUp(window, { clientX: 100, clientY: 100 })
+    expect(soil.classList.contains('shown')).toBe(false)
+  })
+
+  it('a flora dropped on the soil is composted, not moved', () => {
+    const spies = defaults()
+    render(<AbodePage finds={[]} items={[item('c1')]} {...spies} />)
+    const soil = placeSoil()
+    dragTo(screen.getByRole('button', { name: 'a flora find' }), 120, 230)
+    expect(soil.classList.contains('over')).toBe(true)
+    // Out of the frame, the thing rides on the pointer.
+    expect(document.querySelector('.abode-ghost.shrunk')).not.toBeNull()
+    fireEvent.pointerUp(window, { clientX: 120, clientY: 230 })
     expect(spies.onDecide).toHaveBeenCalledWith('c1', 'composted')
-    // The button went with the hold — no lingering controls.
-    expect(screen.queryByRole('button', { name: 'compost' })).toBeNull()
+    expect(spies.onMove).not.toHaveBeenCalled()
+    expect(document.querySelector('.abode-ghost')).toBeNull()
+    expect(document.querySelectorAll('.abode-crumble span').length).toBe(30)
   })
 
-  it('the keyboard holds a flora too', () => {
-    render(
-      <AbodePage
-        finds={[find('c1', 'gathered')]}
-        items={[item('c1')]}
-        {...defaults()}
-      />,
-    )
-    fireEvent.keyDown(screen.getByRole('button', { name: 'a flora find' }), {
-      key: 'Enter',
-    })
-    expect(screen.getByRole('button', { name: 'compost' })).toBeDefined()
+  it('a curiosity dropped on the soil is sold', () => {
+    const spies = defaults()
+    render(<AbodePage finds={[]} items={[objectItem('p1')]} {...spies} />)
+    placeSoil()
+    dragTo(screen.getByRole('button', { name: 'a curiosity' }), 120, 230)
+    fireEvent.pointerUp(window, { clientX: 120, clientY: 230 })
+    expect(spies.onSell).toHaveBeenCalledWith('p1')
+    expect(spies.onDecide).not.toHaveBeenCalled()
+    expect(spies.onMove).not.toHaveBeenCalled()
   })
 
-  it('a click on the held flora — or on the empty ground — lets it settle back', () => {
-    render(
-      <AbodePage
-        finds={[find('c1', 'gathered')]}
-        items={[item('c1')]}
-        {...defaults()}
-      />,
-    )
-    const flora = screen.getByRole('button', { name: 'a flora find' })
-    fireEvent.pointerDown(flora, { clientX: 72, clientY: 90 })
-    fireEvent.pointerUp(window, { clientX: 72, clientY: 90 })
-    expect(screen.getByRole('button', { name: 'compost' })).toBeDefined()
+  it('let go anywhere else outside the frame, it stays and only moves', () => {
+    const spies = defaults()
+    render(<AbodePage finds={[]} items={[item('c1')]} {...spies} />)
+    placeSoil()
+    dragTo(screen.getByRole('button', { name: 'a flora find' }), 400, 230)
+    fireEvent.pointerUp(window, { clientX: 400, clientY: 230 })
+    expect(spies.onDecide).not.toHaveBeenCalled()
+    expect(spies.onMove).toHaveBeenCalledWith('c1', { x: 1, y: 1 })
+  })
 
-    // Clicking the held flora again releases it.
-    fireEvent.pointerDown(flora, { clientX: 72, clientY: 90 })
-    fireEvent.pointerUp(window, { clientX: 72, clientY: 90 })
-    expect(screen.queryByRole('button', { name: 'compost' })).toBeNull()
-
-    // Hold once more, then press the empty ground: released again.
-    fireEvent.pointerDown(flora, { clientX: 72, clientY: 90 })
-    fireEvent.pointerUp(window, { clientX: 72, clientY: 90 })
-    fireEvent.pointerDown(screen.getByRole('group', { name: 'the ground' }))
-    expect(screen.queryByRole('button', { name: 'compost' })).toBeNull()
+  it('a press the browser cancels changes nothing, even over the soil', () => {
+    const spies = defaults()
+    render(<AbodePage finds={[]} items={[item('c1')]} {...spies} />)
+    placeSoil()
+    dragTo(screen.getByRole('button', { name: 'a flora find' }), 120, 230)
+    fireEvent.pointerCancel(window)
+    fireEvent.pointerUp(window, { clientX: 120, clientY: 230 })
+    expect(spies.onDecide).not.toHaveBeenCalled()
+    expect(spies.onMove).not.toHaveBeenCalled()
   })
 })
 
@@ -210,8 +237,6 @@ describe('dragging', () => {
     fireEvent.pointerMove(window, { clientX: 180, clientY: 80 })
     fireEvent.pointerUp(window, { clientX: 180, clientY: 80 })
     expect(spies.onMove).toHaveBeenCalledWith('c1', { x: 0.75, y: 0.5 })
-    // A drag is not a click: nothing got held.
-    expect(screen.queryByRole('button', { name: 'compost' })).toBeNull()
   })
 
   it('never sends a place outside the scene, even if the pointer leaves it', () => {
@@ -260,31 +285,6 @@ describe('owned objects on the ground (T4.3b)', () => {
       .querySelector('svg')
     expect(Number(drawing.getAttribute('width'))).toBeCloseTo(400, 0)
     expect(Number(drawing.getAttribute('height'))).toBeCloseTo(300, 0)
-  })
-
-  it('a click holds an object, revealing its name and the quiet sell button — never compost', () => {
-    const spies = defaults()
-    render(
-      <AbodePage
-        finds={[]}
-        items={[objectItem('p1')]}
-        worldSeed="seed"
-        {...spies}
-      />,
-    )
-    expect(screen.queryByRole('button', { name: 'sell' })).toBeNull()
-    const object = screen.getByRole('button', { name: 'a curiosity' })
-    fireEvent.pointerDown(object, { clientX: 72, clientY: 90 })
-    fireEvent.pointerUp(window, { clientX: 72, clientY: 90 })
-    expect(screen.getByRole('button', { name: 'sell' })).toBeDefined()
-    expect(screen.queryByRole('button', { name: 'compost' })).toBeNull()
-
-    fireEvent.click(screen.getByRole('button', { name: 'sell' }))
-    expect(spies.onSell).toHaveBeenCalledWith('p1')
-    // The button went with the hold — no lingering controls.
-    expect(screen.queryByRole('button', { name: 'sell' })).toBeNull()
-    // And a sell never touches the flora decisions.
-    expect(spies.onDecide).not.toHaveBeenCalled()
   })
 
   it('drags an object like any flora — onMove with its purchase id', () => {
@@ -739,192 +739,87 @@ describe('the real flora on the ground', () => {
   })
 })
 
-describe('rotating things (T5.5)', () => {
-  // A curiosity at (0.3, 0.58) on the 240 x 160 test frame: its held-size
-  // centre sits at about screen (72, 76).
-  const CENTRE = { x: 72, y: 76.032 }
+describe('the rotate toggle (T5.6)', () => {
+  // A curiosity at (0.3, 0.58) on the 240 x 160 test frame (scale 0.24):
+  // its middle sits at screen (72, 77.76).
+  const CENTRE = { x: 72, y: 77.76 }
 
-  function holdObject(over = {}) {
+  function setUp(over = {}) {
     const spies = { ...defaults(), onTurn: vi.fn(), onRaise: vi.fn() }
     render(<AbodePage finds={[]} items={[objectItem('p1', over)]} {...spies} />)
-    const thing = screen.getByRole('button', { name: 'a curiosity' })
-    fireEvent.pointerDown(thing, { clientX: 72, clientY: 90 })
-    fireEvent.pointerUp(window, { clientX: 72, clientY: 90 })
     return spies
   }
-
-  // The rotate(...) part of the held figure's transform, or null if upright.
+  const toggle = () => screen.getByRole('switch', { name: 'rotate' })
+  const thing = () => screen.getByRole('button', { name: 'a curiosity' })
   const turnedBy = () =>
-    screen
-      .getByRole('button', { name: 'a curiosity' })
+    thing()
       .getAttribute('transform')
       ?.match(/rotate\([^)]*\)/)?.[0] ?? null
-
-  it('a held flora or curiosity offers rotate beneath compost / sell, and an unheld one does not', () => {
-    render(
-      <AbodePage
-        finds={[find('c1', 'gathered')]}
-        items={[item('c1'), objectItem('p1', { x: 0.7 })]}
-        {...defaults()}
-      />,
-    )
-    expect(screen.queryByRole('button', { name: 'rotate' })).toBeNull()
-    fireEvent.pointerDown(
-      screen.getByRole('button', { name: 'a flora find' }),
-      {
-        clientX: 72,
-        clientY: 90,
-      },
-    )
-    fireEvent.pointerUp(window)
-    expect(screen.getByRole('button', { name: 'compost' })).toBeDefined()
-    expect(screen.getByRole('button', { name: 'rotate' })).toBeDefined()
-  })
-
-  it('rotate mode swaps the words for save / cancel and dims everything else', () => {
-    holdObject()
-    fireEvent.click(screen.getByRole('button', { name: 'rotate' }))
-    expect(screen.getByRole('button', { name: 'save' })).toBeDefined()
-    expect(screen.getByRole('button', { name: 'cancel' })).toBeDefined()
-    expect(screen.queryByRole('button', { name: 'sell' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'rotate' })).toBeNull()
-    expect(document.querySelector('.abode-scene.turning')).not.toBeNull()
-    // The held item alone stays lit; the dimming is the stylesheet's job.
-    expect(document.querySelectorAll('.abode-flora.turned')).toHaveLength(1)
-  })
-
-  it('turns like a dial: by how far the pointer circles the item, never jumping', () => {
-    const spies = holdObject()
-    fireEvent.click(screen.getByRole('button', { name: 'rotate' }))
-    // Press far from the item, up and to the left — anywhere on screen.
-    fireEvent.pointerDown(window, { clientX: 20, clientY: 20 })
-    expect(turnedBy()).toBeNull() // pressing alone turns nothing
-    // Circle a quarter of the way round the item, clockwise from there.
-    fireEvent.pointerMove(window, { clientX: CENTRE.x + 40, clientY: CENTRE.y })
-    const before = turnedBy()
+  const degrees = () =>
+    Number(turnedBy()?.slice('rotate('.length).split(' ')[0])
+  const quarterTurn = () => {
+    fireEvent.pointerDown(thing(), {
+      clientX: CENTRE.x + 40,
+      clientY: CENTRE.y,
+    })
     fireEvent.pointerMove(window, { clientX: CENTRE.x, clientY: CENTRE.y + 40 })
-    expect(turnedBy()).not.toBe(before)
-    expect(turnedBy()).toMatch(/^rotate\(/)
-    fireEvent.pointerUp(window)
-    expect(spies.onTurn).not.toHaveBeenCalled() // nothing stored yet
+  }
+
+  it('is off to begin with, so a drag moves', () => {
+    const spies = setUp()
+    expect(toggle().getAttribute('aria-checked')).toBe('false')
+    quarterTurn()
+    fireEvent.pointerUp(window, { clientX: CENTRE.x, clientY: CENTRE.y + 40 })
+    expect(spies.onMove).toHaveBeenCalledTimes(1)
+    expect(spies.onTurn).not.toHaveBeenCalled()
   })
 
-  it('a quarter-turn of the pointer is a quarter-turn of the item', () => {
-    const spies = holdObject()
-    fireEvent.click(screen.getByRole('button', { name: 'rotate' }))
-    fireEvent.pointerDown(window, { clientX: CENTRE.x + 40, clientY: CENTRE.y })
-    fireEvent.pointerMove(window, { clientX: CENTRE.x, clientY: CENTRE.y + 40 })
+  it('on, a drag turns like a dial and keeps itself on release', () => {
+    const spies = setUp()
+    fireEvent.click(toggle())
+    quarterTurn()
+    expect(degrees()).toBeCloseTo(90)
     fireEvent.pointerUp(window)
-    expect(turnedBy()).toMatch(/^rotate\(90 /)
-    fireEvent.click(screen.getByRole('button', { name: 'save' }))
     expect(spies.onTurn).toHaveBeenCalledTimes(1)
-    const [id, degrees] = spies.onTurn.mock.calls[0]
-    expect(id).toBe('p1')
-    expect(degrees).toBeCloseTo(90)
-  })
-
-  it('a second press carries on from where the first left it', () => {
-    holdObject()
-    fireEvent.click(screen.getByRole('button', { name: 'rotate' }))
-    for (let go = 0; go < 2; go++) {
-      fireEvent.pointerDown(window, {
-        clientX: CENTRE.x + 40,
-        clientY: CENTRE.y,
-      })
-      fireEvent.pointerMove(window, {
-        clientX: CENTRE.x,
-        clientY: CENTRE.y + 40,
-      })
-      fireEvent.pointerUp(window)
-    }
-    expect(turnedBy()).toMatch(/^rotate\(180 /)
-  })
-
-  it('starts from the angle it already has', () => {
-    const spies = holdObject({ angle: 30 })
-    expect(turnedBy()).toMatch(/^rotate\(30 /)
-    fireEvent.click(screen.getByRole('button', { name: 'rotate' }))
-    fireEvent.pointerDown(window, { clientX: CENTRE.x + 40, clientY: CENTRE.y })
-    fireEvent.pointerMove(window, { clientX: CENTRE.x, clientY: CENTRE.y + 40 })
-    expect(turnedBy()).toMatch(/^rotate\(120 /)
-    fireEvent.click(screen.getByRole('button', { name: 'cancel' }))
-    expect(spies.onTurn).not.toHaveBeenCalled()
-  })
-
-  it('cancel drops the turn and restores the old angle', () => {
-    const spies = holdObject({ angle: 30 })
-    fireEvent.click(screen.getByRole('button', { name: 'rotate' }))
-    fireEvent.pointerDown(window, { clientX: CENTRE.x + 40, clientY: CENTRE.y })
-    fireEvent.pointerMove(window, { clientX: CENTRE.x, clientY: CENTRE.y + 40 })
-    fireEvent.pointerUp(window)
-    fireEvent.click(screen.getByRole('button', { name: 'cancel' }))
-    expect(spies.onTurn).not.toHaveBeenCalled()
-    expect(turnedBy()).toMatch(/^rotate\(30 /)
-    expect(document.querySelector('.abode-scene.turning')).toBeNull()
-    // One click is enough to be back to neutral: nothing is held.
-    expect(screen.queryByRole('button', { name: 'sell' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'rotate' })).toBeNull()
-  })
-
-  it('save keeps the turn AND lets the item go in the same click', () => {
-    const spies = holdObject()
-    fireEvent.click(screen.getByRole('button', { name: 'rotate' }))
-    fireEvent.pointerDown(window, { clientX: CENTRE.x + 40, clientY: CENTRE.y })
-    fireEvent.pointerMove(window, { clientX: CENTRE.x, clientY: CENTRE.y + 40 })
-    fireEvent.pointerUp(window)
-    fireEvent.click(screen.getByRole('button', { name: 'save' }))
-    expect(spies.onTurn).toHaveBeenCalledTimes(1)
-    expect(document.querySelector('.abode-scene.turning')).toBeNull()
-    expect(screen.queryByRole('button', { name: 'sell' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'rotate' })).toBeNull()
-  })
-
-  it('selecting an item (not letting it go) asks for it to come to the front', () => {
-    const spies = holdObject()
-    expect(spies.onRaise).toHaveBeenCalledTimes(1)
-  })
-
-  it('saving without turning stores nothing', () => {
-    const spies = holdObject()
-    fireEvent.click(screen.getByRole('button', { name: 'rotate' }))
-    fireEvent.click(screen.getByRole('button', { name: 'save' }))
-    expect(spies.onTurn).not.toHaveBeenCalled()
-  })
-
-  it('the dial does not start on the real controls, and nothing is draggable meanwhile', () => {
-    const spies = holdObject()
-    fireEvent.click(screen.getByRole('button', { name: 'rotate' }))
-    // A press on a pebble (here the way back) is the pebble's, not the dial's.
-    const back = screen.getByRole('button', { name: /back to the habits/ })
-    fireEvent.pointerDown(back, { clientX: CENTRE.x + 40, clientY: CENTRE.y })
-    fireEvent.pointerMove(window, { clientX: CENTRE.x, clientY: CENTRE.y + 40 })
-    expect(turnedBy()).toBeNull()
-    // The item itself is not draggable while it is being turned: a press on
-    // it begins a turn, never a move.
-    const thing = screen.getByRole('button', { name: 'a curiosity' })
-    fireEvent.pointerDown(thing, { clientX: 72, clientY: 90 })
-    fireEvent.pointerMove(window, { clientX: 150, clientY: 90 })
-    fireEvent.pointerUp(window)
+    expect(spies.onTurn.mock.calls[0][0]).toBe('p1')
+    expect(spies.onTurn.mock.calls[0][1]).toBeCloseTo(90)
     expect(spies.onMove).not.toHaveBeenCalled()
   })
 
-  it('a press on empty ground while turning does not let the item go', () => {
-    holdObject()
-    fireEvent.click(screen.getByRole('button', { name: 'rotate' }))
-    fireEvent.pointerDown(screen.getByRole('group', { name: 'the ground' }), {
-      clientX: 200,
-      clientY: 30,
-    })
-    expect(screen.getByRole('button', { name: 'save' })).toBeDefined()
+  it('starts from the angle it already has', () => {
+    setUp({ angle: 30 })
+    fireEvent.click(toggle())
+    quarterTurn()
+    expect(degrees()).toBeCloseTo(120)
   })
 
-  it('the words stay upright: only the figure turns, never its name or buttons', () => {
-    holdObject({ angle: 90 })
-    const words = document.querySelector('.abode-flora-name')
-    expect(words.getAttribute('transform')).toBeNull()
-    expect(
-      screen.getByRole('button', { name: 'rotate' }).getAttribute('transform'),
-    ).toBeNull()
+  it('on, nothing can be given back', () => {
+    const spies = setUp()
+    fireEvent.click(toggle())
+    const soil = document.querySelector('.abode-giveback')
+    soil.getBoundingClientRect = () => ({
+      left: 0,
+      top: 200,
+      right: 240,
+      bottom: 260,
+      width: 240,
+      height: 60,
+    })
+    fireEvent.pointerDown(thing(), { clientX: 72, clientY: 90 })
+    fireEvent.pointerMove(window, { clientX: 120, clientY: 230 })
+    expect(soil.classList.contains('shown')).toBe(false)
+    fireEvent.pointerUp(window, { clientX: 120, clientY: 230 })
+    expect(spies.onSell).not.toHaveBeenCalled()
+    expect(spies.onMove).not.toHaveBeenCalled()
+  })
+
+  it('a tap while on brings to the front and turns nothing', () => {
+    const spies = setUp()
+    fireEvent.click(toggle())
+    fireEvent.pointerDown(thing(), { clientX: 90, clientY: 90 })
+    fireEvent.pointerUp(window, { clientX: 90, clientY: 90 })
+    expect(spies.onTurn).not.toHaveBeenCalled()
+    expect(spies.onRaise).toHaveBeenCalledWith('p1')
   })
 
   it('friends are not turnable: a held friend does not exist', () => {

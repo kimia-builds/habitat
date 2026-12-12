@@ -128,9 +128,10 @@ built on top of a live, in-use app.
   dealt from the same shuffle, standing at its true height beside the
   friends who come to visit. They arrive as themselves too: the drop that
   lands at the top of the habit list is the plant you found, and the first
-  one you ever find introduces itself full-screen. In the abode, anything
-  you hold can be turned: press rotate, then drag anywhere to spin it
-  about its centre like a dial, and save or cancel. The library's books
+  one you ever find introduces itself full-screen. In the abode, a drag
+  moves things, a switch above it lets a drag turn them like a dial
+  instead, and dragging something out below the frame composts a plant or
+  sells a curiosity back. The library's books
   have their real look as well — beaded spines and covers with a wavy
   band across the top, purple magazines, aquamarine novels and baby-pink
   dictionaries, five soft shades of each — and a new book arrives

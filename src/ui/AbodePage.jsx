@@ -8,14 +8,14 @@
 // quietly takes the item and its place with it).
 //
 // Two kinds share the ground: gathered flora (T4.3) and the market
-// objects Kimia owns (T4.3b). A click HOLDS one (a touch larger, its
-// name showing) and reveals its quiet way back to the world — compost
-// for a flora, sell for an object, always at exactly the price paid
-// (spec §5: no penalty, no spread). A click anywhere else lets it
-// settle back. Neither needs a confirmation — nothing is ever lost.
+// objects Kimia owns (T4.3b). NOTHING IS SELECTED (T5.6, 2026-12-12):
+// dragging a thing moves it. Dragging it out of the frame and letting go
+// on the soil below gives it back — compost for a flora, sell for an
+// object, always at exactly the price paid (spec §5: no penalty, no
+// spread). There is no undo.
 // No found dates anywhere (Kimia's call — the Bookcase/Map rule).
 //
-// Flora still waiting to be decided (gather / leave it) are NOT on the
+// Flora still waiting to be decided (gather / compost) are NOT on the
 // ground: they wait in a small plain list above it — the doorstep.
 // They aren't home yet, so they get no place until gathered.
 //
@@ -24,14 +24,12 @@
 // until T6.1 names the species; objects are seeded curiosities
 // (ui/ObjectGlyph.jsx), generic ("a curiosity") on the same schedule.
 //
-// ROTATE (T5.5, Kimia's call 2026-10-08). A held flora or curiosity has a
-// third quiet word under it, "rotate". Pressing it is a MODE, not a menu:
-// the item stays at its held size and glow, everything else dims, and the
-// rest of the screen becomes the control — press and drag anywhere and the
-// item turns about its own centre, flat in the plane of the screen, by how
-// far the pointer circles it (a dial; game/abode.js's dialAngle). The
-// held item's words become "save" and a quiet "cancel". Nothing is stored
-// until save. The name and the words stay upright. Friends are not turned.
+// ROTATE (a toggle above the Abode, T5.6 — it replaces the rotate / save /
+// cancel words of T5.5). While it is on, pressing a thing and dragging
+// turns it about its own centre, flat in the plane of the screen, by how
+// far the pointer circles it (a dial; game/abode.js's dialAngle). Nothing
+// can be moved or given back meanwhile, and a turn keeps itself. Friends
+// are not turned.
 //
 // PARTY MODE (T4.4, spec §5b): the quiet / party toggle — a switch
 // with an icon on either side — pops the friends we have made up
@@ -52,10 +50,16 @@ import {
   normalizeAngle,
   stackOrder,
 } from '../game/abode.js'
+import { COMPOST_CRUMBLE_MS } from '../game/constants.js'
 import { DRAWN_CURIOSITIES } from '../game/market.js'
-import Curiosity, { CuriosityDefs, curiosityCanonKey } from './Curiosity.jsx'
-import Flora, { floraBox } from './Flora.jsx'
+import Curiosity, {
+  CuriosityDefs,
+  curiosityCanonKey,
+  curiosityColour,
+} from './Curiosity.jsx'
+import Flora, { floraBox, floraColour } from './Flora.jsx'
 import Friend from './Friend.jsx'
+import { Crumble, DragGhost, DropZone } from './GivingBack.jsx'
 import ObjectGlyph from './ObjectGlyph.jsx'
 import { floraBaseWhereSmallestIs } from './floraCanon.js'
 import { FRIEND_CATEGORIES } from '../game/constants.js'
@@ -103,13 +107,6 @@ const OLD_SCENE_SCALE = 2.4
 // tall and the largest friend 173px wide.
 const SCENE_BASE = baseWhereSmallestIs(24)
 
-// A held item grows a touch to show it is in hand. This is a SCALE on
-// the whole figure, never a second size: the canon says how big a flora
-// is, and a momentary touch of juice may not quietly become a different
-// answer to that. (26/20 — the proportion the placeholder glyphs grew
-// by, kept exactly.)
-const HELD_SCALE = 26 / 20
-
 // THE DOORSTEP'S OWN BASE. The little list of finds waiting to be decided is
 // not the ground: it holds flora and nothing else, so it sizes from the
 // smallest FLORA rather than from the smallest friend. A flora stands 1.6rem,
@@ -123,35 +120,25 @@ const DOORSTEP_BASE = floraBaseWhereSmallestIs(1.6)
 const OBJECT_SIZE = 20 * OLD_SCENE_SCALE // 48px
 
 // A press becomes a drag once the pointer travels this many pixels;
-// anything shorter is a click (hold ↔ settle back). A real screen
-// pixel, unrelated to the scene's units — it measures a finger, not a
-// drawing — though since T5.4 the two happen to be the same thing.
+// anything shorter is a tap, which only brings the thing to the front. A
+// real screen pixel, unrelated to the scene's units — it measures a finger,
+// not a drawing — though since T5.4 the two happen to be the same thing.
 const DRAG_THRESHOLD_PX = 4
 
 // A pointer this close to the item's centre has no direction to speak of
-// — a hair's move there swings the angle wildly — so a dial press that
-// begins inside it, or a move that passes through it, is left alone.
+// — a hair's move there swings the angle wildly — so the turn waits until
+// the pointer is outside it.
 const DIAL_DEAD_ZONE_PX = 6
 
-// What a dial press must NOT start a turn on: the page's real controls
-// (the rail, the pebbles, the sky swatches, the party switch) keep doing
-// their own job while the rest of the screen is the dial.
-const DIAL_IGNORES =
-  'button, a, input, select, textarea, [role="switch"], [role="radio"]'
+// THE SOIL IS OUT PAST THE FRAME, often off the bottom of the window, and a
+// hand holding something cannot also scroll. So a drag that comes this close
+// to the window's bottom edge walks the page down, a step at a time.
+const EDGE_SCROLL_ZONE_PX = 70
+const EDGE_SCROLL_STEP_PX = 12
+const EDGE_SCROLL_EVERY_MS = 16
 
-// The gap between "save" and "cancel" on the held item's line: each sits
-// this far to its own side of the item's middle.
-const TURN_WORDS_GAP = 5 * OLD_SCENE_SCALE
-
-// The held item's label and its way back to the world, stacked above
-// it: how far in from an edge the centred text has to stay to remain
-// readable, how far the name sits above the item, and the gap down to
-// the compost / sell line. Scaled with everything else above, so the
-// words are the same size on screen as they were.
-const LABEL_EDGE_INSET = 26 * OLD_SCENE_SCALE
-const LABEL_LIFT = 7 * OLD_SCENE_SCALE
-const LABEL_CEILING = 8 * OLD_SCENE_SCALE
-const LABEL_LINE_GAP = 9 * OLD_SCENE_SCALE
+// Room round the dragged figure for its glow and for any turn it wears.
+const GHOST_MARGIN = 24
 
 // The randomised formation (spec §5b): friends scattered across the
 // ground half of the scene. Deliberately UNseeded — a refresh (or a
@@ -231,15 +218,14 @@ function scatterOnce(biggestFirst) {
   return { placed, crowding: totalCrowding }
 }
 
-// Enter / Space activates a word that is a button in all but element.
-function activateOnKey(event, action) {
-  if (event.key !== 'Enter' && event.key !== ' ') return
-  event.preventDefault()
-  action()
-}
-
 function clampUnit(value) {
   return Math.min(1, Math.max(0, value))
+}
+
+function prefersReducedMotion() {
+  return (
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+  )
 }
 
 function AbodePage({
@@ -258,23 +244,25 @@ function AbodePage({
 }) {
   const { t } = useText()
   const svgRef = useRef(null)
-  // The item currently being dragged, at its live position — plain
-  // component state; the place is committed to storage on pointer-up.
+  const zoneRef = useRef(null)
+  // The item currently being dragged: its live place in the scene, the
+  // pointer, and whether that pointer is outside the frame or over the
+  // soil. Plain component state; storage only hears about the release.
   const [drag, setDrag] = useState(null)
-  // The item currently held (clicked): its name and its quiet way back
-  // (compost / sell) show while this is set. Screen state only.
-  const [heldId, setHeldId] = useState(null)
-  // The latest held id, for the press handler whose window listeners
-  // outlive the render that made them.
-  const heldRef = useRef(null)
-  heldRef.current = heldId
-  // Rotate mode (T5.5): which held item is being turned and the angle it
-  // shows right now. Nothing is stored until save — leaving the mode any
-  // other way simply forgets the turn. The ref carries what the window's
-  // dial listeners need: the item's centre (scene units), its live angle,
-  // and the press in progress.
+  // Tidies up a drag still in the air if the page is left mid-drag.
+  const endDragRef = useRef(null)
+  useEffect(() => () => endDragRef.current?.(), [])
+  // The rotate toggle, and the item being turned right now with the angle
+  // it shows.
+  const [rotating, setRotating] = useState(false)
   const [turning, setTurning] = useState(null)
-  const turnRef = useRef(null)
+  // A flora crumbling into the soil, for the moment that takes.
+  const [crumble, setCrumble] = useState(null)
+  useEffect(() => {
+    if (!crumble) return undefined
+    const timer = setTimeout(() => setCrumble(null), COMPOST_CRUMBLE_MS * 1.3)
+    return () => clearTimeout(timer)
+  }, [crumble])
   // Party mode (T4.4): off is the quiet Abode as ever. The formation
   // is re-rolled each time the mode is switched on — never stored.
   const [party, setParty] = useState(false)
@@ -294,67 +282,195 @@ function AbodePage({
     }
   }
 
+  // Is this point of the window on the soil below the frame?
+  function isOverZone(clientX, clientY) {
+    const rect = zoneRef.current?.getBoundingClientRect()
+    if (!rect || rect.width === 0) return false
+    return (
+      clientX >= rect.left &&
+      clientX <= rect.right &&
+      clientY >= rect.top &&
+      clientY <= rect.bottom
+    )
+  }
+
   // One press on one item: watch the pointer on the WINDOW (so a drag
-  // can leave the item and still track), decide at release whether it
-  // was a drag or a click. The bookcase's exact pattern.
+  // can leave the item, and the frame, and still track), decide at release
+  // what it was. The bookcase's exact pattern.
   function handlePointerDown(item, event) {
-    if (turning) return // the whole screen is the dial now
     if (event.button) return // left / primary only
-    // The scene's own press handler lets a held item go — a press on
-    // an item must not double as that "anywhere else" click.
-    event.stopPropagation()
+    event.preventDefault() // a drag across the page never selects its text
+    if (rotating) startTurn(item, event)
+    else startDrag(item, event)
+  }
+
+  // Listen until the press ends. A press the browser cancels (a touch
+  // turned into a scroll, say) changes nothing at all.
+  function follow(move, release) {
+    function end() {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', cancel)
+      endDragRef.current = null
+    }
+    function up(upEvent) {
+      end()
+      release(upEvent)
+    }
+    function cancel() {
+      end()
+      release(null)
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', cancel)
+    endDragRef.current = end
+  }
+
+  function startDrag(item, event) {
     const press = {
       id: item.id,
       startX: event.clientX,
       startY: event.clientY,
+      clientX: event.clientX,
+      clientY: event.clientY,
       x: item.x,
       y: item.y,
       dragging: false,
     }
-    function move(moveEvent) {
-      const distance = Math.hypot(
-        moveEvent.clientX - press.startX,
-        moveEvent.clientY - press.startY,
-      )
-      if (!press.dragging && distance < DRAG_THRESHOLD_PX) return
-      const point = pointToFraction(moveEvent)
-      press.dragging = true
+    let scrollTimer = null
+    function show() {
+      const point = pointToFraction(press)
       if (point) {
         press.x = point.x
         press.y = point.y
       }
-      setDrag({ id: press.id, x: press.x, y: press.y })
+      setDrag({
+        id: press.id,
+        x: press.x,
+        y: press.y,
+        clientX: press.clientX,
+        clientY: press.clientY,
+        outside:
+          !!point && (point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1),
+        over: isOverZone(press.clientX, press.clientY),
+      })
     }
-    function up() {
-      window.removeEventListener('pointermove', move)
-      setDrag(null)
-      if (press.dragging) {
-        onMove(press.id, { x: clampUnit(press.x), y: clampUnit(press.y) })
-      } else {
-        if (heldRef.current !== press.id) onRaise?.(press.id)
-        setHeldId((held) => (held === press.id ? null : press.id))
+    function edgeScroll() {
+      if (press.clientY < window.innerHeight - EDGE_SCROLL_ZONE_PX) return
+      const before = window.scrollY
+      window.scrollBy(0, EDGE_SCROLL_STEP_PX)
+      if (window.scrollY !== before) show()
+    }
+    function move(moveEvent) {
+      press.clientX = moveEvent.clientX
+      press.clientY = moveEvent.clientY
+      const distance = Math.hypot(
+        press.clientX - press.startX,
+        press.clientY - press.startY,
+      )
+      if (!press.dragging) {
+        if (distance < DRAG_THRESHOLD_PX) return
+        press.dragging = true
+        scrollTimer = setInterval(edgeScroll, EDGE_SCROLL_EVERY_MS)
       }
+      show()
     }
-    window.addEventListener('pointermove', move)
-    window.addEventListener('pointerup', up, { once: true })
+    follow(move, (upEvent) => {
+      clearInterval(scrollTimer)
+      setDrag(null)
+      if (!upEvent) return
+      if (!press.dragging) {
+        onRaise?.(press.id)
+      } else if (isOverZone(upEvent.clientX, upEvent.clientY)) {
+        giveBack(item, upEvent)
+      } else {
+        onMove(press.id, { x: clampUnit(press.x), y: clampUnit(press.y) })
+      }
+    })
+    const stopListening = endDragRef.current
+    endDragRef.current = () => {
+      clearInterval(scrollTimer)
+      stopListening()
+    }
   }
 
-  function handleKeyDown(item, event) {
-    if (turning) return
-    if (event.key !== 'Enter' && event.key !== ' ') return
-    event.preventDefault()
-    if (heldId !== item.id) onRaise?.(item.id)
-    setHeldId((held) => (held === item.id ? null : item.id))
-  }
-
-  function handleCompost(item) {
-    setHeldId(null)
+  function giveBack(item, event) {
+    if (item.kind === 'object') {
+      onSell(item.id)
+      return
+    }
+    if (!prefersReducedMotion()) {
+      setCrumble({
+        key: item.id,
+        x: event.clientX,
+        y: event.clientY - boxOf(item).height / 2,
+        colour: colourOf(item),
+      })
+    }
     onDecide(item.id, 'composted')
   }
 
-  function handleSell(item) {
-    setHeldId(null)
-    onSell(item.id)
+  // THE DIAL. The press is on the thing itself; the pointer then circles
+  // its centre from anywhere. The turn is by how far the pointer has gone
+  // ROUND, so a thing never jumps to meet it, and it is kept on release.
+  function startTurn(item, event) {
+    const rect = svgRef.current?.getBoundingClientRect()
+    if (!rect || rect.width === 0) return
+    const scale = rect.width / WIDTH
+    const box = boxOf(item)
+    // Measured afresh on every move, so scrolling mid-turn does no harm.
+    function centre() {
+      const now = svgRef.current.getBoundingClientRect()
+      return {
+        x: now.left + item.x * WIDTH * scale,
+        y: now.top + (item.y * HEIGHT - box.height / 2) * scale,
+      }
+    }
+    const start = { x: event.clientX, y: event.clientY }
+    const startAngle = item.angle ?? 0
+    let from = null
+    let angle = startAngle
+    let turned = false
+    function take(point) {
+      const middle = centre()
+      if (
+        Math.hypot(point.x - middle.x, point.y - middle.y) < DIAL_DEAD_ZONE_PX
+      )
+        return
+      if (!from) {
+        from = point
+        return
+      }
+      angle = dialAngle(startAngle, middle, from, point)
+      setTurning({ id: item.id, angle })
+    }
+    take(start)
+    function move(moveEvent) {
+      const to = { x: moveEvent.clientX, y: moveEvent.clientY }
+      if (!turned) {
+        if (Math.hypot(to.x - start.x, to.y - start.y) < DRAG_THRESHOLD_PX)
+          return
+        turned = true
+      }
+      take(to)
+    }
+    follow(move, (upEvent) => {
+      setTurning(null)
+      if (!upEvent) return
+      if (turned && normalizeAngle(angle) !== normalizeAngle(startAngle)) {
+        onTurn(item.id, angle)
+      } else {
+        onRaise?.(item.id)
+      }
+    })
+  }
+
+  // Enter / Space on a thing does what a tap does: brings it to the front.
+  function handleKeyDown(item, event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    onRaise?.(item.id)
   }
 
   // How much room an item takes: a flora asks the canon (its shape and
@@ -371,98 +487,68 @@ function AbodePage({
     return { width: OBJECT_SIZE, height: OBJECT_SIZE }
   }
 
-  // Enter rotate mode on the held item. It turns about the middle of its
-  // HELD-size figure, the size it is shown at while you turn it.
-  function handleRotate(item) {
+  // The light a thing gives off, for the soil to glow in and the specks to
+  // be made of.
+  function colourOf(item) {
+    if (item.kind !== 'object')
+      return floraColour(item.id, worldSeed, item.shape)
+    return curiosityColour(DRAWN_CURIOSITIES[item.objectKey])
+  }
+
+  // One thing's figure, standing with its foot at (cx, base). The scene and
+  // the figure in hand outside the frame draw it the same way.
+  function figure(item, cx, base, idPrefix) {
     const box = boxOf(item)
-    turnRef.current = {
-      id: item.id,
-      centre: {
-        x: item.x * WIDTH,
-        y: item.y * HEIGHT - (box.height * HELD_SCALE) / 2,
-      },
-      angle: item.angle ?? 0,
-      press: null,
+    const drawn = DRAWN_CURIOSITIES[item.objectKey]
+    if (item.kind !== 'object') {
+      return (
+        <Flora
+          completionId={item.id}
+          worldSeed={worldSeed}
+          shape={item.shape}
+          base={SCENE_BASE}
+          idPrefix={idPrefix}
+          className="abode-flora-art"
+          dark={party}
+          x={cx - box.width / 2}
+          y={base - box.height}
+        />
+      )
     }
-    setTurning({ id: item.id, angle: item.angle ?? 0 })
+    if (!drawn) {
+      return (
+        <ObjectGlyph
+          objectKey={item.objectKey}
+          worldSeed={worldSeed}
+          className="abode-flora-glyph"
+          x={cx - box.width / 2}
+          y={base - box.height}
+          width={box.width}
+          height={box.height}
+        />
+      )
+    }
+    return (
+      <>
+        {/* An invisible, finger-sized target behind it: the thinnest column
+          is 10px wide and would be nearly impossible to pick up
+          otherwise. */}
+        <rect
+          x={cx - Math.max(box.width, 44) / 2}
+          y={base - box.height}
+          width={Math.max(box.width, 44)}
+          height={box.height}
+          fill="transparent"
+        />
+        <Curiosity
+          objectKey={drawn}
+          base={SCENE_BASE}
+          x={cx - box.width / 2}
+          y={base - box.height}
+        />
+      </>
+    )
   }
-
-  function handleTurnSave(item) {
-    const angle = turnRef.current.angle
-    setTurning(null)
-    setHeldId(null) // saving ends the selection too
-
-    if (normalizeAngle(angle) !== normalizeAngle(item.angle ?? 0)) {
-      onTurn(item.id, angle)
-    }
-  }
-
-  function handleTurnCancel() {
-    setTurning(null)
-    setHeldId(null)
-  }
-
-  // THE DIAL. While a turn is under way the window listens: a press
-  // anywhere (except on a real control) starts a gesture from the item's
-  // CURRENT angle, and the pointer circling the item's centre turns it by
-  // the same amount — so a press never makes the item jump.
-  const turningId = turning?.id
-  useEffect(() => {
-    if (!turningId) return undefined
-    function centreOnScreen() {
-      const rect = svgRef.current?.getBoundingClientRect()
-      if (!rect || rect.width === 0) return null
-      const scale = rect.width / WIDTH
-      const { centre } = turnRef.current
-      return {
-        x: rect.left + centre.x * scale,
-        y: rect.top + centre.y * scale,
-      }
-    }
-    function down(event) {
-      if (event.button) return
-      if (event.target?.closest?.(DIAL_IGNORES)) return
-      const centre = centreOnScreen()
-      if (!centre) return
-      const from = { x: event.clientX, y: event.clientY }
-      if (Math.hypot(from.x - centre.x, from.y - centre.y) < DIAL_DEAD_ZONE_PX)
-        return
-      turnRef.current.press = {
-        from,
-        startAngle: turnRef.current.angle,
-      }
-    }
-    function move(event) {
-      const turn = turnRef.current
-      if (!turn?.press) return
-      const centre = centreOnScreen()
-      if (!centre) return
-      const to = { x: event.clientX, y: event.clientY }
-      if (Math.hypot(to.x - centre.x, to.y - centre.y) < DIAL_DEAD_ZONE_PX)
-        return
-      turn.angle = dialAngle(turn.press.startAngle, centre, turn.press.from, to)
-      setTurning({ id: turn.id, angle: turn.angle })
-    }
-    function up() {
-      if (turnRef.current) turnRef.current.press = null
-    }
-    // A drag across the page must turn the item, never select its text.
-    function noSelect(event) {
-      event.preventDefault()
-    }
-    window.addEventListener('pointerdown', down)
-    window.addEventListener('pointermove', move)
-    window.addEventListener('pointerup', up)
-    window.addEventListener('pointercancel', up)
-    window.addEventListener('selectstart', noSelect)
-    return () => {
-      window.removeEventListener('pointerdown', down)
-      window.removeEventListener('pointermove', move)
-      window.removeEventListener('pointerup', up)
-      window.removeEventListener('pointercancel', up)
-      window.removeEventListener('selectstart', noSelect)
-    }
-  }, [turningId])
 
   // The quiet / party toggle (spec §5b): greyed out — "not yet", never
   // "broken" — until at least one friend exists. Switching on rolls a
@@ -481,20 +567,17 @@ function AbodePage({
   }
 
   // Render order is the only z-index: the stored front-to-back order
-  // (game/abode.js's stackOrder), then the held item above the rest and
-  // the dragged one on top of everything.
-  const idle = stackOrder(items).filter(
-    (item) => (!drag || item.id !== drag.id) && item.id !== heldId,
-  )
-  const held = items.find(
-    (item) => item.id === heldId && (!drag || item.id !== drag.id),
-  )
+  // (game/abode.js's stackOrder), with the dragged one on top of everything.
   const dragged = drag ? items.find((item) => item.id === drag.id) : null
   const ordered = [
-    ...idle,
-    ...(held ? [held] : []),
+    ...stackOrder(items).filter((item) => item !== dragged),
     ...(dragged ? [dragged] : []),
   ]
+  const ghost = dragged && drag.outside ? dragged : null
+  const ghostBox = ghost ? boxOf(ghost) : null
+  const ghostSide = ghost
+    ? Math.hypot(ghostBox.width, ghostBox.height) + GHOST_MARGIN
+    : 0
 
   return (
     <section className="stub-page abode">
@@ -590,6 +673,38 @@ function AbodePage({
             </span>
           </div>
 
+          {/* THE ROTATE TOGGLE (T5.6): on, a drag turns a thing; off, a
+          drag moves it or gives it back. */}
+          <div className="abode-mode">
+            <span>
+              <svg
+                className={`abode-mode-icon${rotating ? ' active' : ''}`}
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                {/* turning: an arrow most of the way round */}
+                <path
+                  d="M19 12a7 7 0 1 1-2.5-5.4M17 2.5v4.500h-4.500"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <button
+              className="abode-mode-switch"
+              role="switch"
+              aria-checked={rotating}
+              aria-label={t('abode.rotate')}
+              title={t('abode.rotate')}
+              onClick={() => setRotating(!rotating)}
+            >
+              <span className="abode-mode-knob" />
+            </button>
+          </div>
+
           {/* THE FOUR SKIES (T5.4, Kimia's call 2026-08-21). Beside the
           quiet / party toggle, so the Abode's two choices sit together.
           Each swatch IS the sky it picks — a small live drawing of it,
@@ -652,7 +767,7 @@ function AbodePage({
                     className="pebble arrival-choice"
                     onClick={() => onDecide(find.completionId, 'left')}
                   >
-                    {t('arrivals.leave')}
+                    {t('abode.compost')}
                   </button>
                 </li>
               ))}
@@ -668,7 +783,7 @@ function AbodePage({
           inside one another is a maze, and the page already scrolls. */}
         <div className="world-canvas-window">
           <div
-            className={`abode-scene world-canvas${party ? ' party' : ''}${turning ? ' turning' : ''}`}
+            className={`abode-scene world-canvas${party ? ' party' : ''}${rotating ? ' rotating' : ''}`}
           >
             {/* The surfaces the drawn curiosities on the ground wear. */}
             <CuriosityDefs
@@ -688,9 +803,6 @@ function AbodePage({
               viewBox={CANVAS_VIEWBOX}
               role="group"
               aria-label={t('abode.ground')}
-              onPointerDown={() => {
-                if (!turning) setHeldId(null)
-              }}
             >
               {/* NO SOIL AND NO HORIZON LINE since T5.4 (Kimia's call,
               2026-08-21). The scene is one opaque nebula sky, edge to
@@ -701,199 +813,36 @@ function AbodePage({
               spots are laid out against — a new arrival still lands low
               in the scene instead of adrift in the middle of it. */}
               {ordered.map((item) => {
-                const isObject = item.kind === 'object'
-                const name = isObject
-                  ? t('abode.curiosity')
-                  : t('abode.floraFind')
-                const isHeld = item.id === heldId
-                const isTurning = turning?.id === item.id
                 const place = placeOf(item)
                 const cx = place.x * WIDTH
                 const base = place.y * HEIGHT
-                const box = boxOf(item)
-                // Held, the whole figure grows a touch about its own foot, so
-                // it stays planted where you left it and its canon size is
-                // never re-typed as a second number.
-                const grow = isHeld
-                  ? `translate(${cx} ${base}) scale(${HELD_SCALE}) translate(${-cx} ${-base})`
-                  : ''
-                const drawnHeight = box.height * (isHeld ? HELD_SCALE : 1)
-                const drawnWidth = box.width * (isHeld ? HELD_SCALE : 1)
-                // Turned (T5.5): the figure, at the size it is drawn, turns
-                // about its own middle. While the dial is live that is the
-                // angle on show, not the saved one. Outermost in the list, so
-                // it turns the already-grown figure.
-                const angle = isTurning ? turning.angle : (item.angle ?? 0)
-                const middle = base - drawnHeight / 2
-                const turn = angle ? `rotate(${angle} ${cx} ${middle})` : ''
-                const hold = `${turn} ${grow}`.trim() || undefined
-                // The words sit above the figure's TURNED outline, upright.
-                const radians = (angle * Math.PI) / 180
-                const halfTall =
-                  (drawnHeight * Math.abs(Math.cos(radians)) +
-                    drawnWidth * Math.abs(Math.sin(radians))) /
-                  2
-                // The held item's name and its quiet way back stack above it,
-                // clamped so they stay readable at the scene's edges.
-                const textX = Math.min(
-                  WIDTH - LABEL_EDGE_INSET,
-                  Math.max(LABEL_EDGE_INSET, cx),
-                )
-                // Room for two lines under the name — compost / sell, then
-                // rotate — so the lowest word clears the figure.
-                const nameY = Math.max(
-                  LABEL_CEILING,
-                  middle - halfTall - LABEL_LIFT - LABEL_LINE_GAP,
-                )
-                // The placeholder curiosity wears its glow as a CSS halo;
-                // a real flora's aura is inside its own drawing (§3), so the
-                // two take different classes.
-                const glyphClass = isHeld
-                  ? 'abode-flora-glyph held'
-                  : 'abode-flora-glyph'
-                const floraClass = isHeld
-                  ? 'abode-flora-art held'
-                  : 'abode-flora-art'
+                // Turned: the figure turns about its own middle. While the
+                // dial is live that is the angle on show.
+                const angle =
+                  turning?.id === item.id ? turning.angle : (item.angle ?? 0)
+                const middle = base - boxOf(item).height / 2
                 return (
                   <g
                     key={item.id}
-                    className={`abode-flora${isTurning ? ' turned' : ''}`}
+                    className={`abode-flora${ghost === item ? ' away' : ''}`}
                   >
                     <g
                       role="button"
                       tabIndex={0}
-                      aria-label={name}
-                      aria-pressed={isHeld}
+                      aria-label={
+                        item.kind === 'object'
+                          ? t('abode.curiosity')
+                          : t('abode.floraFind')
+                      }
                       className="abode-flora-hold"
-                      transform={hold}
+                      transform={
+                        angle ? `rotate(${angle} ${cx} ${middle})` : undefined
+                      }
                       onPointerDown={(event) => handlePointerDown(item, event)}
                       onKeyDown={(event) => handleKeyDown(item, event)}
                     >
-                      {isObject && DRAWN_CURIOSITIES[item.objectKey] ? (
-                        <>
-                          {/* An invisible, finger-sized target behind it: the
-                          thinnest column is 10px wide and would be nearly
-                          impossible to pick up otherwise. */}
-                          <rect
-                            x={cx - Math.max(box.width, 44) / 2}
-                            y={base - box.height}
-                            width={Math.max(box.width, 44)}
-                            height={box.height}
-                            fill="transparent"
-                          />
-                          <Curiosity
-                            objectKey={DRAWN_CURIOSITIES[item.objectKey]}
-                            base={SCENE_BASE}
-                            x={cx - box.width / 2}
-                            y={base - box.height}
-                          />
-                        </>
-                      ) : isObject ? (
-                        <ObjectGlyph
-                          objectKey={item.objectKey}
-                          worldSeed={worldSeed}
-                          className={glyphClass}
-                          x={cx - box.width / 2}
-                          y={base - box.height}
-                          width={box.width}
-                          height={box.height}
-                        />
-                      ) : (
-                        <Flora
-                          completionId={item.id}
-                          worldSeed={worldSeed}
-                          shape={item.shape}
-                          base={SCENE_BASE}
-                          idPrefix={`${item.id}-`}
-                          className={floraClass}
-                          dark={party}
-                          x={cx - box.width / 2}
-                          y={base - box.height}
-                        />
-                      )}
+                      {figure(item, cx, base, `${item.id}-`)}
                     </g>
-                    {isHeld && (
-                      <>
-                        <text className="abode-flora-name" x={textX} y={nameY}>
-                          {name}
-                        </text>
-                        {isTurning ? (
-                          <>
-                            <text
-                              className="abode-compost abode-turn-save"
-                              role="button"
-                              tabIndex={0}
-                              aria-label={t('abode.turnSave')}
-                              x={textX - TURN_WORDS_GAP}
-                              y={nameY + LABEL_LINE_GAP}
-                              onPointerDown={(event) => event.stopPropagation()}
-                              onClick={() => handleTurnSave(item)}
-                              onKeyDown={(event) =>
-                                activateOnKey(event, () => handleTurnSave(item))
-                              }
-                            >
-                              {t('abode.turnSave')}
-                            </text>
-                            <text
-                              className="abode-compost abode-turn-cancel"
-                              role="button"
-                              tabIndex={0}
-                              aria-label={t('abode.turnCancel')}
-                              x={textX + TURN_WORDS_GAP}
-                              y={nameY + LABEL_LINE_GAP}
-                              onPointerDown={(event) => event.stopPropagation()}
-                              onClick={handleTurnCancel}
-                              onKeyDown={(event) =>
-                                activateOnKey(event, handleTurnCancel)
-                              }
-                            >
-                              {t('abode.turnCancel')}
-                            </text>
-                          </>
-                        ) : (
-                          <>
-                            <text
-                              className="abode-compost"
-                              role="button"
-                              tabIndex={0}
-                              aria-label={
-                                isObject ? t('abode.sell') : t('abode.compost')
-                              }
-                              x={textX}
-                              y={nameY + LABEL_LINE_GAP}
-                              onPointerDown={(event) => event.stopPropagation()}
-                              onClick={() => {
-                                if (isObject) handleSell(item)
-                                else handleCompost(item)
-                              }}
-                              onKeyDown={(event) =>
-                                activateOnKey(event, () => {
-                                  if (isObject) handleSell(item)
-                                  else handleCompost(item)
-                                })
-                              }
-                            >
-                              {isObject ? t('abode.sell') : t('abode.compost')}
-                            </text>
-                            <text
-                              className="abode-compost"
-                              role="button"
-                              tabIndex={0}
-                              aria-label={t('abode.rotate')}
-                              x={textX}
-                              y={nameY + 2 * LABEL_LINE_GAP}
-                              onPointerDown={(event) => event.stopPropagation()}
-                              onClick={() => handleRotate(item)}
-                              onKeyDown={(event) =>
-                                activateOnKey(event, () => handleRotate(item))
-                              }
-                            >
-                              {t('abode.rotate')}
-                            </text>
-                          </>
-                        )}
-                      </>
-                    )}
                   </g>
                 )
               })}
@@ -931,6 +880,41 @@ function AbodePage({
             )}
           </div>
         </div>
+
+        {/* THE SOIL (T5.6): below the frame, seen only while dragging. */}
+        <DropZone
+          zoneRef={zoneRef}
+          shown={!!dragged || !!crumble}
+          over={!!drag?.over}
+          pulsing={!!crumble}
+          colour={dragged ? colourOf(dragged) : crumble?.colour}
+          label={
+            dragged
+              ? t(dragged.kind === 'object' ? 'abode.sell' : 'abode.compost')
+              : ''
+          }
+        />
+        {ghost && (
+          <DragGhost
+            x={drag.clientX}
+            y={drag.clientY + (ghostSide - ghostBox.height) / 2}
+            width={ghostSide}
+            height={ghostSide}
+            shrunk={drag.over}
+          >
+            <g
+              transform={`rotate(${ghost.angle ?? 0} ${ghostSide / 2} ${ghostSide / 2})`}
+            >
+              {figure(
+                ghost,
+                ghostSide / 2,
+                (ghostSide + ghostBox.height) / 2,
+                'ghost-',
+              )}
+            </g>
+          </DragGhost>
+        )}
+        {crumble && <Crumble {...crumble} key={crumble.key} />}
 
         <button className="pebble" onClick={onBack}>
           ← <span>{t('nav.backToHabits')}</span>

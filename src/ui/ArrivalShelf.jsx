@@ -15,7 +15,8 @@
 // sits on top, pushing earlier arrivals down.
 //
 // Since T3.3, a held FLORA find also offers its decision: gather (it
-// goes home to the Abode) or leave it (it stays where it grows). No
+// goes home to the Abode) or compost (it goes back to the world — stored
+// as 'left', the word this choice wore until 2026-12-12). No
 // pressure either way — an arrival that fades undecided simply waits
 // on the Abode page (Kimia's decision 2026-07-19).
 //
@@ -198,9 +199,13 @@ function ShelfItem({
           </button>
           <button
             className="pebble arrival-choice"
-            onClick={() => onDecide(arrival.completionId, 'left')}
+            onClick={() => {
+              // Composted, so it goes: it leaves the shelf at once.
+              onDecide(arrival.completionId, 'left')
+              onExpire(arrival.id)
+            }}
           >
-            {t('arrivals.leave')}
+            {t('abode.compost')}
           </button>
         </>
       )}
@@ -220,7 +225,7 @@ function ShelfItem({
           </button>
         </>
       )}
-      {held && arrival.key === 'flora' && arrival.status !== 'pending' && (
+      {held && arrival.key === 'flora' && arrival.status === 'gathered' && (
         <span className="arrival-caption habit-meta">· {arrival.status}</span>
       )}
     </div>

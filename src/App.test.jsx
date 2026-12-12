@@ -2390,6 +2390,22 @@ describe('read now / read later + the spread popup (T3.5)', () => {
   })
 })
 
+// Give something on the Abode back: drag it to the soil below the frame.
+// jsdom lays nothing out, so the soil is given a place first.
+function dropOnSoil(thing) {
+  document.querySelector('.abode-giveback').getBoundingClientRect = () => ({
+    left: 0,
+    top: 700,
+    right: 500,
+    bottom: 800,
+    width: 500,
+    height: 100,
+  })
+  fireEvent.pointerDown(thing, { clientX: 100, clientY: 100 })
+  fireEvent.pointerMove(window, { clientX: 100, clientY: 750 })
+  fireEvent.pointerUp(window, { clientX: 100, clientY: 750 })
+}
+
 describe('gather / decline / compost (T3.3)', () => {
   const stored = () => JSON.parse(localStorage.getItem('habitat-data'))
   const decisions = () => Object.values(stored().floraDecisions)
@@ -2404,7 +2420,7 @@ describe('gather / decline / compost (T3.3)', () => {
   const shelf = () => within(screen.getByRole('region', { name: 'arrivals' }))
   const abode = () => within(screen.getByText('your abode').closest('section'))
 
-  it('a held flora offers gather / leave it; gathering stands it on the Abode ground', () => {
+  it('a held flora offers gather / compost; gathering stands it on the Abode ground', () => {
     seedWorld(findSeed('2026-07-16', 'flora'))
     render(<App />)
     dropOneFlora()
@@ -2435,7 +2451,7 @@ describe('gather / decline / compost (T3.3)', () => {
 
     // Leave it: back in the world — off the page, out of the Abode.
     // The ground stays bare, with no prose about it.
-    fireEvent.click(waiting.getByRole('button', { name: 'leave it' }))
+    fireEvent.click(waiting.getByRole('button', { name: 'compost' }))
     expect(screen.queryByRole('list', { name: 'waiting to decide' })).toBeNull()
     expect(abode().queryByRole('button', { name: 'a flora find' })).toBeNull()
     expect(decisions()).toEqual(['left'])
@@ -2451,11 +2467,8 @@ describe('gather / decline / compost (T3.3)', () => {
     fireEvent.click(shelf().getByRole('button'))
     fireEvent.click(shelf().getByRole('button', { name: 'gather' }))
     fireEvent.click(screen.getByRole('button', { name: 'your abode' }))
-    // On the ground (T4.3), compost hides behind the quiet hold: click
-    // the flora to hold it, then its compost button.
-    fireEvent.pointerDown(abode().getByRole('button', { name: 'a flora find' }))
-    fireEvent.pointerUp(window)
-    fireEvent.click(abode().getByRole('button', { name: 'compost' }))
+    // On the ground, composting is a drag to the soil below the frame.
+    dropOnSoil(abode().getByRole('button', { name: 'a flora find' }))
 
     // Gone from the Abode, recorded as composted — and no fungi from
     // it, ever (spec §5: composting yields nothing).
@@ -2545,11 +2558,8 @@ describe('the Abode ground (T4.3)', () => {
     render(<App />)
     gatherOneFlora()
 
-    // Hold the flora and compost it (no drag: the place was never
-    // stored, and composting must leave none behind either way).
-    fireEvent.pointerDown(abode().getByRole('button', { name: 'a flora find' }))
-    fireEvent.pointerUp(window)
-    fireEvent.click(abode().getByRole('button', { name: 'compost' }))
+    // Compost it straight away (composting must leave no place behind).
+    dropOnSoil(abode().getByRole('button', { name: 'a flora find' }))
     expect(stored().abodeLayout).toEqual({})
     expect(abode().queryByRole('button', { name: 'a flora find' })).toBeNull()
   })
@@ -2628,9 +2638,7 @@ describe('the Market (T4.3b)', () => {
     // Home and into the abode: the curiosity stands on the ground.
     fireEvent.click(screen.getByRole('button', { name: 'HABITAT' }))
     fireEvent.click(screen.getByRole('button', { name: 'your abode' }))
-    fireEvent.pointerDown(abode().getByRole('button', { name: 'a curiosity' }))
-    fireEvent.pointerUp(window)
-    fireEvent.click(abode().getByRole('button', { name: 'sell' }))
+    dropOnSoil(abode().getByRole('button', { name: 'a curiosity' }))
 
     // Refunded in full — a round trip is always fungus-neutral — and
     // the refund arrives with the same feedback a fungus drop shows.

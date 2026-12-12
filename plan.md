@@ -411,10 +411,12 @@ tracker. Everything after this is delight, informed by real use.
 - [ ] **T5.6 Giving things back, and the rotate toggle** _(designed with
       Kimia 2026-12-12; spec §5b, design-notes §13e)_ — one visible change
       at a time:
-      - [ ] Rotate toggle; selecting and the held words go.
-      - [ ] Drag below the frame to compost, with the first-time warning.
-      - [ ] Sell the same way.
-      - [ ] New flora: gather or compost.
+      - [x] Rotate toggle; selecting and the held words go.
+      - [x] Drag below the frame to compost.
+      - [x] Sell the same way.
+      - [x] New flora: gather or compost.
+      - [ ] First-time explanations, for compost, sell and donate (split
+            off 2026-12-12; Kimia writes the words).
       - [ ] Donate books below the bookshelf.
 
 - [ ] **T5.7 The bookshelf rework** _(Kimia's brief, 2026-12-12; details

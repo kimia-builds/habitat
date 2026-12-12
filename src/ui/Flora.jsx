@@ -54,6 +54,12 @@ export function floraBox(completionId, worldSeed, shape, base) {
   }
 }
 
+// This find's own colour — for anything that needs its light without
+// drawing it (the soil it is dragged onto, the specks it crumbles into).
+export function floraColour(completionId, worldSeed, shape) {
+  return floraIdentity(completionId, worldSeed, shape).fill.hex
+}
+
 /**
  * `completionId` the completion that dropped this find — which flora it is
  * `worldSeed`    this save's seed; the two together deal size and fill

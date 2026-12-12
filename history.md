@@ -22,6 +22,8 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   filterable by symbols (temporary, resets each visit).
 - 2026-12-12: **The Guest Book is as wide as the Abode** (Kimia; the frame
   was too small and the words under each heading crowded to the left).
+- 2026-12-12: **Giving-back built without the first-time explanations**
+  (Kimia: they are a different task).
 - 2026-12-12: **Giving things back is a drag, below the frame** (Kimia,
   after playing a sketch; designed, not built). Flora are abundant and worth
   little, so select, deselect and the words under a held item go. Drag to
@@ -8129,3 +8131,19 @@ colours), 96 when all sixteen shapes drop. Mother trees untouched.
 halo); the Abode passes it while party mode is on and marks the scene
 `party`, which greys and dims the sky layer in `index.css`. Curiosities
 and the flora waiting on the doorstep are untouched.
+
+## T5.6 build notes — rotate toggle, compost and sell (2026-12-12)
+
+Built: the rotate switch above the Abode; no selecting and no words under
+items; the soil below the frame with compost / sell; the figure in hand
+drawn over the page once it leaves the frame (ui/GivingBack.jsx); specks
+and patch pulse; gather / compost on a new flora (still stored as 'left').
+Removed with them: the arrivals.leave, abode.turnSave and abode.turnCancel
+copy slots and the --turn-dim token.
+
+Two things the spec did not say, chosen while building: the page walks
+down when a drag nears the window's bottom edge (a hand holding something
+cannot also scroll), and a press the browser cancels changes nothing.
+Composting or selling is now by dragging only; there is no keyboard route.
+
+Not built: the first-time explanations and donating books.

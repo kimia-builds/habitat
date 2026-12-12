@@ -424,11 +424,6 @@ const DECK = {
     en: 'gather',
     fa: 'جمع کردن',
   },
-  'arrivals.leave': {
-    note: 'Button to leave a drop behind.',
-    en: 'leave it',
-    fa: 'رهایش کن',
-  },
   'arrivals.readNow': {
     note: 'Button to open an arrived book and read it now.',
     en: 'read now',
@@ -489,33 +484,19 @@ const DECK = {
     fa: 'یک شگفتی',
   },
   'abode.sell': {
-    note: 'Quiet word under a held item: sell it.',
+    note: 'The soil below the Abode while a curiosity is dragged: sell it.',
     en: 'sell',
     fa: 'بفروش',
   },
   'abode.compost': {
-    note: 'Quiet word under a held item: compost it.',
+    note: 'Compost a flora: the soil below the Abode, and the choice beside gather.',
     en: 'compost',
     fa: 'بازیافت',
   },
   'abode.rotate': {
-    note: 'Quiet word under a held item: turn it.',
+    note: 'The toggle above the Abode: drag to turn things.',
     en: 'rotate',
     fa: 'چرخاندن',
-  },
-  'abode.turnSave': {
-    note:
-      "Replaces the held item's words while it is being turned: keep the " +
-      'turn.',
-    en: 'save',
-    fa: 'ذخیره',
-  },
-  'abode.turnCancel': {
-    note:
-      "Replaces the held item's words while it is being turned: undo the " +
-      'turn.',
-    en: 'cancel',
-    fa: 'لغو',
   },
   'abode.sky': {
     note: 'Name of the sky control in the Abode.',

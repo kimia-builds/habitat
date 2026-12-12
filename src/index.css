@@ -818,15 +818,13 @@ body {
   filter: drop-shadow(0 0 var(--glow-faint) currentColor);
 }
 
-.abode-flora-glyph.held,
 .abode-flora-hold:focus-visible .abode-flora-glyph {
   filter: drop-shadow(0 0 var(--glow-lifted) currentColor);
 }
 
 /* EVERY FLORA GLOWS AT THE LIFTED LEVEL, ALWAYS (Kimia, 2026-10-08, T5.3k):
    the level a held plant used to brighten to is now where every one rests,
-   on every screen that draws one. Holding a flora still magnifies it and no
-   longer brightens it. Flora.jsx puts the plant's own colour on the element
+   on every screen that draws one. Flora.jsx puts the plant's own colour on the element
    as currentColor, so the light is the plant's own (design-bible §3). The
    reveal below keeps its brighter POP, which comes later in this file. */
 .flora {
@@ -837,57 +835,101 @@ body {
   filter: none;
 }
 
-/* The held item's words. These used to be 7px and 6px in a 240-unit
-   drawing that rendered about 2.4x larger than it was written, so what
-   reached the screen was ~17px and ~14px. Since T5.4 the scene is 1:1
-   with pixels, so the numbers say out loud what they always drew. */
-.abode-flora-name {
-  fill: var(--text);
-  font-size: 17px;
-  text-anchor: middle;
+/* ROTATE (T5.6): while the toggle is on, a drag turns. Touch screens must
+   not scroll the page out from under a drag or a turn. */
+.abode-flora-hold {
+  touch-action: none;
 }
 
-/* The held flora's quiet compost button — small and low-key, never an
-   alarm: composting returns it to the world, nothing is ever lost. */
-.abode-compost {
-  cursor: pointer;
-  outline: none;
-  fill: var(--text-quiet);
+.abode-scene.rotating .abode-flora-hold {
+  cursor: alias;
+}
+
+/* GIVING THINGS BACK (T5.6): a soft patch of soil below the frame. It keeps
+   its room whether or not it is seen, so the page can always be scrolled to
+   it, and it never moves to meet the pointer. */
+.abode-giveback {
+  --giveback-colour: var(--expedition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: min(100%, 26rem);
+  min-height: 6rem;
+  margin-top: var(--space-7);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--soil),
+    var(--soil-edge) 70%,
+    transparent
+  );
+  color: var(--text);
   font-size: 14px;
-  text-anchor: middle;
-  text-decoration: underline;
+  visibility: hidden;
 }
 
-.abode-compost:hover,
-.abode-compost:focus-visible {
-  fill: var(--text);
+.abode-giveback.shown {
+  visibility: visible;
 }
 
-/* ROTATE MODE (T5.5). The held item keeps its magnified look and glow;
-   everything else — the sky, every other flora and curiosity, any visiting
-   friends — drops back to --turn-dim. The whole screen is the dial, so the
-   scene shows the grab cursor wherever the pointer is. */
-.abode-scene.turning {
-  cursor: grabbing;
+.abode-giveback.over {
+  box-shadow: 0 0 var(--glow-lifted) var(--giveback-colour);
 }
 
-.abode-scene.turning .abode-sky-layer,
-.abode-scene.turning .abode-flora:not(.turned),
-.abode-scene.turning .abode-party-layer {
-  opacity: var(--turn-dim);
+.abode-giveback.pulsing {
+  animation: giveback-pulse 0.7s ease-out;
 }
 
-/* "save" and "cancel" share one line, each leaning away from the middle. */
-.abode-turn-save {
-  text-anchor: end;
+@keyframes giveback-pulse {
+  40% {
+    box-shadow: 0 0 var(--glow-lifted) var(--giveback-colour);
+    transform: scale(1.08);
+  }
 }
 
-.abode-turn-cancel {
-  text-anchor: start;
+/* The thing in hand once it is outside the frame: rides on the pointer,
+   above everything, and never catches a press itself. */
+.abode-scene .abode-flora.away {
+  visibility: hidden;
 }
 
-.abode-scene.turning .abode-flora-hold {
-  cursor: grabbing;
+.abode-ghost {
+  position: fixed;
+  z-index: 50;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 70%;
+  transition: transform 0.15s ease;
+}
+
+.abode-ghost.shrunk {
+  transform: scale(0.8);
+}
+
+.abode-crumble {
+  /* Each scatter sets its own; these are only the fallbacks. */
+  --crumble-ms: 900ms;
+  --drift-x: 0px;
+  --drift-y: -80px;
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.abode-crumble span {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 var(--glow-faint) currentColor;
+  animation: compost-speck var(--crumble-ms) ease-out both;
+}
+
+@keyframes compost-speck {
+  to {
+    transform: translate(var(--drift-x), var(--drift-y)) scale(0.3);
+    opacity: 0;
+  }
 }
 
 /* T4.4: the quiet / party toggle — a switch with an icon on either

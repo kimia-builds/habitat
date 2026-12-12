@@ -338,6 +338,11 @@ export const FLORA_LOCAL_SHARE = 0.6
 // they wait to be dismissed.
 export const ARRIVAL_LINGER_MS = 6000
 
+// Composting (T5.6): how long a flora takes to crumble into the soil, and
+// into how many specks. Momentary, and nothing waits on it.
+export const COMPOST_CRUMBLE_MS = 900
+export const COMPOST_SPECKS = 30
+
 // DIFFICULTY nudges the odds of the CHANCE-BASED drops — reading and
 // fungi (Kimia's decision 2026-07-19 — this is the future use that
 // difficulty was kept for on 2026-07-15). Flora finds are

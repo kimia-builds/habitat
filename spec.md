@@ -242,8 +242,8 @@ opening its own growing world:
   nothing is ever truly lost, so there's no pressure to hoard.
   **Composting yields nothing** (no fungi) — flora are discoveries, not
   money.
-  _(To build, decided 2026-12-12: "leave it" becomes **compost**, and
-  composting is a drag — §5b, "Giving things back".)_
+  A new find offers **gather** or **compost**; composting one already at
+  home is a drag (§5b, "Giving things back").
 - Gathered flora live in the **Abode**, arrangeable like everything
   else there.
 - **Each region's native flora and its mother tree (2026-10-09,
@@ -604,41 +604,37 @@ region discovery expands what the Market can offer.
   chooser beside the quiet / party toggle, and the choice is remembered
   with the save (storage v12) so it travels in backups. Gathered
   flora and (since T4.3b) purchased objects are freely draggable anywhere
-  on the scene, each place remembered; a click holds an item, showing
-  its name and its quiet ways back — compost for a flora, sell for an
-  object — and a third word beneath, **rotate** (2026-10-08, T5.5):
-  pressing it keeps the item at its held size and glow, dims everything
-  else, and lets her press-and-drag anywhere to turn it like a dial
-  about its own centre; **save** keeps the angle, **cancel** drops it.
-  Each item's angle is remembered with its place; saving or cancelling a
-  turn also lets the item go. A gathered flora or bought object arrives
-  in the middle of the scene, in front; selecting any item (tap or drag)
-  brings it to the front, so the last one selected is furthest forward
-  (2026-11-01). Flora waiting to be decided
-  (gather / leave it) sit in a plain list above the ground. Bare ground
+  on the scene, each place remembered. **Nothing is selected** (T5.6,
+  2026-12-12): a drag moves a thing, or gives it back (below). A gathered
+  flora or bought object arrives in the middle of the scene, in front;
+  touching any item (tap, drag or turn) brings it to the front, so the
+  last one touched is furthest forward (2026-11-01). Flora waiting to be
+  decided (gather / compost) sit in a plain list above the ground. Bare ground
   when empty — no prose, no dates. Titled **your abode**. Carries the
   **quiet / party mode toggle** (below).
-- **Giving things back [TO-BUILD — decided 2026-12-12, plan T5.6].**
-  Replaces holding an item and pressing a word under it.
-  - **No selecting.** In the Abode, dragging moves a thing.
-  - **Rotate is a toggle above the Abode.** While on, dragging turns a
-    thing like a dial and nothing can be moved or given back. There is no
-    save or cancel; a turn keeps itself.
+- **Giving things back (built 2026-12-12, T5.6).**
+  - **Rotate is a toggle above the Abode.** While on, dragging a thing
+    turns it like a dial about its own centre, and nothing can be moved or
+    given back. There is no save or cancel; a turn keeps itself.
   - **One space below the frame,** shown only while something is being
-    dragged. It reads **compost** for a flora, **sell** for a curiosity
-    and, below the bookshelf, **donate** for a book. It is meant to be out
-    past the frame, even off screen: the page always has room to scroll to
-    it, and it never floats up to meet the pointer.
+    dragged. It reads **compost** for a flora and **sell** for a curiosity.
+    It is meant to be out past the frame, even off screen: the page always
+    has room to scroll to it, and it never floats up to meet the pointer.
+    A drag that reaches the bottom of the window walks the page down.
+    Letting go anywhere else outside the frame only moves the thing, to
+    the frame's edge.
   - **No undo.**
-  - **First time only, for each of the three:** a plain explanation appears
-    before the item goes, with the choice to go ahead or keep it. A sold
+  - **A new flora** offers **gather** or **compost** as pressed choices.
+    One left undecided still waits in the Abode.
+  - Composting yields nothing; selling returns fungi.
+  - **[TO-BUILD] First time only** (compost, sell, donate): a plain
+    explanation appears before the item goes, with the choice to go ahead
+    or keep it; the compost choice on a new flora counts too. A sold
     curiosity can be bought back at the same price when it returns to the
     Market, so its explanation must not say it is gone for ever. The words
     are Kimia's (blank slots until she writes them).
-  - **A new flora** offers **gather** or **compost** as pressed choices;
-    that compost counts as the first time too. One left undecided still
-    waits in the Abode.
-  - Composting and donating yield nothing; selling returns fungi as now.
+  - **[TO-BUILD] Donating books** below the bookshelf, which reads
+    **donate** and yields nothing.
 - **Guest Book** (via the rail's _community_): friends made so far.
   Titled **local community**.
 - **Field notes:** the weekly view (T2.3) — browsable weeks in the

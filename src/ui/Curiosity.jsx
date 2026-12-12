@@ -362,6 +362,16 @@ export function curiosityCanonKey(key) {
   return RECIPES[key]?.canon ?? key
 }
 
+// The colour this object gives off (the Abode's soil glows in it). Nothing
+// for a slot with no drawing yet: the caller keeps its own default.
+export function curiosityColour(key) {
+  const recipe = RECIPES[key]
+  if (!recipe) return undefined
+  return recipe.charm
+    ? SYMBOL_COLORS[recipe.charm]
+    : SURFACES[recipe.surface].colour
+}
+
 /**
  * The <defs> a page needs before it can draw these — one filter per surface any
  * of the objects on it actually uses. Screens mount this rather than importing

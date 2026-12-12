@@ -605,8 +605,8 @@ function AppBody({ data, setData }) {
     else setArrivals(append)
   }
 
-  // One decision about one flora find (T3.3): gather, leave, or (from
-  // the Abode) compost. The game module enforces what may follow what.
+  // One decision about one flora find (T3.3): gather or compost. ('left'
+  // is compost before it came home; 'composted' is after.) The game module enforces what may follow what.
   // A flora gathered lands in the middle of the Abode, in front (Kimia's
   // call 2026-11-01); Kimia moves it from there.
   function handleFloraDecision(completionId, decision) {
@@ -659,19 +659,26 @@ function AppBody({ data, setData }) {
     })
   }
 
-  // Turning something on the ground (T5.5): the angle Kimia saved,
-  // kept with the item's place. Flora and objects alike — the game
-  // module finds either by id and refuses anything not standing there.
+  // Turning something on the ground: the angle is kept with the item's
+  // place, and the thing turned comes to the front like any other touched.
+  // The game module refuses anything not standing there.
   function handleItemTurn(itemId, degrees) {
+    const turned = turnItem(
+      data.abodeLayout,
+      data.completions,
+      data.floraDecisions,
+      data.purchases,
+      itemId,
+      degrees,
+    )
     save({
       ...data,
-      abodeLayout: turnItem(
-        data.abodeLayout,
-        data.completions,
+      abodeLayout: bringToFront(
+        turned,
+        played,
         data.floraDecisions,
         data.purchases,
         itemId,
-        degrees,
       ),
     })
   }
@@ -1858,7 +1865,7 @@ function AppBody({ data, setData }) {
           ...a,
           awaitingReveal: (a.first || a.reveal) && !seenRevealIds.has(a.id),
           // A flora arrival knows its decision state, so the shelf can
-          // offer gather / leave it exactly while it's still pending.
+          // offer gather / compost exactly while it's still pending.
           status:
             a.key === 'flora'
               ? floraStatus(data.floraDecisions, a.completionId)
@@ -1964,7 +1971,7 @@ function AppBody({ data, setData }) {
 
   // The Abode (T4.3): open ground under sky, gathered flora and (since
   // T4.3b) owned market objects draggable anywhere on it, their places
-  // remembered; each compostable or sellable from its quiet held state.
+  // remembered; dragged below the frame to compost or sell.
   // Flora still waiting to be decided keep their plain list above the
   // ground. Reached from the rail (T4.5). Since T4.4 the page also
   // carries the quiet / party toggle — friends come visiting among the

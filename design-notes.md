@@ -364,7 +364,7 @@ opens the door (spec §5, T4.4).
 
 **Drop-choice symmetry (2026-07-19, plan T3.5).** The two drops with
 _intrinsic_ value offer the same held-arrival choice: flora —
-**gather / leave it** (T3.3); reading material — **read now / read
+**gather / compost** (T3.3); reading material — **read now / read
 later**, where read now opens the publication's double-page spread
 and read later simply lets the arrival go (the piece is in the
 Bookcase either way, re-readable anytime, tracked nowhere). Fungi
@@ -1163,7 +1163,7 @@ is one number in `src/tokens.css`.
 | Foot of the home screen | export backup, import backup, start a new game, view historical data |
 | The new-game pop-up | total refresh, keep habit data, not now, yes, no take me back |
 | The lens line (T6.23e) | the padlock — the one control there that acts on the world, and the only wordless pebble |
-| A held drop, and the abode's waiting-to-decide list | gather, leave it, read now, read later |
+| A held drop, and the abode's waiting-to-decide list | gather, compost, read now, read later |
 | Field notes | ‹ earlier, later › |
 | Market | buy |
 | Check-in | done, `…` (the fold — 2026-08-14) |
@@ -2031,44 +2031,26 @@ be a postage stamp in portrait. Nothing may invent a phone size in the
 meantime; `worldCanvas.js` holds none, and its test says so.
 
 
-**Turning things (decided and built 2026-10-08, T5.5).** A held
-item shows its name, then **compost** (flora) or **sell** (curiosity),
-then a third word, **rotate**, all in the same quiet underlined style.
-Pressing rotate is a mode, not a menu: the item stays at its slightly
-enlarged, brighter held look; **everything else on the canvas dims**; and
-the rest of the screen becomes the control — she presses and drags
-anywhere and the item turns about its own centre, following the pointer's
-angle around it like a dial (it starts from where it already is, so it
-never jumps). The held item's words become **save** and a quiet
-**cancel**; either one also lets the item go (2026-11-01), so a single
-click returns to neutral. Nothing about the turn is stored until save. Flat rotation in
-the plane of the screen only — no tilting. Friends are not turnable.
+**Turning things (T5.5, reshaped by T5.6, 2026-12-12).** A switch above
+the Abode, beside the party switch, with a turning-arrow mark. While it is
+on, press a flora or curiosity and drag: it turns about its own centre,
+following the pointer's angle around it like a dial (from where it already
+is, so it never jumps), and keeps the angle on release. A press within 6px
+of the centre waits until the pointer is outside it. Flat rotation in the
+plane of the screen only. Friends are not turnable.
 
-The words stack name, then compost / sell, then rotate — a held item's
-whole stack sits one line higher than it did before rotate existed, so the
-lowest word clears the figure — and stay upright above the item's TURNED
-outline. While turning, the name stays where it was and save / cancel
-share the compost / sell line, leaning away from the middle. Everything
-else — the sky, the other flora and curiosities, any visiting friends —
-drops to `--turn-dim` (0.3, a first proposal for Kimia's eye). A press
-within 6px of the item's centre is ignored (no direction to follow), as is
-a press on a real control (rail, pebbles, sky swatches, party switch), so
-those keep working while the rest of the screen is the dial. The item turns
-about the middle of its held-size figure.
-
-**Giving things back (decided 2026-12-12, to build — replaces the held
-words and the turning mode above; rules in spec §5b).** A flora is common
-and worth little, so it gets two things: move it, or give it back.
+**Giving things back (decided and built 2026-12-12; rules in spec §5b).**
+A flora is common and worth little, so it gets two things: move it, or
+give it back.
 
 - The space below the frame is a soft patch of soil, there only while
   dragging. Over it, the patch glows in the item's colour and the item
   shrinks a little.
-- On release a flora crumbles into about thirty specks of its own colour,
-  which drift up and away; the patch pulses once. Reduced motion: it simply
-  goes. How selling and donating look on release is judged when built (a
-  sale still brings its fungi).
-- **Rotate toggle** above the Abode; while on, drag around a thing to turn
-  it.
+- Outside the frame the thing rides on the pointer.
+- On release a flora crumbles into thirty specks of its own colour, which
+  drift up and away; the patch pulses once. Reduced motion: it simply
+  goes. A sold curiosity simply goes and its fungi arrive as a fungus
+  drop does — a first version, for Kimia to judge.
 - Her verdict on the sketch: the rotate play "is great", as is the soil
   showing "only … when the dragging begins".
 
