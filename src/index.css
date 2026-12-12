@@ -2360,15 +2360,8 @@ body {
   margin: 0 auto;
 }
 
-/* A mother tree can be far wider than a message card, so its card widens
-   to hold it and its glow. */
-.reveal:has(.reveal-tree-art) {
-  max-width: 100%;
-  padding-inline: var(--space-7);
-}
-
 .reveal-tree-art {
-  max-width: 100%;
+  max-width: 80vw;
   max-height: 45vh;
 }
 
