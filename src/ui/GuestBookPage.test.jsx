@@ -90,6 +90,26 @@ describe('the Guest Book page', () => {
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(2)
   })
 
+  it('puts the species text in its section, for met species only', () => {
+    const { plip: metText, baluhm: unmetText } = NARRATION.friendCards
+    try {
+      NARRATION.friendCards.plip = 'text of a met species'
+      NARRATION.friendCards.baluhm = 'text of an unmet species'
+      render(
+        <GuestBookPage
+          friends={[friend(0, 1)]}
+          worldSeed="seed"
+          onBack={() => {}}
+        />,
+      )
+      expect(screen.getByText('text of a met species')).toBeDefined()
+      expect(screen.queryByText('text of an unmet species')).toBeNull()
+    } finally {
+      NARRATION.friendCards.plip = metText
+      NARRATION.friendCards.baluhm = unmetText
+    }
+  })
+
   it("prefers a friend's own name over its species name", () => {
     // The T6.1a ladder: individual name first, species name second.
     setIndividualName('plip', 2, 'a named individual')
@@ -154,7 +174,8 @@ describe('the popup card', () => {
         />,
       )
       fireEvent.click(screen.getByRole('button', { name: plip }))
-      expect(screen.getByText('a written card text')).toBeDefined()
+      const onCard = within(screen.getByRole('dialog', { name: plip }))
+      expect(onCard.getByText('a written card text')).toBeDefined()
       unmount()
 
       // Blank, the card still works — art, name and animation, no prose.

@@ -3781,6 +3781,10 @@ return 0` right after the era is worked out, so a moment before the
   Plurals are their own copy-deck slots (`name.plural.*`), hers to
   rewrite. Folded into spec §5.
 
+- 2026-12-12: Each Guest Book species section shows that species' **card
+  text** under its subheading (Kimia); it stays on the popup card too.
+  Unmet species stay hidden. Folded into spec §5.
+
 ## Closed by tick — T5.3g, T5.3i and T6.19 (2026-10-11)
 
 No new build: every part of these three tasks was already finished, so

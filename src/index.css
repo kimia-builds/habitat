@@ -987,6 +987,14 @@ body {
   color: var(--text-quiet);
 }
 
+.guestbook-species-text {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 24rem;
+}
+
 .guestbook-list {
   list-style: none;
   display: flex;

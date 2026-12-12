@@ -424,7 +424,9 @@ opening its own growing world:
   the owner.) Titled **local community**. Friends stand in **one section
   per species** (2026-12-12), each under its plural name ("plips",
   `name.plural.*` in the copy deck), in literacy-ladder order and in
-  arrival order inside; a species not yet met has no section. Clicking a
+  arrival order inside; a species not yet met has no section. Under each
+  subheading stands that species' **card text**, the same words as on
+  its card. Clicking a
   character opens a
   **popup card** (2026-07-20): their art, their name, their **card
   text**, and the friends' shared drift-and-bob animation playing. The card text

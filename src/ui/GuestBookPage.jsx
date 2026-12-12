@@ -1,7 +1,7 @@
 // The Guest Book (T4.4): a record of everyone who has welcomed us —
-// we are the guest here, not the owner (spec §5 Stream 2). Visual-first
-// like the Map, the Bookcase and the Abode: art and names, no prose,
-// no dates, and a bare page while no friend has arrived yet (the
+// we are the guest here, not the owner (spec §5 Stream 2). One section
+// per species met: its plural name, its card text, then its friends.
+// No dates, and a bare page while no friend has arrived yet (the
 // constant-bookshelf precedent — no empty-state copy).
 //
 // Clicking a friend opens their CARD: their art, their name, their
@@ -96,9 +96,11 @@ function GuestBookPage({ friends, worldSeed, onBack }) {
             const members = friends.filter((f) => f.category === category)
             if (members.length === 0) return null
             const heading = pluralName(key)
+            const about = narrationSlot(`friendCards.${key}`)
             return (
               <div className="guestbook-species" key={key}>
                 {heading && <h3>{heading}</h3>}
+                {about && <p className="guestbook-species-text">{about}</p>}
                 <ul
                   className="guestbook-list"
                   aria-label={heading ?? t('guestbook.friends')}
