@@ -1601,6 +1601,11 @@ Bookcase and Market each have two doors. That redundancy is fine and
 deliberate — the meters are _how much_, the rail is _where_. Two
 different questions arriving at the same room.
 
+**The five places' symbols** (Kimia, 2026-12-12): map is a folded map ·
+abode a leaning cottage with a curled, off-centre roof · community a
+plip (round body, two tails, two eyes) · library an open book · market a
+basket. Thin line, drawn in `src/ui/IconRail.jsx`.
+
 ### 12e. Quiet mode / party mode
 
 A toggle on the Abode, an icon on either side. The feel divide:

@@ -16,6 +16,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia): new left-rail symbols for the five world pages —
+  folded map, leaning cottage (abode), a plip (community), open book
+  (library), basket (market). She disliked the old ringed planet, dome,
+  two circles, closed book and awning. The three doers are unchanged.
 - 2026-12-12 (Kimia, judged on the workbench): the fungus symbol is C of
   six, three swollen heads on writhing necks, painted the flora's way. The
   flat mushroom was too cartoony beside the friends and flora. Built.
