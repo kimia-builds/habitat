@@ -213,6 +213,11 @@ tracker. Everything after this is delight, informed by real use.
                   4:0, 4:1, so the stall offers fourteen. Each is grabbed by
                   its whole frame, gaps included. Sizes are proposals, not
                   Kimia's numbers. Build notes in history.md)_
+            - [x] **Six smokes, symbol colours, size slider** _(done
+                  2026-12-12; see history.md)_
+            - [ ] **Still to come** (Kimia, 2026-12-12) — colours for the
+                  columns, discs and stones (she assigns them); curved bark
+                  logs; arches, triangles, stars, crystals; keepsakes for sale.
             - [ ] **Play period, then decide** — Kimia lives with them for a
                   while and decides what to build for the market next. When
                   the Map work lands, delete `playtestStall()` and put the

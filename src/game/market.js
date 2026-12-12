@@ -146,7 +146,7 @@ export function stallObjects(pool, rotation) {
 // ── The drawn curiosities, and the TEMPORARY playtest stall ─────────
 
 // Which pool slot wears which of Kimia's eight finished drawings
-// (ui/Curiosity.jsx's recipe keys). The first fourteen slots of the pool
+// (ui/Curiosity.jsx's recipe keys). The first slots of the pool
 // (regions 0 to 3 whole, region 2's last slot, and the first two of
 // region 4) are real drawings now; every other slot is still the seeded placeholder glyph.
 // Within a region the index sets the price tier, so the order here is
@@ -168,6 +168,12 @@ export const DRAWN_CURIOSITIES = {
   '3:2': 'charm-crown',
   '4:0': 'charm-key',
   '4:1': 'charm-anchor',
+  // The five new smoke colours (2026-12-12); '0:1' is the pink one.
+  '4:2': 'smoke-orange',
+  '5:0': 'smoke-yellow',
+  '5:1': 'smoke-green',
+  '5:2': 'smoke-blue',
+  '6:0': 'smoke-purple',
 }
 
 // TEMPORARY (Kimia, 2026-10-09). Until the Map work lands, the stall
@@ -176,8 +182,31 @@ export const DRAWN_CURIOSITIES = {
 // what the market needs next. When the Map work lands, delete this and
 // App.jsx goes back to `stallObjects(marketPool(...), rotation)`; the
 // real pool code above is untouched and still tested.
+// Grouped by family: log, disc, stones, smokes, symbols. '0:0' (the old thin
+// column) and '1:1' (the old small disc) are no longer sold — the size slider
+// covers them — but copies already bought are still drawn.
+const PLAYTEST_SLOTS = [
+  '0:2',
+  '1:2',
+  '1:0',
+  '2:0',
+  '2:1',
+  '0:1',
+  '4:2',
+  '5:0',
+  '5:1',
+  '5:2',
+  '6:0',
+  '3:2',
+  '3:0',
+  '3:1',
+  '4:1',
+  '2:2',
+  '4:0',
+]
+
 export function playtestStall() {
-  return Object.keys(DRAWN_CURIOSITIES).map((key) => {
+  return PLAYTEST_SLOTS.map((key) => {
     const { region, objectIndex } = parseObjectKey(key)
     return catalogObject(region, objectIndex)
   })
@@ -224,7 +253,14 @@ export function buyObject(
   }
   return [
     ...purchases,
-    { id, objectKey: object.key, price: object.price, boughtAt: now },
+    {
+      id,
+      objectKey: object.key,
+      price: object.price,
+      boughtAt: now,
+      // The size chosen on the stall's slider, when one was offered.
+      ...(object.size ? { size: object.size } : {}),
+    },
   ]
 }
 
@@ -302,6 +338,13 @@ export function validatePurchases(purchases) {
     }
     if (!Number.isInteger(purchase.boughtAt) || purchase.boughtAt < 0) {
       throw new Error('A purchase needs the moment it was bought.')
+    }
+    // Optional: purchases from before the size slider have none.
+    if (
+      purchase.size !== undefined &&
+      (!Number.isInteger(purchase.size) || purchase.size <= 0)
+    ) {
+      throw new Error('A purchase size must be a positive whole number.')
     }
   }
 }

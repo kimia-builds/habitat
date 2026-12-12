@@ -558,6 +558,11 @@ const DECK = {
     en: 'buy',
     fa: 'خریدن',
   },
+  'market.size': {
+    note: 'Screen-reader name of the slider that sets how big an object is.',
+    en: 'size',
+    fa: 'اندازه',
+  },
   'market.buyLabel': {
     note: 'Screen-reader name of the buy button. {price} is the cost in fungi.',
     en: 'buy a curiosity for {price} fungi',

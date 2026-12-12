@@ -600,7 +600,8 @@ body {
      rather than squeezing each one to an equal share. */
   flex-wrap: wrap;
   justify-content: center;
-  align-items: flex-end;
+  /* Cards in a row share one height, so an "at home" tag never bumps one. */
+  align-items: stretch;
   gap: var(--space-3);
   padding: 0;
   margin: 0;
@@ -609,7 +610,9 @@ body {
 
 .market-item {
   flex: 0 0 auto;
-  min-width: 7.5rem;
+  /* One fixed width, so moving a size slider never reshuffles the stall: the
+     widest thing on offer is the large disc, 200px at this scale. */
+  width: 14rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -620,12 +623,17 @@ body {
 }
 
 /* The drawn curiosities stand on one line so their prices line up; the
-   room is as tall as the tallest (a 300px column at half scale = 150px). */
+   room is as tall as the tallest the size sliders reach (320 at half scale). */
 .market-figure {
   display: flex;
   align-items: flex-end;
   justify-content: center;
   height: 160px;
+}
+
+.market-size {
+  width: 8rem;
+  accent-color: var(--fungi);
 }
 
 .market-glyph {

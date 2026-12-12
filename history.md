@@ -16,6 +16,16 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-12 (Kimia, the Market): everything that decorates the Abode
+  wears the flora's and keepsakes' soft pastels; no white; black or dark
+  is for the bark logs only. The main six are green, blue, purple,
+  yellow, orange and pink; soft yellow `#e0d194` and lilac `#b494e0` were
+  mixed to fill the two the families lack. One smoke per main colour, and
+  the six symbol objects take the six. Every object gets a size slider
+  instead of separate size variants. Still to come: the other objects'
+  colours, curved bark logs, arches, triangles, stars and crystals, and
+  keepsakes for sale (only ones already found, in a chosen colour).
+  Prices are not being set yet.
 - 2026-12-12 (Kimia, having seen it): in party mode the objects keep
   their texture; only their colour goes charcoal.
 - 2026-12-12 (Kimia, judged on the workbench): a keepsake's longest side is 2.5 times a small flora's height. Keepsakes stay a flat shape with a glow; their four colours are now pastels like the flora's, still reds, pinks and oranges: `#e0b394`, `#e09994`, `#e094a8`, `#e094c7` (set A of three on the workbench). Keepsakes already found take the new colour in the same place.
@@ -8246,3 +8256,16 @@ no story or name slot is blank in Farsi.
 state. Drawn curiosities are painted `FLORA_PARTY_DARK` and keep their
 texture: each textured surface has a second, charcoal filter
 (`curio-…-dark`). Charm objects keep their wobble. Checked in the browser with all fourteen objects and one friend.
+
+## T5.3j build notes — six smokes, the main six, the size slider (2026-12-12)
+
+`src/ui/marketColours.js` holds the main six. The smokes are one recipe
+dealt six colours; the pink one keeps the key `smoke`, so copies already
+bought simply turn the new pink. Each stall item has a slider
+(`OBJECT_SIZE_RANGES` in `objectCanon.js`, proposed ends, not Kimia's
+numbers); the chosen longest side is saved on the purchase as `size`
+(optional, so no storage version bump — older purchases stand at their
+canon size). The thin column and small disc left the stall because the
+slider covers them; owned copies still draw. The log on sale takes the
+tall column's proportions. The stall now offers 17 items. Checked in the
+browser: bought a resized log and a resized smoke and saw both in the Abode.

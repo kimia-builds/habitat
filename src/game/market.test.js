@@ -333,17 +333,26 @@ describe('validatePurchases', () => {
 // TEMPORARY (Kimia, 2026-10-09): the stall of all the drawn curiosities.
 // Delete with playtestStall() when the Map work lands.
 describe('the playtest stall', () => {
-  it('offers exactly the fourteen drawn curiosities, each once, at a real tier', () => {
+  it('offers only drawn curiosities, each once, at a real tier', () => {
     const stall = playtestStall()
-    expect(stall).toHaveLength(14)
-    expect(new Set(stall.map((object) => object.key)).size).toBe(14)
+    expect(stall).toHaveLength(17)
+    expect(new Set(stall.map((object) => object.key)).size).toBe(17)
     for (const object of stall) {
       expect(DRAWN_CURIOSITIES[object.key]).toBeDefined()
       expect(MARKET_PRICE_TIERS).toContain(object.price)
     }
   })
 
-  it('draws the fourteen different looks, none twice', () => {
-    expect(new Set(Object.values(DRAWN_CURIOSITIES)).size).toBe(14)
+  it('gives every drawn slot a look of its own, none twice', () => {
+    const looks = Object.values(DRAWN_CURIOSITIES)
+    expect(new Set(looks).size).toBe(looks.length)
+  })
+
+  it('keeps the chosen size on the purchase, and rejects a nonsense one', () => {
+    const object = { ...playtestStall()[0], size: 120 }
+    const bought = buyObject([], object, 100, 1, 'a')
+    expect(bought[0].size).toBe(120)
+    expect(() => validatePurchases(bought)).not.toThrow()
+    expect(() => validatePurchases([{ ...bought[0], size: -1 }])).toThrow()
   })
 })

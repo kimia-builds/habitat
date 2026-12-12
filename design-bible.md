@@ -971,14 +971,19 @@ fleshy surfaces.
 loops, holes, or other protrusions. Intentional-feeling but never
 explainable.
 
-**Colour.** The broadest palette in the app; each object may own its
-own distinct colours. (Bright neon still stays reserved for POP
-moments — spec §7.)
+**Colour (Kimia, 2026-12-12).** Only the soft pastels of the flora and
+keepsakes: no white, and black or dark for the bark logs only. The main
+six are in `src/ui/marketColours.js` — green, blue, orange and pink from
+those two families, plus a yellow `#e0d194` and a lilac `#b494e0` mixed
+the same way. The smokes (one each) and the symbol objects wear them.
+The columns, discs and stones still wear their earlier colours until
+Kimia assigns new ones.
 
 **Light.** May glow or not (no obligation).
 
 **Scale & price.** Wide size range; **price correlates directly with
-physical size.**
+physical size.** Since 2026-12-12 the buyer chooses each object's size
+on a slider; how price follows it is not yet decided.
 
 **Sizes are canon, and they live in `src/ui/objectCanon.js`** (T5.3j,
 2026-09-01) — the third file in the one sizing scale, beside

@@ -75,7 +75,7 @@ import { FRIEND_CATEGORIES } from '../game/constants.js'
 import { baseWhereSmallestIs } from './friendCanon.js'
 import { friendBox } from './tracedFriends.js'
 import { useText } from './language.jsx'
-import { objectSize } from './objectCanon.js'
+import { objectDrawnBox, objectUnitScale } from './objectCanon.js'
 import { AbodeSky } from './sky.jsx'
 import { CANVAS_HEIGHT, CANVAS_VIEWBOX, CANVAS_WIDTH } from './worldCanvas.js'
 
@@ -479,8 +479,9 @@ function AbodePage({
       return findBox(item, item.id, worldSeed, SCENE_BASE)
     const drawn = DRAWN_CURIOSITIES[item.objectKey]
     if (drawn) {
-      const { w, h } = objectSize(curiosityCanonKey(drawn), SCENE_BASE)
-      return { width: w, height: h }
+      const { w, h } = objectDrawnBox(curiosityCanonKey(drawn), item.size)
+      const perUnit = objectUnitScale(SCENE_BASE)
+      return { width: w * perUnit, height: h * perUnit }
     }
     return { width: OBJECT_SIZE, height: OBJECT_SIZE }
   }
@@ -541,6 +542,7 @@ function AbodePage({
         <Curiosity
           objectKey={drawn}
           base={SCENE_BASE}
+          size={item.size}
           dark={party}
           x={cx - box.width / 2}
           y={base - box.height}

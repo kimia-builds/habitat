@@ -70,7 +70,27 @@ describe('the stall', () => {
     fireEvent.click(
       screen.getByRole('button', { name: 'buy a curiosity for 12 fungi' }),
     )
-    expect(spies.onBuy).toHaveBeenCalledWith(stall[1])
+    expect(spies.onBuy).toHaveBeenCalledWith(expect.objectContaining(stall[1]))
+  })
+
+  it('buys the object at the size its slider was left at', () => {
+    const spies = handlers()
+    render(
+      <MarketPage
+        stall={[object('0:2', 18)]}
+        purchases={[]}
+        wallet={30}
+        worldSeed="seed"
+        {...spies}
+      />,
+    )
+    fireEvent.change(screen.getByRole('slider', { name: 'size' }), {
+      target: { value: '120' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /buy/ }))
+    expect(spies.onBuy).toHaveBeenCalledWith(
+      expect.objectContaining({ key: '0:2', size: 120 }),
+    )
   })
 
   it('dims the buy button for what the wallet cannot reach — no alarm', () => {

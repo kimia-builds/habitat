@@ -15,8 +15,9 @@
 // rotation itself is never explained on the page: nothing here is
 // missable, so there is nothing to countdown to (no FOMO, spec §5).
 
+import { useState } from 'react'
 import { DRAWN_CURIOSITIES } from '../game/market.js'
-import Curiosity, { CuriosityDefs } from './Curiosity.jsx'
+import Curiosity, { CuriosityDefs, curiositySizes } from './Curiosity.jsx'
 import DropGlyph from './DropGlyph.jsx'
 import ObjectGlyph from './ObjectGlyph.jsx'
 import { useText } from './language.jsx'
@@ -29,6 +30,9 @@ const MARKET_BASE_PX = 172.5 / 2
 
 function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
   const { t } = useText()
+  // Where each object's size slider has been left, by object key. Not saved:
+  // only the size actually bought is kept, on the purchase itself.
+  const [chosenSizes, setChosenSizes] = useState({})
   // How many copies of each offered object Kimia already owns — said
   // quietly, since buying another is allowed.
   const ownedCounts = new Map()
@@ -58,6 +62,9 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                 {stall.map((object) => {
                   const owned = ownedCounts.get(object.key) ?? 0
                   const affordable = wallet >= object.price
+                  const drawn = DRAWN_CURIOSITIES[object.key]
+                  const sizes = curiositySizes(drawn)
+                  const size = sizes && (chosenSizes[object.key] ?? sizes.start)
                   return (
                     <li key={object.key} className="market-item">
                       {DRAWN_CURIOSITIES[object.key] ? (
@@ -65,6 +72,7 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                           <Curiosity
                             objectKey={DRAWN_CURIOSITIES[object.key]}
                             base={MARKET_BASE_PX}
+                            size={size}
                             unit="px"
                           />
                         </span>
@@ -73,6 +81,22 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                           objectKey={object.key}
                           worldSeed={worldSeed}
                           className="market-glyph"
+                        />
+                      )}
+                      {sizes && (
+                        <input
+                          type="range"
+                          className="market-size"
+                          aria-label={t('market.size')}
+                          min={sizes.min}
+                          max={sizes.max}
+                          value={size}
+                          onChange={(event) =>
+                            setChosenSizes({
+                              ...chosenSizes,
+                              [object.key]: Number(event.target.value),
+                            })
+                          }
                         />
                       )}
                       <span className="market-price">
@@ -93,7 +117,9 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                           price: object.price,
                         })}
                         disabled={!affordable}
-                        onClick={() => onBuy(object)}
+                        onClick={() =>
+                          onBuy(size ? { ...object, size } : object)
+                        }
                       >
                         {t('market.buy')}
                       </button>

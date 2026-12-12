@@ -106,6 +106,24 @@ export const OBJECT_CANON = Object.fromEntries(
   ]),
 )
 
+/*
+ * THE SIZE SLIDER'S ENDS (Kimia, 2026-12-12: "a sliding scale of sizes" for
+ * every object, instead of separate small and large ones). Each pair is the
+ * smallest and largest an object's LONGEST side may be, in the same Abode
+ * pixels as the sizes above. The ends are proposals, not Kimia's numbers: the
+ * log runs from about the old thin column to the old tall one, the disc from
+ * the old small one to the old large one.
+ */
+export const OBJECT_SIZE_RANGES = {
+  'column-tall': [75, 300],
+  'oval-large': [200, 400],
+  smoke: [125, 320],
+  stone: [100, 320],
+  'charm-small': [60, 240],
+  'charm-medium': [60, 240],
+  'charm-large': [60, 240],
+}
+
 // The objects in the order the shelf shows them: smallest first, so the shelf
 // itself teaches the range.
 export const OBJECT_CANON_ORDER = Object.keys(SIZES_IN_ABODE_PX)
@@ -149,8 +167,21 @@ export function objectSize(key, base) {
  * flora do too: the fur is one size across the size classes on any one screen,
  * and larger on a screen that gives everything more room.
  */
-export function objectDrawnBox(key) {
-  return { ...(SIZES_IN_ABODE_PX[key] ?? SIZES_IN_ABODE_PX['column-thin']) }
+export function objectDrawnBox(key, size) {
+  const box = {
+    ...(SIZES_IN_ABODE_PX[key] ?? SIZES_IN_ABODE_PX['column-thin']),
+  }
+  if (!size) return box
+  // A chosen size is the longest side; the other keeps the shape's proportion.
+  // The frame grows with it, so textures and lines keep one grain at any size.
+  const k = size / Math.max(box.w, box.h)
+  return { w: box.w * k, h: box.h * k }
+}
+
+// The size an object is when nobody has chosen one: its longest side.
+export function objectDefaultSize(key) {
+  const { w, h } = objectDrawnBox(key)
+  return Math.max(w, h)
 }
 
 // What one drawing unit is worth once an object is put on a screen with this

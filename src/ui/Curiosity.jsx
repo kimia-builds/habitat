@@ -33,9 +33,14 @@
 
 import { Fragment } from 'react'
 import { CHARM_SHAPES, OBJECT_SHAPE_OVERRIDES } from './CharmSymbol.jsx'
-import { SYMBOL_COLORS } from './symbols.js'
+import { MARKET_COLOURS } from './marketColours.js'
 import { FLORA_PARTY_DARK } from './floraColours.js'
-import { objectDrawnBox, objectSize } from './objectCanon.js'
+import {
+  OBJECT_SIZE_RANGES,
+  objectDefaultSize,
+  objectDrawnBox,
+  objectUnitScale,
+} from './objectCanon.js'
 import { wobblyBlob, wobblyEllipse, wobblyRect } from './handDrawn.js'
 import {
   BarkFilter,
@@ -195,13 +200,34 @@ const CHARM_LINE = 6
 // rather than one closed outline.
 const CHARM_WOBBLE = 5
 
+// One smoke per main colour: the same footprint and the same filter, so they
+// differ in nothing but the colour. Plain 'smoke' is the pink one — it was the
+// first smoke, and copies already bought keep that key.
+const SMOKES = {
+  smoke: 'pink',
+  'smoke-orange': 'orange',
+  'smoke-yellow': 'yellow',
+  'smoke-green': 'green',
+  'smoke-blue': 'blue',
+  'smoke-purple': 'purple',
+}
+
+// The symbol objects: which charm's shape, which of the six colours, and the
+// size each comes in before anybody moves the slider.
+const charm = (number, colour, canon) => ({
+  charm: number,
+  colour: MARKET_COLOURS[colour],
+  surface: 'charm-wobble',
+  canon,
+})
+
 const RECIPES = {
-  'charm-crown': { charm: 1, surface: 'charm-wobble', canon: 'charm-large' },
-  'charm-cherry': { charm: 2, surface: 'charm-wobble', canon: 'charm-small' },
-  'charm-shell': { charm: 3, surface: 'charm-wobble', canon: 'charm-medium' },
-  'charm-anchor': { charm: 4, surface: 'charm-wobble', canon: 'charm-medium' },
-  'charm-shield': { charm: 5, surface: 'charm-wobble', canon: 'charm-large' },
-  'charm-key': { charm: 6, surface: 'charm-wobble', canon: 'charm-small' },
+  'charm-crown': charm(1, 'yellow', 'charm-large'),
+  'charm-cherry': charm(2, 'orange', 'charm-small'),
+  'charm-shell': charm(3, 'pink', 'charm-medium'),
+  'charm-anchor': charm(4, 'purple', 'charm-medium'),
+  'charm-shield': charm(5, 'blue', 'charm-large'),
+  'charm-key': charm(6, 'green', 'charm-small'),
   'column-thin': {
     outline: columnOutline,
     surface: 'bark-vertical',
@@ -222,11 +248,17 @@ const RECIPES = {
     surface: 'pores-sunken',
     seed: 23,
   },
-  smoke: {
-    outline: smokeOutline,
-    surface: 'smoke-pink',
-    seed: 61,
-  },
+  ...Object.fromEntries(
+    Object.entries(SMOKES).map(([key, colour]) => [
+      key,
+      {
+        outline: smokeOutline,
+        surface: `smoke-${colour}`,
+        canon: 'smoke',
+        seed: 61,
+      },
+    ]),
+  ),
   /*
    * `canon` — THE ONE PLACE A RECIPE'S KEY IS NOT THE CANON'S KEY. Kimia gave
    * one stone size (250 square) and asked for three stones at it, so there are
@@ -276,16 +308,6 @@ const BROWN = '#8a5c3a'
  * the inside of a pit much darker, which is what makes a pit look sunken.
  */
 const TANGERINE = '#ff9445'
-
-/*
- * THE SMOKE'S BABY PINK. Light and soft rather than hot — it is the colour of a
- * pale cloud, and it is going to be seen at well under full opacity, so a pink
- * chosen at the strength it looks right on paper comes out grey-ish on screen.
- * Unlike the columns' brown and the discs' tangerine this is NOT a lighting
- * colour: nothing lights the smoke, so what you see is this hex at whatever
- * transparency that patch of the puff has.
- */
-const BABY_PINK = '#ffc3d8'
 
 /*
  * The stones keep the texture library's own cool grey (Kimia, 2026-09-02,
@@ -341,15 +363,25 @@ const SURFACES = {
   },
   /*
    * The one surface that is not a surface: the smoke has no skin, it has a
-   * varying amount of itself (textures.jsx). No glow, as everything else —
-   * a puff that lit itself would be a spirit rather than a thing you bought.
+   * varying amount of itself (textures.jsx). Nothing lights it, so what you see
+   * is the pastel itself at whatever transparency that patch of puff has. No
+   * glow — a puff that lit itself would be a spirit rather than a thing bought.
    */
-  'smoke-pink': {
-    glow: false,
-    colour: BABY_PINK,
-    Filter: ({ id }) => <SmokeFilter id={id} colour={BABY_PINK} />,
-    DarkFilter: ({ id }) => <SmokeFilter id={id} colour={FLORA_PARTY_DARK} />,
-  },
+  ...Object.fromEntries(
+    Object.values(SMOKES).map((name) => [
+      `smoke-${name}`,
+      {
+        glow: false,
+        colour: MARKET_COLOURS[name],
+        Filter: ({ id }) => (
+          <SmokeFilter id={id} colour={MARKET_COLOURS[name]} />
+        ),
+        DarkFilter: ({ id }) => (
+          <SmokeFilter id={id} colour={FLORA_PARTY_DARK} />
+        ),
+      },
+    ]),
+  ),
   'stone-cratered': {
     glow: false,
     colour: STONE_GREY,
@@ -377,9 +409,21 @@ export function curiosityCanonKey(key) {
 export function curiosityColour(key) {
   const recipe = RECIPES[key]
   if (!recipe) return undefined
-  return recipe.charm
-    ? SYMBOL_COLORS[recipe.charm]
-    : SURFACES[recipe.surface].colour
+  return recipe.colour ?? SURFACES[recipe.surface].colour
+}
+
+// The slider for this object: its smallest and largest size, and where it
+// starts. Nothing for an object with no range (no slider is offered).
+export function curiositySizes(key) {
+  const sizeKey = curiosityCanonKey(key)
+  const range = OBJECT_SIZE_RANGES[sizeKey]
+  if (!RECIPES[key] || !range) return undefined
+  const [min, max] = range
+  return {
+    min,
+    max,
+    start: Math.min(max, Math.max(min, objectDefaultSize(sizeKey))),
+  }
 }
 
 /**
@@ -419,6 +463,8 @@ export function CuriosityDefs({ keys }) {
  * `x` / `y`    the top-left corner, when this sits inside another svg
  * `className`  extra classes for the svg
  * `dark`       party mode: the flora's charcoal, texture kept
+ * `size`       the longest side chosen at the Market, in Abode pixels; left
+ *              out, the object is its canon size
  *
  * Nothing is drawn rather than something wrong being drawn: an unknown key is a
  * bug elsewhere and there is no sensible object to substitute.
@@ -426,6 +472,7 @@ export function CuriosityDefs({ keys }) {
 function Curiosity({
   objectKey,
   base,
+  size,
   unit = '',
   x,
   y,
@@ -439,12 +486,13 @@ function Curiosity({
   // they are three objects at one canon size, so they say which entry they
   // take their size from (see RECIPES).
   const sizeKey = recipe.canon ?? objectKey
-  const box = objectDrawnBox(sizeKey)
+  const box = objectDrawnBox(sizeKey, size)
   const surface = SURFACES[recipe.surface]
   const { w, h } = box
   // What this screen's base makes of it. The viewBox stays the drawn box, so
   // the scale from one to the other is the same for every object on the page.
-  const drawn = objectSize(sizeKey, base)
+  const perUnit = objectUnitScale(base)
+  const drawn = { w: box.w * perUnit, h: box.h * perUnit }
 
   /*
    * THE FRAME IS THE OBJECT'S SIZE IN ABODE PIXELS, and the whole texture rule
@@ -491,7 +539,7 @@ function Curiosity({
             strokeLinecap="round"
             strokeLinejoin="round"
             style={{
-              color: dark ? FLORA_PARTY_DARK : SYMBOL_COLORS[recipe.charm],
+              color: dark ? FLORA_PARTY_DARK : recipe.colour,
             }}
           >
             {OBJECT_SHAPE_OVERRIDES[recipe.charm] ?? CHARM_SHAPES[recipe.charm]}

@@ -141,6 +141,7 @@ export function abodeItems(completions, decisions, layout, purchases = []) {
     id: purchase.id,
     objectKey: purchase.objectKey,
     price: purchase.price,
+    size: purchase.size,
     boughtAt: purchase.boughtAt,
   }))
   return [...flora, ...objects].map((item, index) => {
