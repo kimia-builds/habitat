@@ -99,8 +99,9 @@ function Grain({ id, freq, depth, seed }) {
       >
         <feDistantLight azimuth="225" elevation="55" />
       </feDiffuseLighting>
-      <feBlend in="SourceGraphic" in2="lit" mode="multiply" result="grained" />
-      <feComposite in="grained" in2="SourceAlpha" operator="in" />
+      {/* multiplied this way, the soft edge pixels take none of the noise's
+          own light, which would leave a pale line round the shape */}
+      <feComposite in="SourceGraphic" in2="lit" operator="arithmetic" k1="1" />
     </filter>
   )
 }
@@ -208,19 +209,17 @@ const line = (d) =>
 function Crystals({ colour, dark }) {
   const paint = dark ? FLORA_PARTY_DARK : colour
   return (
-    <g style={glow(colour, dark)}>
-      <g filter="url(#curio-art-wobble)">
-        <g filter="url(#curio-art-crystal)">
-          {CLUSTER.map((faces, i) => (
-            <g key={i}>
-              {/* the whole crystal first, so no seam shows between faces */}
-              <path d={faces.map((face) => face.d).join('')} fill={paint} />
-              {faces.map(({ d, shade }) => (
-                <path key={d} d={d} fill={DARK} opacity={shade} />
-              ))}
-            </g>
-          ))}
-        </g>
+    <g filter="url(#curio-art-wobble)">
+      <g filter="url(#curio-art-crystal)">
+        {CLUSTER.map((faces, i) => (
+          <g key={i}>
+            {/* the whole crystal first, so no seam shows between faces */}
+            <path d={faces.map((face) => face.d).join('')} fill={paint} />
+            {faces.map(({ d, shade }) => (
+              <path key={d} d={d} fill={DARK} opacity={shade} />
+            ))}
+          </g>
+        ))}
       </g>
     </g>
   )
@@ -229,15 +228,13 @@ function Crystals({ colour, dark }) {
 // The base comes forward to a point under the edge between the two faces.
 function Triangle({ colour, dark }) {
   return (
-    <g style={glow(colour, dark)}>
-      <g filter="url(#curio-art-wobble)">
-        <g filter="url(#curio-art-stone)">
-          <path
-            d="M65 16L116 101L77 117L14 100Z"
-            fill={dark ? FLORA_PARTY_DARK : colour}
-          />
-          <path d="M65 16L116 101L77 117Z" fill={DARK} opacity="0.28" />
-        </g>
+    <g filter="url(#curio-art-wobble)">
+      <g filter="url(#curio-art-stone)">
+        <path
+          d="M65 16L116 101L77 117L14 100Z"
+          fill={dark ? FLORA_PARTY_DARK : colour}
+        />
+        <path d="M65 16L116 101L77 117Z" fill={DARK} opacity="0.28" />
       </g>
     </g>
   )
@@ -273,47 +270,45 @@ function Vessel({ colour, dark, amount }) {
         <ellipse cx="65" cy="58" rx="39" ry="11.5" />
       </clipPath>
       <ellipse cx="65" cy="58" rx="39" ry="11.5" fill={DARK} opacity="0.75" />
-      <g style={glow(colour, dark)}>
-        <g clipPath={`url(#${mouth})`}>
-          <ellipse
-            cx="65"
-            cy={58 + sunk}
-            rx={rx}
-            ry="11.5"
-            fill={dark ? FLORA_PARTY_DARK : colour}
-          />
-          {!dark && (
-            <g
-              filter="url(#curio-art-blur)"
-              transform={`translate(0 ${sunk - 4})`}
-            >
-              <ellipse
-                cx="52"
-                cy="61"
-                rx="15"
-                ry="3.5"
-                fill={LIGHT}
-                opacity="0.5"
-              />
-              <ellipse
-                cx="80"
-                cy="66"
-                rx="11"
-                ry="3"
-                fill={LIGHT}
-                opacity="0.3"
-              />
-              <ellipse
-                cx="74"
-                cy="57"
-                rx="13"
-                ry="3"
-                fill={DARK}
-                opacity="0.25"
-              />
-            </g>
-          )}
-        </g>
+      <g clipPath={`url(#${mouth})`}>
+        <ellipse
+          cx="65"
+          cy={58 + sunk}
+          rx={rx}
+          ry="11.5"
+          fill={dark ? FLORA_PARTY_DARK : colour}
+        />
+        {!dark && (
+          <g
+            filter="url(#curio-art-blur)"
+            transform={`translate(0 ${sunk - 4})`}
+          >
+            <ellipse
+              cx="52"
+              cy="61"
+              rx="15"
+              ry="3.5"
+              fill={LIGHT}
+              opacity="0.5"
+            />
+            <ellipse
+              cx="80"
+              cy="66"
+              rx="11"
+              ry="3"
+              fill={LIGHT}
+              opacity="0.3"
+            />
+            <ellipse
+              cx="74"
+              cy="57"
+              rx="13"
+              ry="3"
+              fill={DARK}
+              opacity="0.25"
+            />
+          </g>
+        )}
       </g>
     </g>
   )

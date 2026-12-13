@@ -1076,12 +1076,13 @@ an arch, a triangle, a basket, a spiral, a liquid in a vessel, a fungus
 and a cluster of round specks. The stars are picked: the books' nine-point
 one, and a tall, narrow four-point one. The crystal cluster is picked
 too: the books' shape, one in orange and one in blue, grained, with no
-dark lines between its faces, and glowing. Also picked: the arch and
+dark lines between its faces. Also picked: the arch and
 basket (line drawings), the triangle (grained, its base coming forward to
 a point), a rough stone bowl of pink liquid, round specks that are only
 tiny glowing dust (mostly yellow, some orange and pink) and, as the
 fungus, the wallet's own fungus drawing (§9b) in orange. Solid ones have
-a slight wobble; the crystals, triangle and fungus glow. **The rest are unknown and undefined** on
+a slight wobble. The fungus glows; the crystals, triangle and vessel have no
+halo round them (it read as an outline, and cartoony). **The rest are unknown and undefined** on
 purpose. (She called them five; 48 less 45 leaves three — to be
 confirmed.)
 

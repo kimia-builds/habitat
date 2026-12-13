@@ -16,6 +16,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-13 (Kimia): no outlines on the crystals, pyramid or vessel; they
+  looked cartoony. Their halos are gone (this replaces that day's "the
+  triangle glows too" and the glowing crystals), and so is a thin pale
+  fringe the grain left on edges.
 - 2026-12-13 (Kimia): Market prices follow size or amount, in whole fungi:
   symbols (spiral, charms, stars, arch, basket) 4–12; smoke 5–15; rock and
   disc 3–18; vessel 2–5; bark 1–6; crystals and pyramid 7–13; specks 3–8;
