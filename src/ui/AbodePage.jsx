@@ -480,7 +480,7 @@ function AbodePage({
     if (item.kind !== 'object')
       return findBox(item, item.id, worldSeed, SCENE_BASE)
     if (item.keepsakeRegion !== undefined)
-      return keepsakeBox(item.keepsakeRegion, SCENE_BASE, item.size)
+      return keepsakeBox(item.keepsakeRegion, SCENE_BASE)
     const drawn = DRAWN_CURIOSITIES[item.objectKey]
     if (drawn) {
       const { w, h } = curiosityBox(drawn, item.size)
@@ -525,7 +525,6 @@ function AbodePage({
           region={item.keepsakeRegion}
           worldSeed={worldSeed}
           base={SCENE_BASE}
-          size={item.size}
           colour={item.colour}
           idPrefix={idPrefix}
           className="abode-flora-art"

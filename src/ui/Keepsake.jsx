@@ -6,7 +6,6 @@
 import { randomUnit } from '../game/drops.js'
 import { floraHeight, KEEPSAKE_TIMES_FLORA } from './floraCanon.js'
 import { FLORA_PARTY_DARK } from './floraColours.js'
-import { objectUnitScale } from './objectCanon.js'
 import { KEEPSAKE_COLOURS } from './keepsakeColours.js'
 import { KEEPSAKE_SHAPES } from './keepsakeShapes.js'
 
@@ -18,12 +17,10 @@ export function keepsakeColour(findId, worldSeed) {
 }
 
 // Its longest side is KEEPSAKE_TIMES_FLORA times a small flora's height,
-// unless it was bought at a chosen size (in Abode pixels, like any object).
-export function keepsakeBox(region, base, size) {
+// whether it dropped or was bought: keepsakes have one canon size.
+export function keepsakeBox(region, base) {
   const { w, h } = KEEPSAKE_SHAPES[region].viewBox
-  const longest = size
-    ? size * objectUnitScale(base)
-    : floraHeight('small', base) * KEEPSAKE_TIMES_FLORA
+  const longest = floraHeight('small', base) * KEEPSAKE_TIMES_FLORA
   const scale = longest / Math.max(w, h)
   return { width: w * scale, height: h * scale }
 }
@@ -37,15 +34,14 @@ function Keepsake({
   idPrefix = '',
   className = '',
   dark = false,
-  // Only a keepsake bought at the Market has these two.
+  // Only a keepsake bought at the Market has its own colour.
   colour,
-  size,
   ...rest
 }) {
   const { viewBox, d } = KEEPSAKE_SHAPES[region]
   const hex = colour ?? keepsakeColour(findId, worldSeed)
   const paint = dark ? FLORA_PARTY_DARK : hex
-  const box = keepsakeBox(region, base, size)
+  const box = keepsakeBox(region, base)
   const id = `keepsake-${idPrefix}${region}`
   return (
     <svg

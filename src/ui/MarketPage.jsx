@@ -22,7 +22,6 @@ import DropGlyph from './DropGlyph.jsx'
 import Keepsake from './Keepsake.jsx'
 import { KEEPSAKE_COLOURS } from './keepsakeColours.js'
 import ObjectGlyph from './ObjectGlyph.jsx'
-import { KEEPSAKE_SIZE_RANGE, KEEPSAKE_START_SIZE } from './objectCanon.js'
 import { useText } from './language.jsx'
 
 // THE STALL'S BASE: half the Abode's, so a large oval stands 200px wide
@@ -72,13 +71,8 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                   const colour = keepsake
                     ? (chosenColours[object.key] ?? KEEPSAKE_COLOURS[0].hex)
                     : undefined
-                  const sizes = keepsake
-                    ? {
-                        min: KEEPSAKE_SIZE_RANGE[0],
-                        max: KEEPSAKE_SIZE_RANGE[1],
-                        start: KEEPSAKE_START_SIZE,
-                      }
-                    : curiositySizes(drawn)
+                  // A keepsake has one canon size, so no slider.
+                  const sizes = keepsake ? undefined : curiositySizes(drawn)
                   const size = sizes && (chosenSizes[object.key] ?? sizes.start)
                   return (
                     <li key={object.key} className="market-item">
@@ -87,7 +81,6 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                           <Keepsake
                             region={object.keepsakeRegion}
                             base={MARKET_BASE_PX}
-                            size={size}
                             colour={colour}
                             unit="px"
                             idPrefix="market-"

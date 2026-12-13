@@ -479,7 +479,7 @@ opening its own growing world:
   can be tried (`playtestStall()` in `game/market.js`). Nothing below
   changes: it all applies again the day that function is deleted.
 - **Each object's size is chosen at the stall (2026-12-12):** a slider
-  under it, from small to large. The copy bought keeps that size. The
+  under it, from small to large (keepsakes excepted: see below). The copy bought keeps that size. The
   price does not yet depend on it (prices are still placeholders).
 - **What the slider changes depends on the object (2026-12-13):** most
   objects simply grow and shrink, and a line drawing's line grows with
@@ -488,7 +488,8 @@ opening its own growing world:
   bowl stays one size and the liquid in it rises and falls.
 - **Keepsakes are sold too (2026-12-12):** only those from plants whose
   keepsake has already dropped, so the stall spoils nothing. The buyer
-  picks one of the four keepsake colours and a size. A bought keepsake is
+  picks one of the four keepsake colours. A keepsake has one canon size,
+  the same bought or dropped, so it has no size slider (2026-12-13). A bought keepsake is
   owned like any object: it goes to the Abode and sells back for exactly
   its price.
 - **The stall's pool grows with the Map:** newly discovered regions add

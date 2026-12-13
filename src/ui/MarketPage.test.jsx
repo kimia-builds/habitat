@@ -141,7 +141,7 @@ describe('the stall', () => {
 })
 
 describe('keepsakes at the stall', () => {
-  it('sells a keepsake in the colour and size picked', () => {
+  it('sells a keepsake in the colour picked, with no size to choose', () => {
     const spies = handlers()
     render(
       <MarketPage
@@ -155,16 +155,14 @@ describe('keepsakes at the stall', () => {
     const colours = screen.getAllByRole('radio')
     expect(colours).toHaveLength(4)
     fireEvent.click(colours[2])
-    fireEvent.change(screen.getByRole('slider', { name: 'amount' }), {
-      target: { value: '90' },
-    })
+    expect(screen.queryByRole('slider')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: /buy/ }))
     expect(spies.onBuy).toHaveBeenCalledWith(
       expect.objectContaining({
         key: 'keepsake:3',
-        size: 90,
         colour: '#e094a8',
       }),
     )
+    expect(spies.onBuy.mock.calls[0][0]).not.toHaveProperty('size')
   })
 })

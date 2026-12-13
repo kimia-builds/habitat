@@ -16,6 +16,8 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-13 (Kimia): keepsakes have canon sizes, so the stall offers no
+  size slider for them. Copies bought at another size show at canon size.
 - 2026-12-13 (Kimia, approved on a demo page): the Market slider changes
   each object in its own way. The spiral adds yarn; the specks change in
   number, not size; the bowl's liquid rises and falls in a bowl that

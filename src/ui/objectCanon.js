@@ -137,11 +137,6 @@ export const OBJECT_SIZE_RANGES = {
   curio: [60, 240],
 }
 
-// A keepsake bought at the Market: the size it drops at (its longest side,
-// 2.5 small flora on the Abode) sits inside the slider's range.
-export const KEEPSAKE_SIZE_RANGE = [60, 240]
-export const KEEPSAKE_START_SIZE = 120
-
 // The objects in the order the shelf shows them: smallest first, so the shelf
 // itself teaches the range.
 export const OBJECT_CANON_ORDER = Object.keys(SIZES_IN_ABODE_PX)
