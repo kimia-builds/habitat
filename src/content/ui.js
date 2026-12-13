@@ -1975,7 +1975,7 @@ const STORY_DECK = {
       'The story line beneath it for the meuhy. Later meuhys ' +
       'arrive wordless.',
     en:
-      'meuhys are N-Z-D"s most loyal creatures. it takes them ' +
+      'meuhys are N-Z-D’s most loyal creatures. it takes them ' +
       'long to trust, but when they do, it"s forever. lucky ' +
       'you!',
     fa: 'میوحی‌ها وفادارترین موجوداتِ N-Z-D هستند. دیر اعتماد می‌کنند، ولی وقتی کردند، برای همیشه است. خوش‌به‌حالت!',
@@ -2043,7 +2043,7 @@ const STORY_DECK = {
       'The story line beneath it for the hamdi bulo. Later ' +
       'hamdi bulos arrive wordless.',
     en:
-      'wow! you befriended N-Z-D"s one and only hamdi bulo. ' +
+      'wow! you befriended N-Z-D’s one and only hamdi bulo. ' +
       'these long-living creatures are wise like oracles and ' +
       'have seen more than anyone else on the planet. there is ' +
       'no higher or more honourable friendship here on N-Z-D. ' +
@@ -2103,7 +2103,7 @@ const STORY_DECK = {
       'The text under the meuhys heading on the Guest Book: who ' +
       'they are. Re-readable any time.',
     en:
-      'meuhys are N-Z-D"s most loyal creatures. it takes them ' +
+      'meuhys are N-Z-D’s most loyal creatures. it takes them ' +
       'long to trust, but when they do, it"s forever.',
     fa: 'میوحی‌ها وفادارترین موجوداتِ N-Z-D هستند. دیر اعتماد می‌کنند، ولی وقتی کردند، برای همیشه است.',
   },
