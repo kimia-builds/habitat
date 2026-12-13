@@ -13,13 +13,13 @@
 //
 // Narration is momentary (spec decisions 2026-07-19): these lines play
 // once, in the moment, and are never stored or re-readable in the app.
-// The one standing exception is `friendCards`, re-readable on the Guest
-// Book (2026-07-20).
+// The standing exceptions are `friendCards` (each species) and
+// `friendNotes` (each friend), re-readable on the Guest Book.
 
 import { DEFAULT_LANGUAGE, LANGUAGES, fill, nest } from './ui.js'
 
 // The story in every language, each nested by path: firstReveals,
-// spreadPopup, friendIntros, friendCards, cameos, mapRegions. Derived
+// spreadPopup, friendIntros, friendCards, friendNotes, cameos, mapRegions. Derived
 // from the deck; tests may overwrite slots, so these are plain mutable
 // objects.
 export const NARRATION_BY_LANGUAGE = Object.fromEntries(

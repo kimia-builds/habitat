@@ -2057,15 +2057,15 @@ const STORY_DECK = {
   // ── Friend cards ────────────────────────────────────────────────────────
   'story.friendCards.plip': {
     note:
-      "The text on a plip's Guest Book card — who they are. " +
-      'Re-readable any time.',
+      'The text under the plips heading on the Guest Book: who ' +
+      'they are. Re-readable any time.',
     en: 'plips are a wordless creature on N-Z-D. they love ' + 'company.',
     fa: 'پلیپ‌ها موجوداتِ بی‌کلامِ N-Z-D هستند. همنشینی را دوست دارند.',
   },
   'story.friendCards.baluhm': {
     note:
-      "The text on a baluhm's Guest Book card — who they are. " +
-      'Re-readable any time.',
+      'The text under the baluhms heading on the Guest Book: who ' +
+      'they are. Re-readable any time.',
     en:
       'curious baluhms gravitate towards strangers, ' +
       'communicating mostly through gesture.',
@@ -2073,8 +2073,8 @@ const STORY_DECK = {
   },
   'story.friendCards.krupengk': {
     note:
-      "The text on a krupengk's Guest Book card — who they " +
-      'are. Re-readable any time.',
+      'The text under the krupengks heading on the Guest Book: who ' +
+      'they are. Re-readable any time.',
     en:
       'the observant krupengk loves to gather information, ' +
       'saving it all for analysis later.',
@@ -2082,8 +2082,8 @@ const STORY_DECK = {
   },
   'story.friendCards.zala': {
     note:
-      "The text on a zala's Guest Book card — who they are. " +
-      'Re-readable any time.',
+      'The text under the zalas heading on the Guest Book: who ' +
+      'they are. Re-readable any time.',
     en:
       'zalas can be stand-offish, but you may see them often ' +
       'because they move slowly.',
@@ -2091,8 +2091,8 @@ const STORY_DECK = {
   },
   'story.friendCards.liwi-bi-jiji': {
     note:
-      "The text on a liwi bi-jiji's Guest Book card — who they " +
-      'are. Re-readable any time.',
+      'The text under the liwi bi-jijis heading on the Guest Book: who ' +
+      'they are. Re-readable any time.',
     en:
       'the fastest creatures on N-Z-D are liwi bi-jijis, fans ' +
       'of scavenging competitions and chit chat.',
@@ -2100,8 +2100,8 @@ const STORY_DECK = {
   },
   'story.friendCards.meuhy': {
     note:
-      "The text on a meuhy's Guest Book card — who they are. " +
-      'Re-readable any time.',
+      'The text under the meuhys heading on the Guest Book: who ' +
+      'they are. Re-readable any time.',
     en:
       'meuhys are N-Z-D"s most loyal creatures. it takes them ' +
       'long to trust, but when they do, it"s forever.',
@@ -2109,8 +2109,8 @@ const STORY_DECK = {
   },
   'story.friendCards.rassatt': {
     note:
-      "The text on a rassatt's Guest Book card — who they are. " +
-      'Re-readable any time.',
+      'The text under the rassatts heading on the Guest Book: who ' +
+      'they are. Re-readable any time.',
     en:
       'rassatts live in a different layer of the atmosphere. ' +
       'they are friendly and talkative. they enjoy teasing and ' +
@@ -2119,8 +2119,8 @@ const STORY_DECK = {
   },
   'story.friendCards.woigolp': {
     note:
-      "The text on a woigolp's Guest Book card — who they are. " +
-      'Re-readable any time.',
+      'The text under the woigolps heading on the Guest Book: who ' +
+      'they are. Re-readable any time.',
     en:
       'woigolps rarely emerge from their quarters, but when ' +
       'they do it"s to fight or to eat. they are moody and ' +
@@ -2129,8 +2129,8 @@ const STORY_DECK = {
   },
   'story.friendCards.chitu': {
     note:
-      "The text on a chitu's Guest Book card — who they are. " +
-      'Re-readable any time.',
+      'The text under the chitus heading on the Guest Book: who ' +
+      'they are. Re-readable any time.',
     en:
       'shy, introverted chitus are N-Z-D"s finest poets. they ' +
       'are deeply fond of their local culture and language, ' +
@@ -2139,13 +2139,402 @@ const STORY_DECK = {
   },
   'story.friendCards.hamdi-bulo': {
     note:
-      "The text on a hamdi bulo's Guest Book card — who they " +
-      'are. Re-readable any time.',
+      'The text under the hamdi bulos heading on the Guest Book: who ' +
+      'they are. Re-readable any time.',
     en:
       'N-Z-D currently hosts only one hamdi bulo. these ' +
       'long-living creatures are wise like oracles and have ' +
       'seen more than anyone else on the planet.',
     fa: 'N-Z-D فعلاً فقط یک همدی بولو دارد. این موجودات بلندعمر مثل غیب‌گوها فرزانه‌اند و بیشتر از هر کس دیگر در این سیاره دیده‌اند.',
+  },
+
+  // ── Friend notes ────────────────────────────────────────────────────────
+  // One per friend: the words on that friend's own popup card (T6.26a).
+  // Number N is the same friend as name.individuals.<species>.N.
+  'story.friendNotes.plip.1': {
+    note:
+      'The popup card of plip number 1 (“bi” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.plip.2': {
+    note:
+      'The popup card of plip number 2 (“ti” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.plip.3': {
+    note:
+      'The popup card of plip number 3 (“ki” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.plip.4': {
+    note:
+      'The popup card of plip number 4 (“zi” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.plip.5': {
+    note:
+      'The popup card of plip number 5 (“mi” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.plip.6': {
+    note:
+      'The popup card of plip number 6 (“ri” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.plip.7': {
+    note:
+      'The popup card of plip number 7 (“ji” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.plip.8': {
+    note:
+      'The popup card of plip number 8 (“li” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.plip.9': {
+    note:
+      'The popup card of plip number 9 (“wi” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.plip.10': {
+    note:
+      'The popup card of plip number 10 (“di” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.baluhm.1': {
+    note:
+      'The popup card of baluhm number 1 (“owa” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.baluhm.2': {
+    note:
+      'The popup card of baluhm number 2 (“nor” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.baluhm.3': {
+    note:
+      'The popup card of baluhm number 3 (“dulu” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.baluhm.4': {
+    note:
+      'The popup card of baluhm number 4 (“feh” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.baluhm.5': {
+    note:
+      'The popup card of baluhm number 5 (“swa” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.baluhm.6': {
+    note:
+      'The popup card of baluhm number 6 (“rou” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.baluhm.7': {
+    note:
+      'The popup card of baluhm number 7 (“loi” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.baluhm.8': {
+    note:
+      'The popup card of baluhm number 8 (“momo” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.baluhm.9': {
+    note:
+      'The popup card of baluhm number 9 (“sah” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.krupengk.1': {
+    note:
+      'The popup card of krupengk number 1 (“chok” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.krupengk.2': {
+    note:
+      'The popup card of krupengk number 2 (“draktam” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.krupengk.3': {
+    note:
+      'The popup card of krupengk number 3 (“su-chuch” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.krupengk.4': {
+    note:
+      'The popup card of krupengk number 4 (“glongk” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.krupengk.5': {
+    note:
+      'The popup card of krupengk number 5 (“ach-tek” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.krupengk.6': {
+    note:
+      'The popup card of krupengk number 6 (“papo-palat” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.krupengk.7': {
+    note:
+      'The popup card of krupengk number 7 (“serchu” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.krupengk.8': {
+    note:
+      'The popup card of krupengk number 8 (“klist” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.zala.1': {
+    note:
+      'The popup card of zala number 1 (“joo” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.zala.2': {
+    note:
+      'The popup card of zala number 2 (“ri-mapa” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.zala.3': {
+    note:
+      'The popup card of zala number 3 (“foyon” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.zala.4': {
+    note:
+      'The popup card of zala number 4 (“ulu-wumu” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.zala.5': {
+    note:
+      'The popup card of zala number 5 (“sidakuza” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.zala.6': {
+    note:
+      'The popup card of zala number 6 (“fente” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.zala.7': {
+    note:
+      'The popup card of zala number 7 (“lujaa” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.liwi-bi-jiji.1': {
+    note:
+      'The popup card of liwi bi-jiji number 1 (“dugo linowa” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.liwi-bi-jiji.2': {
+    note:
+      'The popup card of liwi bi-jiji number 2 (“sirid umaan” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.liwi-bi-jiji.3': {
+    note:
+      'The popup card of liwi bi-jiji number 3 (“so-lono chapina” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.liwi-bi-jiji.4': {
+    note:
+      'The popup card of liwi bi-jiji number 4 (“indiz aku-tata” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.liwi-bi-jiji.5': {
+    note:
+      'The popup card of liwi bi-jiji number 5 (“fo-kocho panu-baa” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.liwi-bi-jiji.6': {
+    note:
+      'The popup card of liwi bi-jiji number 6 (“rolo mu-nino” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.meuhy.1': {
+    note:
+      'The popup card of meuhy number 1 (“auhya” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.meuhy.2': {
+    note:
+      'The popup card of meuhy number 2 (“uwo” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.meuhy.3': {
+    note:
+      'The popup card of meuhy number 3 (“yawy” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.meuhy.4': {
+    note:
+      'The popup card of meuhy number 4 (“wuyo” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.meuhy.5': {
+    note:
+      'The popup card of meuhy number 5 (“nii” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.rassatt.1': {
+    note:
+      'The popup card of rassatt number 1 (“batta du” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.rassatt.2': {
+    note:
+      'The popup card of rassatt number 2 (“sikki chi” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.rassatt.3': {
+    note:
+      'The popup card of rassatt number 3 (“zuchi naffi” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.rassatt.4': {
+    note:
+      'The popup card of rassatt number 4 (“appatta” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.woigolp.1': {
+    note:
+      'The popup card of woigolp number 1 (“mogo” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.woigolp.2': {
+    note:
+      'The popup card of woigolp number 2 (“unt” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.woigolp.3': {
+    note:
+      'The popup card of woigolp number 3 (“rori” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.chitu.1': {
+    note:
+      'The popup card of chitu number 1 (“ayalit salong” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.chitu.2': {
+    note:
+      'The popup card of chitu number 2 (“ayalit sumachi” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
+  },
+  'story.friendNotes.hamdi-bulo.1': {
+    note:
+      'The popup card of hamdi bulo number 1 (“pikimi bulo” when this slot was made). ' +
+      'About this friend only. Re-readable any time.',
+    en: '',
+    fa: '',
   },
 
   // ── Cameo messages ──────────────────────────────────────────────────────

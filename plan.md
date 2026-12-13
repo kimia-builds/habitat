@@ -37,10 +37,8 @@ trail), not here._
       reads only `GuestBookPage.jsx`, its test, the `.guestbook-*` rules
       in index.css, and what it names below. Each folds its own decision
       into spec §5 (Stream 2) and design-notes when built.
-      - [ ] **a. Each friend's own card text.** 55 blank slots in the copy
-            deck, one per individual, which Kimia writes. The popup card
-            shows that friend's own words and no longer the species text;
-            the species text stays on the page. A blank slot shows nothing.
+      - [x] **a. Each friend's own card text** _(done 2026-12-13; 55 blank
+            slots, `story.friendNotes.*`, for Kimia to write)_
       - [ ] **b. Canon colours.** Every individual wears one fixed colour
             of the ten, the same in every game and on every screen; the
             seeded shuffle goes (`friendColours.js` and its tests; no

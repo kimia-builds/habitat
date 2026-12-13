@@ -445,8 +445,9 @@ wrongly translated.
 - **Narration is momentary.** Narration plays **once**, in the moment,
   and is **not stored or re-readable**. Precious, unrepeatable.
 - **Card text is the one standing exception (2026-07-20).** Each friend
-  has a **second, separate slot**: a short **card text** shown on their
-  Guest Book popup card, re-readable any time. This does **not** soften
+  has a **second, separate slot**: a short **text of their own** shown on
+  their Guest Book popup card, re-readable any time (2026-12-13: one per
+  friend; each species also has one, under its heading on the page). This does **not** soften
   the rule above — the arrival narration stays momentary and is never
   replayed. They are two different pieces of writing doing two
   different jobs: the narration is _the night you met them_, seen once;
@@ -501,7 +502,7 @@ design-bible.md §9c.)
      was decoration.)
   2. **The Guest Book card** — clicking a character on the _local
      community_ page opens a popup card (their art, their name, their
-     card text) and the animation runs. This is the one moment you can
+     own text) and the animation runs. This is the one moment you can
      summon at will.
   3. **Home-screen cameos that celebrate big wins** — a friend turns
      up on the habit list to celebrate: a day with many completions, a

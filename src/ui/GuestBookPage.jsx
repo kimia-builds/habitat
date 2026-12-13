@@ -4,14 +4,15 @@
 // No dates, and a bare page while no friend has arrived yet (the
 // constant-bookshelf precedent — no empty-state copy).
 //
-// Clicking a friend opens their CARD: their art, their name, their
-// card text, and their signature category animation playing — the one
-// moment the animation can be summoned at will (decision 2026-07-20).
-// The card text is the standing exception to "narration is momentary":
-// a second, re-readable slot per category in Kimia's narration.js
-// (friendCards.<key>), blank until she writes it, rendering nothing
-// when empty. The arrival narration (friendIntros) is NEVER shown here
-// — it played once, at the arrival, and is never re-readable.
+// Clicking a friend opens their CARD: their art, their name, their own
+// text, and their signature category animation playing — the one moment the
+// animation can be summoned at will (decision 2026-07-20). That text is the
+// standing exception to "narration is momentary": one re-readable slot per
+// friend in the copy deck (friendNotes.<key>.<n>, T6.26a), blank until
+// Kimia writes it, rendering nothing when empty. The species text
+// (friendCards.<key>) stays on the page, under its heading, and is not
+// repeated on the card. The arrival narration (friendIntros) is NEVER shown
+// here — it played once, at the arrival, and is never re-readable.
 //
 // Quiet pastel like the spread popup — a card you can open any time is
 // an everyday pleasure, not a POP moment.
@@ -50,7 +51,11 @@ function FriendCard({ friend, worldSeed, onClose }) {
   const { t, language } = useText()
   const key = FRIEND_CATEGORIES[friend.category].key
   const name = friendDisplayName(key, friend.individual, language)
-  const cardText = narrationSlot(`friendCards.${key}`, undefined, language)
+  const cardText = narrationSlot(
+    `friendNotes.${key}.${friend.individual}`,
+    undefined,
+    language,
+  )
   return (
     <div
       className="reveal-overlay"

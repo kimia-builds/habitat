@@ -446,14 +446,14 @@ opening its own growing world:
   per species** (2026-12-12), each under its plural name ("plips",
   `name.plural.*` in the copy deck), in literacy-ladder order and in
   arrival order inside; a species not yet met has no section. Under each
-  subheading stands that species' **card text**, the same words as on
-  its card. Clicking a
+  subheading stands that species' **card text**. Clicking a
   character opens a
-  **popup card** (2026-07-20): their art, their name, their **card
-  text**, and the friends' shared drift-and-bob animation playing. The card text
-  is a _second_ narration slot per friend, separate from the momentary
-  arrival narration and re-readable any time — who they are, not the
-  night you met them. Blank until Kimia writes it, and an empty slot
+  **popup card** (2026-07-20): their art, their name, **their own
+  text**, and the friends' shared drift-and-bob animation playing. That
+  text is one slot per friend (2026-12-13, `story.friendNotes.*` in the
+  copy deck, 55 in all), separate from the species text and from the
+  momentary arrival narration, and re-readable any time — who they are,
+  not the night you met them. Blank until Kimia writes it, and an empty slot
   renders nothing (the T3.4 rule).
 - The emotional endgame: consistency → literacy → community.
 

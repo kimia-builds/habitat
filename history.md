@@ -8344,3 +8344,9 @@ placeholder price (`MARKET_KEEPSAKE_PRICE`, 12) and a proposed slider
 range of 60–240 (starting at 120, the size a dropped one stands). Undoing
 the only drop takes it off the stall; a copy already bought stays.
 Checked in the browser: picked a colour, bought one, saw it in the Abode.
+
+- **T6.26a Each friend's own card text** _(2026-12-13)_: added
+  `story.friendNotes.<species>.<n>`, 55 slots, blank in both languages
+  (Claude never writes the story). The Guest Book popup reads the
+  friend's own slot; the species text (`friendCards`) now shows only
+  under its heading. A blank slot shows no text at all.
