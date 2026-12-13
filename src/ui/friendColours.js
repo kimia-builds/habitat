@@ -37,29 +37,14 @@
  * one of these" — so the rule it must never break is that no two SIBLINGS
  * share one, and that is what friendColours.test.js guards.
  *
- * WHICH FRIEND GETS WHICH COLOUR IS A ROLL OF THE DICE (Kimia, 2026-08-17,
- * replacing the fixed runs this file shipped with that morning). Her call: "the
- * colours of each friend should pick at random from the existing 10 colours,
- * with no colours ever repeating within the same species — therefore different
- * players might get friends of different colours." So the palette is settled
- * and shared, and the DEAL is personal: your first plip is a colour that is
- * yours, and somebody else's first plip is very likely another.
+ * WHICH FRIEND GETS WHICH COLOUR IS CANON (Kimia, 2026-12-13, replacing the
+ * deal from the world seed). Every individual wears one fixed colour, the same
+ * in every game: FRIEND_COLOUR_CANON below. The table was filled at random,
+ * once, and is now simply written down; edit a name in it to repaint a friend.
  *
- * HOW THE DICE ARE KEPT HONEST. The roll is seeded from the WORLD SEED, the
- * same trick every other surprise in Habitat uses (drops.js) — so it is random
- * across players and fixed within one game. A friend cannot change colour
- * because you closed the tab, undid a check-in or restored a backup; the seed
- * travels with the save and always deals the same hand.
- *
- * NO SIBLING EVER REPEATS, and by construction rather than by luck: a species
- * SHUFFLES the ten colours and deals off the top, so its individuals are the
- * first N of a permutation. No roster is bigger than ten (the plips are exactly
- * ten and the rest are smaller), so dealing can never run out and never has to
- * reuse a card.
+ * NO SIBLING EVER REPEATS: a species' row names each colour at most once, and
+ * friendColours.test.js guards it.
  * =========================================================================== */
-
-import { FRIEND_CATEGORIES, FRIEND_ROSTER } from '../game/constants.js'
-import { randomUnit } from '../game/drops.js'
 
 /*
  * THE TEN FRIEND COLOURS, in shelf order.
@@ -105,36 +90,69 @@ export const FRIEND_COLOURS = [
   { name: 'red', hue: 4, saturation: 60, lift: 40 },
 ]
 
-const INDEX_OF = Object.fromEntries(
-  FRIEND_CATEGORIES.map(({ key }, i) => [key, i]),
-)
-
 /*
- * ONE SPECIES' SHUFFLED PACK. The ten colours dealt into this species' own
- * order, for this one world.
- *
- * It is a Fisher–Yates shuffle — walk the pack from the back, and swap each
- * card with one drawn from the part not yet walked. That is the standard way
- * to shuffle, and the one that matters here: every one of the ten! orders is
- * equally likely, so no colour is quietly commoner than another.
- *
- * Its randomness comes from `randomUnit`, the same seeded dice the drops use.
- * The seed names the world and the species, so two species in one game shuffle
- * differently (your plips and your baluhms are not colour-matched pairs) and
- * one species in two games shuffles differently too. `i` is in the seed as
- * well, so each swap gets its own throw rather than the pack being turned by
- * one number.
+ * THE CANON: each species' colours in arrival order, so the first name in a
+ * row is individual 1.
  */
-function shuffledPack(key, worldSeed) {
-  const pack = [...FRIEND_COLOURS]
-  for (let i = pack.length - 1; i > 0; i--) {
-    const j = Math.floor(
-      randomUnit(`${worldSeed}|friend-colour|${key}|${i}`) * (i + 1),
-    )
-    ;[pack[i], pack[j]] = [pack[j], pack[i]]
-  }
-  return pack
+export const FRIEND_COLOUR_CANON = {
+  plip: [
+    'pastel peach',
+    'teal',
+    'red',
+    'gold',
+    'pale grey',
+    'baby pink',
+    'magenta',
+    'soft lilac',
+    'violet',
+    'baby blue',
+  ],
+  baluhm: [
+    'red',
+    'pastel peach',
+    'magenta',
+    'teal',
+    'pale grey',
+    'baby pink',
+    'soft lilac',
+    'violet',
+    'baby blue',
+  ],
+  krupengk: [
+    'pastel peach',
+    'baby blue',
+    'gold',
+    'pale grey',
+    'teal',
+    'soft lilac',
+    'baby pink',
+    'violet',
+  ],
+  zala: [
+    'pastel peach',
+    'soft lilac',
+    'baby pink',
+    'baby blue',
+    'pale grey',
+    'gold',
+    'magenta',
+  ],
+  'liwi-bi-jiji': [
+    'pale grey',
+    'baby pink',
+    'violet',
+    'gold',
+    'red',
+    'magenta',
+  ],
+  meuhy: ['gold', 'magenta', 'violet', 'pastel peach', 'baby blue'],
+  rassatt: ['soft lilac', 'baby blue', 'magenta', 'violet'],
+  woigolp: ['violet', 'baby pink', 'pale grey'],
+  chitu: ['magenta', 'red'],
+  'hamdi-bulo': ['gold'],
 }
+
+const BY_NAME = Object.fromEntries(FRIEND_COLOURS.map((c) => [c.name, c]))
 
 /**
  * The colour this individual wears — `{ name, hue, saturation, lift }`.
@@ -142,26 +160,13 @@ function shuffledPack(key, worldSeed) {
  * `key`        the species key ('plip', 'baluhm', …)
  * `individual` which one of that species, 1-based — the same numbering the
  *              game uses (src/game/friends.js: individual = arrival order)
- * `worldSeed`  this save's seed, so the deal is this player's own
  *
- * An unknown species still gets a colour (it shuffles under its own name), and
- * an individual past the roster wraps back onto an earlier sibling's colour.
- * Both are bugs elsewhere if they happen (the roster is capped in the game),
- * but a friend in a repeated colour is a far better failure than one with no
- * colour at all.
+ * An unknown species, or an individual past the roster, would be a bug
+ * elsewhere; it still gets a colour rather than crashing the drawing.
  */
-export function individualColour(key, individual, worldSeed) {
-  const pack = shuffledPack(key, worldSeed)
+export function individualColour(key, individual) {
+  const row = FRIEND_COLOUR_CANON[key]
+  if (!row) return FRIEND_COLOURS[0]
   const slot = individual - 1
-  return pack[((slot % pack.length) + pack.length) % pack.length]
-}
-
-/**
- * Every colour of a species, in arrival order — for anything that shows a
- * whole roster at once. Because it is the top of one shuffled pack, no two of
- * them can be the same colour.
- */
-export function speciesColours(key, worldSeed) {
-  const roster = FRIEND_ROSTER[INDEX_OF[key] ?? 0]
-  return shuffledPack(key, worldSeed).slice(0, roster)
+  return BY_NAME[row[((slot % row.length) + row.length) % row.length]]
 }

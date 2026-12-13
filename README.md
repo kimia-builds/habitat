@@ -122,14 +122,13 @@ built on top of a live, in-use app.
   around them. The feel pass is finished, and with it the whole visual
   identity: every glow in the app now comes from one named scale of six
   steps rather than fifteen numbers typed one at a time. The friends have
-  their palette too — ten chosen colours, dealt to each friend at random
-  when a game begins and never repeating within a species, so two
-  players' guest books look different — and since 21 August the guest book
+  their palette too — ten chosen colours, each friend wearing its own fixed one,
+  never repeating within a species — and since 21 August the guest book
   shows the creatures themselves: ten hand-drawn species, each at its true
   size against the others, from a plip the height of a line of text to a
   chitu seven times across. The abode has its plants now too: a flora find
   is one of twenty-four — four shapes and six colours —
-  dealt from the same shuffle, standing at its true height beside the
+  dealt from the game's own shuffle, standing at its true height beside the
   friends who come to visit. They arrive as themselves too: the drop that
   lands at the top of the habit list is the plant you found, and the first
   one you ever find introduces itself full-screen. In the abode, a drag

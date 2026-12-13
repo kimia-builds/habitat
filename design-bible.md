@@ -503,24 +503,12 @@ confusable — they are different drawings at different sizes, and shape is
 what says which species. The rule that must never break is that no two
 **siblings** share one, and since no roster exceeds ten, none ever do.
 
-**Who wears which is DEALT, not decided (Kimia, 2026-08-17 — replaces the
-fixed runs this palette shipped with the same morning).** Her rule: the
-colours of each friend pick at random from the ten, never repeating within
-a species, "therefore different players might get friends of different
-colours". The palette is shared and settled; the deal is personal. Your
-first plip is a colour that is yours, and another player's first plip is
-very likely another one.
-
-Two properties hold it together, both in `src/ui/friendColours.js`:
-
-- **Random across players, fixed within a save.** The deal is seeded from
-  the world seed, like every other surprise in Habitat, so it survives a
-  reload, an undo and a backup restore. A friend never re-rolls its
-  colour once you have met it.
-- **No sibling repeats, by construction rather than by luck.** A species
-  shuffles the whole palette and deals off the top, so its individuals are
-  the first N of a permutation. No roster exceeds ten, so the deal can
-  never run out.
+**Who wears which is CANON (Kimia, 2026-12-13 — replaces the deal from
+the world seed).** Every individual wears one fixed colour, the same in
+every game and on every screen. The table (`FRIEND_COLOUR_CANON` in
+`src/ui/friendColours.js`) was filled at random once and is now simply
+written down. No two siblings share a colour; `friendColours.test.js`
+guards that.
 
 **A friend's colour is a hue, a strength, and a LIFT.** Lift is how far
 the colour is pulled toward white, and it had to be added (2026-08-17)
@@ -644,14 +632,14 @@ is the friend met most often. `friendCanon.js` does the arithmetic
 
 **Which screens draw the real archetypes.** The Guest Book does, list and
 card, since 2026-08-21 — every friend there is Kimia's drawing at its
-canonical size in its dealt colour, assembled by `src/ui/Friend.jsx`, which
+canonical size in its canon colour, assembled by `src/ui/Friend.jsx`, which
 takes a base and refuses to take a size. The arrival reveal, the cameo, the
 Abode's party and the habit list's arrival row still draw the T4.4
 placeholder line-art; they follow one at a time, and the last two wait for
 the real flora, since a friend standing beside a placeholder plant would
 show the shared friend/flora scale wrongly. (Their COLOUR has been the
 settled one since 2026-08-17 on every screen — the placeholder line-art
-wears the dealt friend colour too, so only the shape is still standing in.)
+wears the same friend colour too, so only the shape is still standing in.)
 
 **THE CANON HOLDS ON THE WORKBENCH TOO (Kimia, 2026-08-17).** "Everywhere
 and always" has no exception for scaffolding. The T5.3e colour shelves were

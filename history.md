@@ -16,6 +16,8 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-13 (Kimia): the canon friend colours are picked at random; it
+  is fine for friends in her current game to change colour.
 - 2026-12-13 (Kimia): local community (T6.26, not yet built): friends
   float unboxed to the right of their species text, loosely spaced, and
   huddle tighter rather than drop below it; each friend's popup card gets
@@ -8370,3 +8372,10 @@ Checked in the browser: picked a colour, bought one, saw it in the Abode.
   drawing later must carry owned copies with it. The stall is now 45 cards.
   Checked in the browser: bought the bowl and a keepsake, saw them in the
   Abode, gave both back.
+
+- **T6.26b Canon friend colours** _(2026-12-13)_: the seeded shuffle in
+  `friendColours.js` became a written table, `FRIEND_COLOUR_CANON`, filled
+  at random once (Kimia: pick at random; fine if her current game's
+  friends change colour). Screens still pass a `worldSeed` prop to
+  `Friend`, which now ignores it.
+

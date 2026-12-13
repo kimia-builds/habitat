@@ -39,12 +39,8 @@ trail), not here._
       into spec §5 (Stream 2) and design-notes when built.
       - [x] **a. Each friend's own card text** _(done 2026-12-13; 55 blank
             slots, `story.friendNotes.*`, for Kimia to write)_
-      - [ ] **b. Canon colours.** Every individual wears one fixed colour
-            of the ten, the same in every game and on every screen; the
-            seeded shuffle goes (`friendColours.js` and its tests; no
-            siblings share a colour, as now). **Ask Kimia first** how to
-            fill the table: keep the colours in her game today (needs the
-            world seed from a backup file), or pick them herself.
+      - [x] **b. Canon colours** _(done 2026-12-13; the table was filled at
+            random, `FRIEND_COLOUR_CANON`)_
       - [ ] **c. Side by side, no boxes.** Species text on the left, its
             friends on the right, unboxed, evenly spread across the frame's
             full width (names stay under them). As the frame narrows the

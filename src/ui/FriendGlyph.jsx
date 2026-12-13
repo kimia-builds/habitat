@@ -5,8 +5,8 @@
 //
 // ITS COLOUR IS NO LONGER THE PLACEHOLDER'S OWN (2026-08-17). The form
 // here is still a stand-in for Kimia's real drawing, but the colour it
-// wears is the settled one: one of the ten friend colours, dealt to this
-// individual by this save's shuffle (friendColours.js). So a friend looks
+// wears is the settled one: one of the ten friend colours, this
+// individual's canon one (friendColours.js). So a friend looks
 // the same everywhere — the reveal, the Guest Book, the party — no two
 // individuals of a species share a colour, and swapping the real drawing
 // in later changes the shape without disturbing the palette.
@@ -216,18 +216,12 @@ const FORMS = {
 function FriendGlyph({
   category,
   individual = 1,
-  worldSeed,
   className = 'friend-glyph',
   ...rest
 }) {
   const key = FRIEND_CATEGORIES[category]?.key
-  // The colour is one of the ten friend colours (friendColours.js), dealt
-  // to this individual by this save's own shuffle — random from player to
-  // player, fixed within a game, and never twice within a species (Kimia,
-  // 2026-08-17). It replaces the free-roaming hue this placeholder used to
-  // roll for itself, so the line-art already wears the settled palette that
-  // the real drawings will wear when they land.
-  const colour = individualColour(key, individual, worldSeed)
+  // The individual's canon colour (friendColours.js).
+  const colour = individualColour(key, individual)
   return (
     <svg
       viewBox="0 0 24 24"

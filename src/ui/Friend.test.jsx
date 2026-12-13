@@ -61,9 +61,7 @@ describe('a friend', () => {
     expect(again).toEqual(first)
   })
 
-  it('deals a different hand in a different world', () => {
-    // The colours are seeded from the world seed, so two players' first plips
-    // are very unlikely to match — and a save always deals itself the same hand.
+  it('wears the same colour in every world', () => {
     const here = bodyFills(draw({ category: 0, individual: 1 }))
     cleanup()
     const elsewhere = bodyFills(
@@ -71,7 +69,7 @@ describe('a friend', () => {
         <Friend category={0} individual={1} worldSeed="another" base={10} />,
       ).container,
     )
-    expect(elsewhere).not.toEqual(here)
+    expect(elsewhere).toEqual(here)
   })
 
   it('keeps two friends on one page from borrowing each other ids', () => {

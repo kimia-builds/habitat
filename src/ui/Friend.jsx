@@ -10,7 +10,7 @@
 //                   cleaned bodies of cleanedFriends.js laid over it)
 //   the SIZE      — its place in the one scale the cast shares
 //                   (friendCanon.js), never a number typed in by hand
-//   the COLOUR    — the pastel this individual was dealt in this save
+//   the COLOUR    — the pastel this individual always wears
 //                   (friendColours.js), painted onto the trace's own greys
 //                   (friendPalettes.js)
 //
@@ -41,7 +41,6 @@ import { friendArt, friendBox } from './tracedFriends.js'
 /**
  * `category`   which species, as the game counts them (friend.category)
  * `individual` which one of that species, 1-based, in arrival order
- * `worldSeed`  this save's seed — it decides the colour this friend was dealt
  * `base`       how much room the LARGEST friend gets on this screen
  * `unit`       the unit `base` is in. 'rem' for a screen laid out in text
  *              sizes, which is most of them; 'px' for a screen whose scale is
@@ -59,7 +58,6 @@ import { friendArt, friendBox } from './tracedFriends.js'
 function Friend({
   category,
   individual = 1,
-  worldSeed,
   base,
   unit = 'rem',
   idPrefix = '',
@@ -73,7 +71,7 @@ function Friend({
   if (!art) return null
 
   const { Body, BodyDefs, Eyes, EyeDefs, frame } = art
-  const colour = individualColour(key, individual, worldSeed)
+  const colour = individualColour(key, individual)
   // The drawing's greys re-painted in this individual's colour. The aura is
   // painted inside the drawing from `palette.glow`, and the CSS drop-shadow
   // reads the same colour.
