@@ -16,6 +16,8 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-13 (Kimia): the Market's size slider is labelled "amount"
+  (Farsi: مقدار), not "size". Built.
 - 2026-12-12 (Kimia): new left-rail symbols for the five world pages —
   folded map, leaning cottage (abode), a plip (community), open book
   (library), basket (market). She disliked the old ringed planet, dome,

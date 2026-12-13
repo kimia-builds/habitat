@@ -84,7 +84,7 @@ describe('the stall', () => {
         {...spies}
       />,
     )
-    fireEvent.change(screen.getByRole('slider', { name: 'size' }), {
+    fireEvent.change(screen.getByRole('slider', { name: 'amount' }), {
       target: { value: '120' },
     })
     fireEvent.click(screen.getByRole('button', { name: /buy/ }))
@@ -155,7 +155,7 @@ describe('keepsakes at the stall', () => {
     const colours = screen.getAllByRole('radio')
     expect(colours).toHaveLength(4)
     fireEvent.click(colours[2])
-    fireEvent.change(screen.getByRole('slider', { name: 'size' }), {
+    fireEvent.change(screen.getByRole('slider', { name: 'amount' }), {
       target: { value: '90' },
     })
     fireEvent.click(screen.getByRole('button', { name: /buy/ }))

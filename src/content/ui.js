@@ -560,8 +560,8 @@ const DECK = {
   },
   'market.size': {
     note: 'Screen-reader name of the slider that sets how big an object is.',
-    en: 'size',
-    fa: 'اندازه',
+    en: 'amount',
+    fa: 'مقدار',
   },
   'market.colour': {
     note: 'Screen-reader name of the colour choices for a keepsake.',
