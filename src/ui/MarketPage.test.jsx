@@ -15,7 +15,9 @@ const handlers = () => ({
   onBack: vi.fn(),
 })
 
-const stall = [object('0:0', 6), object('0:1', 12), object('0:2', 18)]
+// The straight log, the pink smoke and the disc, each at the size its slider
+// starts on: 6, 12 and 18 fungi.
+const stall = [object('0:2', 6), object('0:1', 12), object('1:2', 18)]
 
 describe('the stall', () => {
   it('shows every offered object with its price in fungi', () => {
@@ -90,6 +92,29 @@ describe('the stall', () => {
     fireEvent.click(screen.getByRole('button', { name: /buy/ }))
     expect(spies.onBuy).toHaveBeenCalledWith(
       expect.objectContaining({ key: '0:2', size: 120 }),
+    )
+  })
+
+  it('prices by the size on the slider, and charges that price', () => {
+    const spies = handlers()
+    render(
+      <MarketPage
+        stall={[object('0:2', 6)]}
+        purchases={[]}
+        wallet={5}
+        worldSeed="seed"
+        {...spies}
+      />,
+    )
+    expect(screen.getByRole('button', { name: /buy/ }).disabled).toBe(true)
+    fireEvent.change(screen.getByRole('slider', { name: 'amount' }), {
+      target: { value: '75' },
+    })
+    fireEvent.click(
+      screen.getByRole('button', { name: 'buy a curiosity for 1 fungi' }),
+    )
+    expect(spies.onBuy).toHaveBeenCalledWith(
+      expect.objectContaining({ price: 1, size: 75 }),
     )
   })
 

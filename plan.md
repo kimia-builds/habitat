@@ -215,8 +215,8 @@ tracker. Everything after this is delight, informed by real use.
             of ObjectGlyph.jsx's line forms, and **all eight are on offer
             from the start**, a temporary state that deliberately ignores
             the one-region-at-a-time pool so she can play with them in the
-            game and learn what the market needs next. Prices stay the
-            placeholder 6 / 12 / 18 tiers until T6.1. When the Map work
+            game and learn what the market needs next. Prices follow size
+            since 2026-12-13 (spec §5). When the Map work
             lands the stall goes back to growing region by region.
             - [x] **The curiosities reach the game** _(done 2026-10-09 — the
                   Market stall and the Abode draw the eight real drawings, all

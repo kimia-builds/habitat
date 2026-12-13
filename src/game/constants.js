@@ -456,8 +456,25 @@ export const MARKET_ROTATION_LIVED_DAYS = 28
 export const MARKET_STALL_SIZE = 4
 export const MARKET_OBJECTS_PER_REGION = 3
 
-// Placeholder price tiers until T6.1 prices the real objects (Kimia's
-// call 2026-07-20). Each region offers one object per tier. Sized
+// Kimia's prices (2026-12-13), in whole fungi: [smallest, largest]. The
+// Market's size slider picks the price inside the range — bigger (or, for
+// the bowl and the specks, more) is dearer. A keepsake has one price,
+// MARKET_KEEPSAKE_PRICE below. Which drawing is in which family is in
+// market.js.
+export const MARKET_PRICE_RANGES = {
+  symbol: [4, 12], // the spiral, the six charms, the stars, arch, basket
+  smoke: [5, 15],
+  rock: [3, 18],
+  disc: [3, 18],
+  vessel: [2, 5], // by the amount of liquid
+  bark: [1, 6], // both logs
+  crystal: [7, 13], // the crystals and the pyramid
+  fungus: [1, 1], // one size, one price
+  specks: [3, 8], // by the number of specks
+}
+
+// Price tiers for pool slots that have no drawing yet (Kimia's call
+// 2026-07-20). Each region offers one object per tier. Sized
 // against the fungus income worked out at T3.1 (~15 fungi per
 // 28-lived-day rotation at Kimia's pace):
 //
@@ -470,8 +487,8 @@ export const MARKET_OBJECTS_PER_REGION = 3
 // spread) — these numbers are both.
 export const MARKET_PRICE_TIERS = [6, 12, 18]
 
-// A keepsake bought at the stall (2026-12-12). A placeholder like the tiers
-// above: one price for every plant, colour and size.
+// A keepsake bought at the stall (2026-12-12): Kimia's one price for every
+// plant and colour (2026-12-13).
 export const MARKET_KEEPSAKE_PRICE = 12
 
 // ───────────────────────── T4.6: home-screen cameos ─────────────────────────

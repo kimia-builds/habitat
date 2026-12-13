@@ -16,6 +16,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-13 (Kimia): Market prices follow size or amount, in whole fungi:
+  symbols (spiral, charms, stars, arch, basket) 4–12; smoke 5–15; rock and
+  disc 3–18; vessel 2–5; bark 1–6; crystals and pyramid 7–13; specks 3–8;
+  mushroom 1; keepsakes 12. The slider stays continuous.
 - 2026-12-13 (Kimia): keepsakes have canon sizes, so the stall offers no
   size slider for them. Copies bought at another size show at canon size.
   The same for the mushroom (the fungus curiosity).

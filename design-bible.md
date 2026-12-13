@@ -978,7 +978,8 @@ curve turns 110° from end to end and the grain bends with it
 
 **Scale & price.** Wide size range; **price correlates directly with
 physical size.** Since 2026-12-12 the buyer chooses each object's size
-on a slider; how price follows it is not yet decided. Keepsakes are the
+on a slider, and the price follows it in whole fungi (2026-12-13; the
+ranges are in spec.md §5). Keepsakes are the
 exception (2026-12-13), and so is the mushroom: each has one canon size.
 
 **What the slider changes (Kimia, 2026-12-13).** Usually the size of the

@@ -14,6 +14,7 @@ import {
   DRAWN_CURIOSITIES,
   playtestStall,
   keepsakesForSale,
+  priceForSize,
 } from './market.js'
 import {
   MAP_REGION_COUNT,
@@ -413,5 +414,35 @@ describe('keepsakes for sale', () => {
     expect(() => validatePurchases(owned)).not.toThrow()
     expect(() => validatePurchases([{ ...owned[0], colour: 'red' }])).toThrow()
     expect(sellObject(owned, 'k1')).toEqual([])
+  })
+})
+
+describe('prices by size (2026-12-13)', () => {
+  const sizes = { min: 60, max: 240 }
+
+  it('runs from the lowest price at the small end to the highest at the large', () => {
+    expect(priceForSize('spiral', 60, sizes)).toBe(4)
+    expect(priceForSize('spiral', 240, sizes)).toBe(12)
+    expect(priceForSize('stone-1', 100, { min: 100, max: 320 })).toBe(3)
+    expect(priceForSize('stone-1', 320, { min: 100, max: 320 })).toBe(18)
+  })
+
+  it('gives whole prices that never fall as the size grows, skipping none', () => {
+    const seen = []
+    for (let size = sizes.min; size <= sizes.max; size++) {
+      const price = priceForSize('crystal-blue', size, sizes)
+      if (price !== seen.at(-1)) seen.push(price)
+    }
+    expect(seen).toEqual([7, 8, 9, 10, 11, 12, 13])
+  })
+
+  it('prices the one-size mushroom at 1', () => {
+    expect(priceForSize('fungus', undefined, undefined)).toBe(1)
+  })
+
+  it('has a price for every drawing on sale', () => {
+    for (const drawing of Object.values(DRAWN_CURIOSITIES)) {
+      expect(priceForSize(drawing, 60, sizes)).toBeGreaterThan(0)
+    }
   })
 })

@@ -16,7 +16,7 @@
 // missable, so there is nothing to countdown to (no FOMO, spec §5).
 
 import { useState } from 'react'
-import { DRAWN_CURIOSITIES } from '../game/market.js'
+import { DRAWN_CURIOSITIES, priceForSize } from '../game/market.js'
 import Curiosity, { CuriosityDefs, curiositySizes } from './Curiosity.jsx'
 import DropGlyph from './DropGlyph.jsx'
 import Keepsake from './Keepsake.jsx'
@@ -65,7 +65,6 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
               <ul className="market-stall" aria-label={t('market.stall')}>
                 {stall.map((object) => {
                   const owned = ownedCounts.get(object.key) ?? 0
-                  const affordable = wallet >= object.price
                   const drawn = DRAWN_CURIOSITIES[object.key]
                   const keepsake = object.keepsakeRegion !== undefined
                   const colour = keepsake
@@ -74,6 +73,10 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                   // A keepsake has one canon size, so no slider.
                   const sizes = keepsake ? undefined : curiositySizes(drawn)
                   const size = sizes && (chosenSizes[object.key] ?? sizes.start)
+                  // A drawing's price follows its size; a keepsake's is fixed.
+                  const price =
+                    priceForSize(drawn, size, sizes) ?? object.price
+                  const affordable = wallet >= price
                   return (
                     <li key={object.key} className="market-item">
                       {keepsake ? (
@@ -150,7 +153,7 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                           kind="fungi"
                           className="market-price-glyph"
                         />
-                        {object.price}
+                        {price}
                       </span>
                       {owned > 0 && (
                         <span className="market-owned">
@@ -160,12 +163,13 @@ function MarketPage({ stall, purchases, wallet, worldSeed, onBuy, onBack }) {
                       <button
                         className="market-buy pebble"
                         aria-label={t('market.buyLabel', {
-                          price: object.price,
+                          price,
                         })}
                         disabled={!affordable}
                         onClick={() =>
                           onBuy({
                             ...object,
+                            price,
                             ...(size && { size }),
                             ...(colour && { colour }),
                           })

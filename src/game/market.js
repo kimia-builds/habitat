@@ -36,6 +36,7 @@ import {
   MAP_REGION_COUNT,
   MARKET_KEEPSAKE_PRICE,
   MARKET_OBJECTS_PER_REGION,
+  MARKET_PRICE_RANGES,
   MARKET_PRICE_TIERS,
   MARKET_ROTATION_LIVED_DAYS,
   MARKET_STALL_SIZE,
@@ -106,9 +107,61 @@ function parseObjectKey(key) {
   return { region: Number(match[1]), objectIndex: Number(match[2]) }
 }
 
-// One catalogue entry. The price comes straight from the placeholder
-// tiers — each region offers one object per tier, so the cheapest and
-// the dearest are always within the same neighbourhood.
+// ── Prices by size (Kimia, 2026-12-13) ──────────────────────────────
+
+// Which price family each drawing belongs to (the ranges themselves are
+// in constants.js).
+const PRICE_FAMILIES = {
+  symbol: [
+    'charm-crown',
+    'charm-cherry',
+    'charm-shell',
+    'charm-anchor',
+    'charm-shield',
+    'charm-key',
+    'star-nine',
+    'star-four',
+    'arch',
+    'basket',
+    'spiral',
+  ],
+  smoke: [
+    'smoke',
+    'smoke-orange',
+    'smoke-yellow',
+    'smoke-green',
+    'smoke-blue',
+    'smoke-purple',
+  ],
+  rock: ['stone-1', 'stone-2', 'stone-3'],
+  disc: ['oval-small', 'oval-large'],
+  vessel: ['vessel'],
+  bark: ['column-thin', 'column-tall', 'column-bent'],
+  crystal: ['crystal-orange', 'crystal-blue', 'triangle'],
+  fungus: ['fungus'],
+  specks: ['specks'],
+}
+
+// The whole-fungi price of a drawing at a slider position. The slider
+// stays smooth; its travel is cut into equal stretches, one per whole
+// price from the family's lowest to its highest. `sizes` is the slider's
+// { min, max }; without it (the mushroom) the price is the lowest.
+// Undefined for a drawing with no family, so the caller keeps its own.
+export function priceForSize(drawing, size, sizes) {
+  const family = Object.keys(PRICE_FAMILIES).find((name) =>
+    PRICE_FAMILIES[name].includes(drawing),
+  )
+  if (family === undefined) return undefined
+  const [low, high] = MARKET_PRICE_RANGES[family]
+  if (!sizes) return low
+  const travel = (size - sizes.min) / (sizes.max - sizes.min)
+  const steps = high - low + 1
+  const step = Math.floor(travel * steps)
+  return low + Math.min(steps - 1, Math.max(0, step))
+}
+
+// One catalogue entry. The price here is the tier price, which only an
+// undrawn slot sells at: a drawn one is priced by priceForSize above.
 export function catalogObject(region, objectIndex) {
   if (
     !Number.isInteger(region) ||

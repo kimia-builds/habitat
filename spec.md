@@ -485,8 +485,14 @@ opening its own growing world:
   can be tried (`playtestStall()` in `game/market.js`). Nothing below
   changes: it all applies again the day that function is deleted.
 - **Each object's size is chosen at the stall (2026-12-12):** a slider
-  under it, from small to large (keepsakes excepted: see below). The copy bought keeps that size. The
-  price does not yet depend on it (prices are still placeholders).
+  under it, from small to large (keepsakes excepted: see below). The copy bought keeps that size.
+- **The price follows the size (2026-12-13):** bigger, or more, is dearer.
+  The slider stays smooth; the price is a whole number of fungi, and each
+  price in an object's range covers an equal stretch of the slider. Ranges:
+  spiral and other symbols (charms, stars, arch, basket) 4–12; smoke 5–15;
+  rock 3–18; disc 3–18; vessel of liquid 2–5; bark (both logs) 1–6;
+  crystals and the pyramid 7–13; specks 3–8. The mushroom is 1 and a
+  keepsake 12, each in one size. A copy already bought keeps the price paid.
 - **What the slider changes depends on the object (2026-12-13):** most
   objects simply grow and shrink, and a line drawing's line grows with
   it. The spiral grows by adding yarn to its outer end, at one thickness.
