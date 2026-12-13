@@ -55,7 +55,7 @@ import { COMPOST_CRUMBLE_MS } from '../game/constants.js'
 import { DRAWN_CURIOSITIES } from '../game/market.js'
 import Curiosity, {
   CuriosityDefs,
-  curiosityCanonKey,
+  curiosityBox,
   curiosityColour,
 } from './Curiosity.jsx'
 import Find, { findBox, findColour } from './Find.jsx'
@@ -77,7 +77,7 @@ import { FRIEND_CATEGORIES } from '../game/constants.js'
 import { baseWhereSmallestIs } from './friendCanon.js'
 import { friendBox } from './tracedFriends.js'
 import { useText } from './language.jsx'
-import { objectDrawnBox, objectUnitScale } from './objectCanon.js'
+import { objectUnitScale } from './objectCanon.js'
 import { AbodeSky } from './sky.jsx'
 import { CANVAS_HEIGHT, CANVAS_VIEWBOX, CANVAS_WIDTH } from './worldCanvas.js'
 
@@ -483,7 +483,7 @@ function AbodePage({
       return keepsakeBox(item.keepsakeRegion, SCENE_BASE, item.size)
     const drawn = DRAWN_CURIOSITIES[item.objectKey]
     if (drawn) {
-      const { w, h } = objectDrawnBox(curiosityCanonKey(drawn), item.size)
+      const { w, h } = curiosityBox(drawn, item.size)
       const perUnit = objectUnitScale(SCENE_BASE)
       return { width: w * perUnit, height: h * perUnit }
     }

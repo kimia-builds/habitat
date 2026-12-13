@@ -160,14 +160,26 @@ function star(tips, inner, curve = false) {
   return `M${at(tips[0], 0)}${sides.join('')}Z`
 }
 
-// A spiral wound outwards from the middle, two and three quarter turns.
-const SPIRAL = Array.from({ length: 133 }, (_, i) => {
-  const angle = (i / 48) * Math.PI * 2
-  const radius = 4 + (i / 132) * 48
-  const x = 65 + radius * Math.cos(angle)
-  const y = 65 + radius * Math.sin(angle)
-  return `${x.toFixed(1)} ${y.toFixed(1)}`
-}).join('L')
+// A spiral of yarn (2026-12-13): the slider adds yarn to the outer end. The
+// thread stays one thickness and the rings stay one distance apart, so a
+// bigger spiral is a longer one, not a magnified one. `size` is its frame.
+const YARN_PITCH = 48 / 2.75 // gap between rings: the drawing Kimia picked
+const YARN_START = 4 // radius where the thread begins
+const YARN_REACH = 52 / CURIO_FRAME // outer radius, as a share of the frame
+
+function spiralPath(size) {
+  const turns = (size * YARN_REACH - YARN_START) / YARN_PITCH
+  const steps = Math.ceil(turns * 48)
+  const points = Array.from({ length: steps + 1 }, (_, i) => {
+    const turn = Math.min(i / 48, turns)
+    const angle = turn * Math.PI * 2
+    const radius = YARN_START + turn * YARN_PITCH
+    const x = size / 2 + radius * Math.cos(angle)
+    const y = size / 2 + radius * Math.sin(angle)
+    return `${x.toFixed(1)} ${y.toFixed(1)}`
+  })
+  return `M${points.join('L')}`
+}
 
 // The line drawings: paths only; Curiosity.jsx supplies the pen.
 const LINES = {
@@ -177,7 +189,6 @@ const LINES = {
   arch: 'M26 112V64a39 39 0 0 1 78 0v48H84V66a19 19 0 0 0-38 0v46zM26 88h20M84 88h20M28 48l18 10M102 48L84 58M65 25v22',
   basket:
     'M18 62h94M23 62l13 48h58l13-48M33 62c0-58 64-58 64 0M29 85q36 9 72 0M46 68l5 38M65 70v38M84 68l-5 38',
-  spiral: `M${SPIRAL}`,
 }
 
 const line = (d) =>
@@ -234,8 +245,15 @@ function Triangle({ colour, dark }) {
 
 const BOWL = 'M17 58C17 90 38 113 65 113S113 90 113 58z'
 
-// A rough stone bowl; `colour` is the liquid standing in it.
-function Vessel({ colour, dark }) {
+// How far along the Market's slider (60 to 240) this amount is, 0 to 1.
+const fill = (amount) => Math.min(1, Math.max(0, (amount - 60) / 180))
+
+// A rough stone bowl; `colour` is the liquid standing in it, and `amount` is
+// how much of it there is. The bowl itself never changes size.
+function Vessel({ colour, dark, amount }) {
+  // How far the surface has sunk below the rim, and how wide it is down there.
+  const sunk = 16 - 15.5 * fill(amount)
+  const rx = 39 - 6 * (1 - fill(amount))
   const mouth = `bowl-${useId().replace(/\W/g, '')}`
   const stone = dark ? FLORA_PARTY_DARK : MARKET_COLOURS.purple
   return (
@@ -259,13 +277,16 @@ function Vessel({ colour, dark }) {
         <g clipPath={`url(#${mouth})`}>
           <ellipse
             cx="65"
-            cy="62"
-            rx="39"
+            cy={58 + sunk}
+            rx={rx}
             ry="11.5"
             fill={dark ? FLORA_PARTY_DARK : colour}
           />
           {!dark && (
-            <g filter="url(#curio-art-blur)">
+            <g
+              filter="url(#curio-art-blur)"
+              transform={`translate(0 ${sunk - 4})`}
+            >
               <ellipse
                 cx="52"
                 cy="61"
@@ -377,17 +398,39 @@ const SPECKS = [
   [47, 32, 0.9, 'orange'],
 ]
 
-// Each speck glows its own colour.
-function Specks({ dark }) {
-  return SPECKS.map(([cx, cy, r, name]) => {
+// The dust for the bigger amounts: the drawn specks first, then more of the
+// same sizes and colours scattered through the same round patch, the same way
+// every time.
+const MOST_SPECKS = 180
+const DUST = (() => {
+  const all = [...SPECKS]
+  let seed = 7
+  const roll = () => (seed = (seed * 48271) % 2147483647) / 2147483647
+  for (let tries = 0; all.length < MOST_SPECKS && tries < 20000; tries++) {
+    const radius = 51 * Math.sqrt(roll())
+    const angle = roll() * Math.PI * 2
+    const x = Math.round(65 + radius * Math.cos(angle))
+    const y = Math.round(66 + radius * Math.sin(angle))
+    if (all.some(([px, py]) => Math.hypot(px - x, py - y) < 4)) continue
+    const [, , r, name] = SPECKS[all.length % SPECKS.length]
+    all.push([x, y, r, name])
+  }
+  return all
+})()
+
+// The amount the Market's slider starts at wears exactly the drawn specks.
+const speckCount = (amount) =>
+  Math.round(SPECKS.length * (amount / CURIO_FRAME) ** 2)
+
+// Each speck glows its own colour. The slider changes how many there are,
+// never how big each one is.
+function Specks({ dark, amount }) {
+  const shown = DUST.slice(0, speckCount(amount))
+  return ['yellow', 'pink', 'orange'].map((name) => {
     const colour = MARKET_COLOURS[name]
     return (
-      <circle
-        key={`${cx}-${cy}`}
-        cx={cx}
-        cy={cy}
-        r={r}
-        fill={dark ? FLORA_PARTY_DARK : colour}
+      <g
+        key={name}
         style={
           dark
             ? undefined
@@ -395,7 +438,19 @@ function Specks({ dark }) {
                 filter: `drop-shadow(0 0 2px ${colour}) drop-shadow(0 0 4px ${colour})`,
               }
         }
-      />
+      >
+        {shown
+          .filter((speck) => speck[3] === name)
+          .map(([cx, cy, r]) => (
+            <circle
+              key={`${cx}-${cy}`}
+              cx={cx}
+              cy={cy}
+              r={r}
+              fill={dark ? FLORA_PARTY_DARK : colour}
+            />
+          ))}
+      </g>
     )
   })
 }
@@ -409,6 +464,15 @@ const lineArt = (key, colour) => ({
 })
 const solidArt = (Art, colour) => ({ Art, colour: MARKET_COLOURS[colour] })
 
+// Things whose slider changes what is IN them; their own size stays put.
+const amountArt = (Art, colour) => ({ ...solidArt(Art, colour), amount: true })
+
+// The yarn spiral draws itself to whatever size it is asked for.
+function Yarn({ colour, pen, dark, size }) {
+  const Path = line(spiralPath(size))
+  return <Path colour={colour} pen={pen} dark={dark} />
+}
+
 export const CURIO_ART = {
   'star-nine': lineArt('star-nine', 'yellow'),
   'star-four': lineArt('star-four', 'blue'),
@@ -417,8 +481,8 @@ export const CURIO_ART = {
   arch: lineArt('arch', 'purple'),
   triangle: solidArt(Triangle, 'green'),
   basket: lineArt('basket', 'yellow'),
-  spiral: lineArt('spiral', 'pink'),
-  vessel: solidArt(Vessel, 'pink'),
+  spiral: { Art: Yarn, colour: MARKET_COLOURS.pink, line: true, yarn: true },
+  vessel: amountArt(Vessel, 'pink'),
   fungus: solidArt(Fungus, 'orange'),
-  specks: solidArt(Specks, 'yellow'),
+  specks: amountArt(Specks, 'yellow'),
 }

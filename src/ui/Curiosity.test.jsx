@@ -50,6 +50,8 @@ const DRAWN = [
   ...CHARMS,
 ]
 
+const boxWidth = (svg) => Number(svg.getAttribute('viewBox').split(' ')[2])
+
 function drawingFor(key, base = 100) {
   const { container } = render(
     <Curiosity objectKey={key} base={base} unit="px" />,
@@ -127,16 +129,17 @@ describe('a curiosity', () => {
 
   it('draws each charm object as its charm, in the charm colour, in one pen', () => {
     for (const [i, key] of CHARMS.entries()) {
-      const pen = drawingFor(key).querySelector('g > g')
-      expect(pen.getAttribute('stroke')).toBe('currentColor')
+      const svg = drawingFor(key)
+      const pen = svg.querySelector('[stroke="currentColor"]')
       expect(pen.style.color).not.toBe('')
       expect(pen.querySelectorAll('*').length).toBeGreaterThan(0)
-      // The pen is the same width on screen whatever the charm's size: the
-      // stroke times the scale is always the one line weight.
-      const k = Number(
-        /scale\(([\d.]+)\)/.exec(pen.getAttribute('transform'))[1],
-      )
-      expect(Number(pen.getAttribute('stroke-width')) * k).toBeCloseTo(6, 6)
+      // The line is the same share of every charm, whatever its size.
+      const scaleOf = (g) =>
+        Number(/scale\(([\d.]+)\)/.exec(g.getAttribute('transform'))[1])
+      const outer = svg.querySelector('g[transform]')
+      const width =
+        Number(pen.getAttribute('stroke-width')) * scaleOf(pen) * scaleOf(outer)
+      expect(width / boxWidth(svg)).toBeCloseTo(6 / 130, 6)
       expect(i).toBeLessThan(6)
     }
   })
@@ -242,7 +245,7 @@ describe('in party mode', () => {
         <Curiosity objectKey={key} base={100} unit="px" dark />,
       )
       const painted = CHARMS.includes(key)
-        ? container.querySelector('svg g g')
+        ? container.querySelector('svg [stroke]')
         : container.querySelector('[filter]')
       const paint = painted.getAttribute('fill')
       if (paint && paint !== 'none') expect(paint).toBe(FLORA_PARTY_DARK)
@@ -273,16 +276,61 @@ describe('the whole-drawing curiosities', () => {
 
   it('draws each one at its chosen size, grabbable over its whole frame', () => {
     for (const name of names) {
+      // The bowl and the specks stay put: their number is an amount.
+      const side = CURIO_ART[name].amount ? 130 : 200
       for (const dark of [false, true]) {
         const { container } = render(
           <Curiosity objectKey={name} base={100} size={200} dark={dark} />,
         )
         const svg = container.querySelector('svg')
-        expect(svg.getAttribute('viewBox')).toBe('0 0 200 200')
+        expect(svg.getAttribute('viewBox')).toBe(`0 0 ${side} ${side}`)
         expect(svg.querySelector('.curiosity-grab')).not.toBeNull()
         cleanup()
       }
     }
+  })
+
+  const drawnAt = (name, size) => {
+    cleanup()
+    return render(<Curiosity objectKey={name} base={100} size={size} />)
+      .container
+  }
+
+  it('grows the spiral by adding thread, not by thickening it', () => {
+    const [small, large] = [80, 240].map((size) => {
+      const path = drawnAt('spiral', size).querySelector('path')
+      return {
+        points: path.getAttribute('d').split('L').length,
+        pen: path.getAttribute('stroke-width'),
+      }
+    })
+    expect(large.points).toBeGreaterThan(small.points)
+    expect(large.pen).toBe(small.pen)
+  })
+
+  it('adds more specks, never bigger ones', () => {
+    const radii = (size) =>
+      [...drawnAt('specks', size).querySelectorAll('circle')].map((c) =>
+        Number(c.getAttribute('r')),
+      )
+    const [few, many] = [radii(60), radii(240)]
+    expect(many.length).toBeGreaterThan(few.length)
+    expect(Math.max(...many)).toBe(Math.max(...few))
+  })
+
+  it('raises the liquid as the amount grows, in a bowl that stays put', () => {
+    const surface = (size) => {
+      const container = drawnAt('vessel', size)
+      return {
+        box: container.querySelector('svg').getAttribute('viewBox'),
+        y: Number(
+          container.querySelector('g[clip-path] ellipse').getAttribute('cy'),
+        ),
+      }
+    }
+    const [low, high] = [surface(60), surface(240)]
+    expect(high.y).toBeLessThan(low.y)
+    expect(high.box).toBe(low.box)
   })
 
   it('wears none of its own colour in party mode', () => {

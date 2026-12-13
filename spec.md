@@ -481,6 +481,11 @@ opening its own growing world:
 - **Each object's size is chosen at the stall (2026-12-12):** a slider
   under it, from small to large. The copy bought keeps that size. The
   price does not yet depend on it (prices are still placeholders).
+- **What the slider changes depends on the object (2026-12-13):** most
+  objects simply grow and shrink, and a line drawing's line grows with
+  it. The spiral grows by adding yarn to its outer end, at one thickness.
+  The specks change in number, never in size, within one patch. The
+  bowl stays one size and the liquid in it rises and falls.
 - **Keepsakes are sold too (2026-12-12):** only those from plants whose
   keepsake has already dropped, so the stall spoils nothing. The buyer
   picks one of the four keepsake colours and a size. A bought keepsake is

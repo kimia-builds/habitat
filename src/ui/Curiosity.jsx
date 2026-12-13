@@ -189,9 +189,11 @@ function stoneOutline(box, seed) {
  * its whole frame (see `Curiosity` below): a charm is mostly gaps, and a finger
  * that lands between the cherries or inside the crown must still pick it up.
  *
- * THE LINE IS ONE WEIGHT ACROSS THE FAMILY, as surface detail is everywhere
- * else (objectCanon.js): 6 drawing units on the small charm and on the large
- * one, so the large charm is simply the bigger shape in the same pen.
+ * THE LINE GROWS WITH THE DRAWING (2026-12-13, "the line weight should remain
+ * proportionate to the size"): every line drawing is authored in the same
+ * CURIO_FRAME square with a 6-unit pen and then scaled whole, so a drawing
+ * twice the size wears a line twice as heavy. The yarn spiral is the one
+ * exception: its thread is one thickness, because it grows by getting longer.
  */
 const CHARM_LINE = 6
 
@@ -449,6 +451,19 @@ export function curiositySizes(key) {
 }
 
 /**
+ * The room an object takes, in drawing units, at the size chosen for it. The
+ * bowl and the specks stay one size whatever the slider says: there the
+ * chosen number is an amount, not a size.
+ */
+export function curiosityBox(key, size) {
+  const recipe = RECIPES[key]
+  return objectDrawnBox(
+    curiosityCanonKey(key),
+    recipe?.art?.amount ? undefined : size,
+  )
+}
+
+/**
  * The <defs> a page needs before it can draw these — one filter per surface any
  * of the objects on it actually uses. Screens mount this rather than importing
  * textures.jsx themselves: a screen should not have to know that a column is
@@ -555,8 +570,7 @@ function Curiosity({
   // Almost always the object's own key. The three stones are the exception:
   // they are three objects at one canon size, so they say which entry they
   // take their size from (see RECIPES).
-  const sizeKey = recipe.canon ?? objectKey
-  const box = objectDrawnBox(sizeKey, size)
+  const box = curiosityBox(objectKey, size)
   const surface = SURFACES[recipe.surface]
   const { w, h } = box
   // What this screen's base makes of it. The viewBox stays the drawn box, so
@@ -577,13 +591,20 @@ function Curiosity({
    * the drawing's units and broken the very rule above.
    */
   if (recipe.art) {
-    const { Art, line } = recipe.art
-    const k = w / CURIO_FRAME
+    const { Art, line, yarn } = recipe.art
+    const scale = `scale(${w / CURIO_FRAME})`
     const art = (
-      <g transform={`scale(${k})`}>
-        <Art colour={recipe.colour} dark={dark} pen={CHARM_LINE / k} />
-      </g>
+      <Art
+        colour={recipe.colour}
+        dark={dark}
+        pen={CHARM_LINE}
+        size={w}
+        amount={size ?? CURIO_FRAME}
+      />
     )
+    // The wobble sits INSIDE the scaling, so it grows with the drawing too.
+    // The yarn draws itself at full size, so it is not scaled at all.
+    const wobbled = line ? <g filter="url(#curio-charm-wobble)">{art}</g> : art
     return (
       <svg
         viewBox={`0 0 ${w} ${h}`}
@@ -603,14 +624,14 @@ function Curiosity({
           height={h}
           fill="transparent"
         />
-        {line ? <g filter="url(#curio-charm-wobble)">{art}</g> : art}
+        {yarn ? wobbled : <g transform={scale}>{wobbled}</g>}
       </svg>
     )
   }
   if (recipe.charm) {
-    // The charm's own drawing is 24 units across; scale it to fill the frame,
-    // and divide the pen by the same factor so the line stays CHARM_LINE.
-    const k = w / 24
+    // The charm's own drawing is 24 units across. It is brought up to the
+    // shared square (pen CHARM_LINE there) and then scaled whole.
+    const k = CURIO_FRAME / 24
     return (
       <svg
         viewBox={`0 0 ${w} ${h}`}
@@ -631,19 +652,22 @@ function Curiosity({
           height={h}
           fill="transparent"
         />
-        <g filter={`url(#curio-${recipe.surface})`}>
-          <g
-            transform={`scale(${k})`}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={CHARM_LINE / k}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{
-              color: dark ? FLORA_PARTY_DARK : recipe.colour,
-            }}
-          >
-            {OBJECT_SHAPE_OVERRIDES[recipe.charm] ?? CHARM_SHAPES[recipe.charm]}
+        <g transform={`scale(${w / CURIO_FRAME})`}>
+          <g filter={`url(#curio-${recipe.surface})`}>
+            <g
+              transform={`scale(${k})`}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={CHARM_LINE / k}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{
+                color: dark ? FLORA_PARTY_DARK : recipe.colour,
+              }}
+            >
+              {OBJECT_SHAPE_OVERRIDES[recipe.charm] ??
+                CHARM_SHAPES[recipe.charm]}
+            </g>
           </g>
         </g>
       </svg>

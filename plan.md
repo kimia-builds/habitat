@@ -233,6 +233,8 @@ tracker. Everything after this is delight, informed by real use.
                   Kimia's numbers. Build notes in history.md)_
             - [x] **Six smokes, symbol colours, size slider** _(done
                   2026-12-12; see history.md)_
+            - [x] **What the slider changes, object by object** _(done
+                  2026-12-13; see history.md)_
             - [ ] **Still to come** (Kimia, 2026-12-12) — colours for the
                   columns, discs and stones (she assigns them); curved bark
                   logs; arches, triangles, stars, crystals.

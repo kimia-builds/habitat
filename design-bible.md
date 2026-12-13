@@ -980,6 +980,14 @@ curve turns 110° from end to end and the grain bends with it
 physical size.** Since 2026-12-12 the buyer chooses each object's size
 on a slider; how price follows it is not yet decided.
 
+**What the slider changes (Kimia, 2026-12-13).** Usually the size of the
+whole drawing, and line drawings (charms, stars, arch, basket) keep their
+line in proportion: 6 units of line on a 130 square, at every size. Three
+differ. The spiral is a thread that gets longer: more turns, one
+thickness, one gap between rings. The specks get more numerous (about 11
+to 177), never bigger, in the same patch. The bowl never changes size;
+its liquid goes from a small puddle to brimming.
+
 **Sizes are canon, and they live in `src/ui/objectCanon.js`** (T5.3j,
 2026-09-01) — the third file in the one sizing scale, beside
 `friendCanon.js` and `floraCanon.js`, exactly as `floraCanon.js`

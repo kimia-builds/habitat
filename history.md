@@ -16,6 +16,11 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-13 (Kimia, approved on a demo page): the Market slider changes
+  each object in its own way. The spiral adds yarn; the specks change in
+  number, not size; the bowl's liquid rises and falls in a bowl that
+  stays put; other drawings grow and shrink, their line weight staying in
+  proportion.
 - 2026-12-13 (Kimia): the canon friend colours are picked at random; it
   is fine for friends in her current game to change colour.
 - 2026-12-13 (Kimia): local community (T6.26, not yet built): friends
@@ -8379,3 +8384,11 @@ Checked in the browser: picked a colour, bought one, saw it in the Abode.
   friends change colour). Screens still pass a `worldSeed` prop to
   `Friend`, which now ignores it.
 
+- **What the slider changes** _(2026-12-13)_: `curioArt.jsx` marks the
+  spiral as `yarn` (it draws itself at the chosen size) and the bowl and
+  specks as `amount` (the chosen number fills them; `curiosityBox` keeps
+  their frame at canon size, on the stall and in the Abode). Other line
+  drawings and charms are authored in the 130 square with a 6-unit pen
+  and scaled whole, wobble included. So the small charms start thinner
+  than before and the large ones heavier. No save-data change: copies
+  already bought keep their number and read it the new way.
