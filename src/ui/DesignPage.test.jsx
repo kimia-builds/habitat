@@ -64,9 +64,9 @@ describe('DesignPage workbench', () => {
       [
         ...waiting.map((f) => `textures — ${f}`),
         'curiosities',
-        // opened 2026-12-13: the two star curiosities
+        // opened 2026-12-13: the two stars, and one draft of each other object
         'star curiosities',
-        'crystal curiosities',
+        'curiosity drafts',
         // opened 2026-11-15: cleaned friends beside shaded pastel flora
         'friends and flora, one recipe',
       ].sort(),

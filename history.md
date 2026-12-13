@@ -16,6 +16,11 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-13 (Kimia, judged on the workbench): the crystal cluster is shape
+  J ("the book's cluster"), in orange and in blue, with a grain texture and
+  no dark lines between the faces (they read as cartoony). From here the
+  workbench shows one draft of each object on one sheet, for feedback on
+  each, not several options per object.
 - 2026-12-13 (Kimia, judged on the workbench): the stars are A (nine points,
   as drawn in the books) and F (four points, tall and narrow).
 - 2026-12-13 (Kimia): towards the 48 curiosities, keepsakes counted: a
