@@ -32,6 +32,30 @@ trail), not here._
    what and why. Commits are our save points.
 7. If a session goes sideways: stop, `git reset` to the last good
    commit, break the task smaller, try again.
+- [ ] **T6.26 Local community: friends beside their words** _(Kimia's
+      brief, 2026-12-13)_ — one slice per session, in this order. Each
+      reads only `GuestBookPage.jsx`, its test, the `.guestbook-*` rules
+      in index.css, and what it names below. Each folds its own decision
+      into spec §5 (Stream 2) and design-notes when built.
+      - [ ] **a. Each friend's own card text.** 55 blank slots in the copy
+            deck, one per individual, which Kimia writes. The popup card
+            shows that friend's own words and no longer the species text;
+            the species text stays on the page. A blank slot shows nothing.
+      - [ ] **b. Canon colours.** Every individual wears one fixed colour
+            of the ten, the same in every game and on every screen; the
+            seeded shuffle goes (`friendColours.js` and its tests; no
+            siblings share a colour, as now). **Ask Kimia first** how to
+            fill the table: keep the colours in her game today (needs the
+            world seed from a backup file), or pick them herself.
+      - [ ] **c. Side by side, no boxes.** Species text on the left, its
+            friends on the right, unboxed, evenly spread across the frame's
+            full width (names stay under them). As the frame narrows the
+            friends close into a tighter huddle and never drop below the
+            text. Check at 740px and full width; mirrors in Farsi.
+      - [ ] **d. Loosen the huddle.** Friends sit at staggered heights and
+            spacings instead of one straight line, still evenly spread and
+            never covering a name. Placement is fixed, not re-rolled on
+            each visit. Kimia judges it on the live site.
 
 ---
 

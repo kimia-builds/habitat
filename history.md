@@ -16,6 +16,11 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-13 (Kimia): local community (T6.26, not yet built): friends
+  float unboxed to the right of their species text, loosely spaced, and
+  huddle tighter rather than drop below it; each friend's popup card gets
+  its own text instead of the species text; friend colours become canon
+  instead of dealt from the world seed.
 - 2026-12-13 (Kimia, judged on the workbench): the crystal cluster is shape
   J ("the book's cluster"), in orange and in blue, with a grain texture and
   no dark lines between the faces (they read as cartoony). From here the
