@@ -1077,6 +1077,9 @@ body {
 /* T4.4: the Guest Book — visual-first like the ground and the shelf:
    art and names, bare when no friend has arrived yet. */
 .guestbook-book {
+  /* The whole width of the frame, however few friends there are (the frame
+     would otherwise shrink the book to its contents, against the left). */
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   gap: var(--space-7);

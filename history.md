@@ -8420,3 +8420,8 @@ Checked in the browser: picked a colour, bought one, saw it in the Abode.
   all 55 friends: no overlaps at 1280px or 760px, one line per species at
   1280px, a card opens on a real click. Kimia judges the look on the live
   site.
+- **T6.26d follow-up: the book fills the frame** _(2026-12-13)_: Kimia saw
+  the right side left blank. `.page-box` aligns its contents to the start,
+  so `.guestbook-book` was only as wide as its longest row; with all 55
+  friends that hid it. It now stretches, so friends spread over the whole
+  frame and close up only as it narrows.
