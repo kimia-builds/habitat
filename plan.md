@@ -334,8 +334,8 @@ tracker. Everything after this is delight, informed by real use.
             with a little new drawing, not 40 new drawings. Which objects
             go in which region is decided here (part of T6.1).
             **Chosen 2026-12-13:** 11 more objects (design-bible §10a);
-            the rest left undefined. Drawn in slices on the workbench,
-            the two stars first.
+            the rest left undefined. **All 11 drawn and on the temporary
+            stall (2026-12-13)**; region assignment still open.
       - [x] **T5.3n The reading material** _(done 2026-10-11 — beaded spines and
             covers with a wavy masthead band, almost solid; purple
             magazines, aquamarine novels, baby-pink dictionaries, five

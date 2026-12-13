@@ -87,11 +87,15 @@ export function keepsakeRegionOf(key) {
 export function keepsakesForSale(completions) {
   return [...regionsWith(completions, 'keepsake')]
     .sort((a, b) => a - b)
-    .map((region) => ({
-      key: `keepsake:${region}`,
-      keepsakeRegion: region,
-      price: MARKET_KEEPSAKE_PRICE,
-    }))
+    .map(keepsakeOffer)
+}
+
+function keepsakeOffer(region) {
+  return {
+    key: `keepsake:${region}`,
+    keepsakeRegion: region,
+    price: MARKET_KEEPSAKE_PRICE,
+  }
 }
 
 function parseObjectKey(key) {
@@ -200,6 +204,20 @@ export const DRAWN_CURIOSITIES = {
   '6:0': 'smoke-purple',
   // The curved log (2026-12-12).
   '6:1': 'column-bent',
+  // The stars and the drawings of 2026-12-13. Which region each belongs to is
+  // still to be settled (T6.1); a bought copy remembers its slot, so moving
+  // one of these later must carry the copies already owned with it.
+  '6:2': 'star-nine',
+  '7:0': 'star-four',
+  '7:1': 'crystal-orange',
+  '7:2': 'crystal-blue',
+  '8:0': 'arch',
+  '8:1': 'triangle',
+  '8:2': 'basket',
+  '9:0': 'spiral',
+  '9:1': 'vessel',
+  '9:2': 'fungus',
+  '10:0': 'specks',
 }
 
 // TEMPORARY (Kimia, 2026-10-09). Until the Map work lands, the stall
@@ -230,13 +248,30 @@ const PLAYTEST_SLOTS = [
   '4:1',
   '2:2',
   '4:0',
+  '6:2',
+  '7:0',
+  '7:1',
+  '7:2',
+  '8:0',
+  '8:1',
+  '8:2',
+  '9:0',
+  '9:1',
+  '9:2',
+  '10:0',
 ]
 
 export function playtestStall() {
-  return PLAYTEST_SLOTS.map((key) => {
+  const objects = PLAYTEST_SLOTS.map((key) => {
     const { region, objectIndex } = parseObjectKey(key)
     return catalogObject(region, objectIndex)
   })
+  // Every keepsake too, dropped or not (Kimia, 2026-12-13), so the buying of
+  // them can be tried. The real rule is keepsakesForSale, above.
+  const keepsakes = Array.from({ length: MAP_REGION_COUNT }, (_, region) =>
+    keepsakeOffer(region),
+  )
+  return [...objects, ...keepsakes]
 }
 
 // ── Purchases (stored in the envelope, storage v7) ──────────────────

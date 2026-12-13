@@ -41,7 +41,7 @@ const objectItem = (id, over = {}) => ({
   id,
   // A slot with no drawing yet, so these tests keep the placeholder
   // glyph's known size; the drawn curiosities have their own tests below.
-  objectKey: '9:0',
+  objectKey: '15:2',
   price: 12,
   boughtAt: 5000,
   x: 0.3,

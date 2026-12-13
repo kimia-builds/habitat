@@ -62,7 +62,6 @@ import { regionsWith } from './game/discoveries.js'
 import { friendsFrom, withFriendDrop } from './game/friends.js'
 import {
   buyObject,
-  keepsakesForSale,
   playtestStall,
   sellObject,
   walletBalance,
@@ -2145,17 +2144,18 @@ function AppBody({ data, setData }) {
   // with history, undo and all. Only the purchases list remembers what
   // Kimia owns; the wallet is the same derivation, drops minus owned.
   if (page === 'market') {
-    // TEMPORARY (Kimia, 2026-10-09): the stall shows all eight drawn
-    // curiosities from the start instead of the rotating, region-grown
-    // pool — see playtestStall() in game/market.js, which goes when the
-    // Map work lands (and the rotation and pool derivations come back).
+    // TEMPORARY (Kimia, 2026-10-09; widened 2026-12-13): the stall shows every
+    // drawn curiosity and every keepsake from the start instead of the
+    // rotating, region-grown pool — see playtestStall() in game/market.js,
+    // which goes when the real rotating stall comes in (keepsakesForSale then
+    // returns too).
     return (
       <>
         {appHeader}
         <main className="app">
           {overlays}
           <MarketPage
-            stall={[...playtestStall(), ...keepsakesForSale(played)]}
+            stall={playtestStall()}
             purchases={data.purchases}
             wallet={walletBalance(played, data.purchases)}
             worldSeed={data.worldSeed}

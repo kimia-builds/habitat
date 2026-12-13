@@ -472,11 +472,12 @@ opening its own growing world:
   rotating every **4 weeks of lived days** — 28 _lived days_, not
   calendar days. Days with no habits marked don't advance the rotation
   clock.
-- **TEMPORARY (2026-10-09):** until the Map work lands, the stall shows
-  every drawn curiosity all at once, from the start, ignoring the
-  rotation and the pool's growth, so they can be played with in the game
-  (`playtestStall()` in `game/market.js`). Nothing below changes: it all
-  applies again the day that function is deleted.
+- **TEMPORARY (2026-10-09, widened 2026-12-13):** until the real
+  rotating stall comes in, the stall shows every drawn curiosity **and
+  every keepsake** all at once, from the start, ignoring the rotation,
+  the pool's growth and whether a keepsake has dropped, so buying them
+  can be tried (`playtestStall()` in `game/market.js`). Nothing below
+  changes: it all applies again the day that function is deleted.
 - **Each object's size is chosen at the stall (2026-12-12):** a slider
   under it, from small to large. The copy bought keeps that size. The
   price does not yet depend on it (prices are still placeholders).

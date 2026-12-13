@@ -143,7 +143,9 @@ built on top of a live, in-use app.
   Opening one shows its pages in a childlike handwriting: what you can
   read inside grows through six reading stages as your literacy does,
   from pictures only towards full sentences. Still to come in M5
-  are the giant landmark flora and the rest of the market's objects.
+  are the giant landmark flora and the market's last few objects. For now
+  the market stall shows everything it has at once, keepsakes included,
+  while buying is being tried out.
 - **M6 — under way alongside M5.** Content pools, pacing tune-ups and
   portfolio polish are still ahead, but a good deal of it has shipped
   out of order, as things came up in daily use. The error-boundary

@@ -52,9 +52,6 @@
 
 import Curiosity, { CuriosityDefs, curiosityCanonKey } from './Curiosity.jsx'
 import { OBJECT_CANON, objectSize } from './objectCanon.js'
-import { MARKET_COLOURS } from './marketColours.js'
-import { STAR_CANDIDATES } from './starCandidates.js'
-import CuriosityDrafts from './CuriosityDrafts.jsx'
 import { baseWhereSmallestIs } from './friendCanon.js'
 import { TEXTURES, TextureDefs, pumicePits } from './textures.jsx'
 import { eyeToneFor } from './eye.jsx'
@@ -328,60 +325,10 @@ function OneRecipeShelf() {
   )
 }
 
-// The two star curiosities (T5.3m), at the size a middle charm stands on the
-// Abode, in the charms' pen and wobble (the filter is the curiosity shelf's).
-function StarShelf() {
-  return (
-    <section className="design-family" aria-label="star curiosities">
-      <h3>star curiosities</h3>
-      <ul
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '2rem',
-          listStyle: 'none',
-          padding: 0,
-        }}
-      >
-        {STAR_CANDIDATES.map(({ id, name, colour, d }) => (
-          <li key={id} style={{ width: '10rem', textAlign: 'center' }}>
-            <svg
-              viewBox="0 0 130 130"
-              width="130"
-              height="130"
-              aria-hidden="true"
-            >
-              <path
-                d={d}
-                fill="none"
-                stroke={MARKET_COLOURS[colour]}
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                filter="url(#curio-charm-wobble)"
-              />
-            </svg>
-            <p className="curio-name">
-              {id} · {name}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
 function DesignPage({ onBack }) {
   return (
     <section className="stub-page design-page">
       <h2>design assets</h2>
-
-      <section className="design-family" aria-label="curiosity drafts">
-        <h3>curiosity drafts</h3>
-        <CuriosityDrafts />
-      </section>
-
-      <StarShelf />
 
       <OneRecipeShelf />
 

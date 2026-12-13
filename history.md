@@ -21,6 +21,9 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   huddle tighter rather than drop below it; each friend's popup card gets
   its own text instead of the species text; friend colours become canon
   instead of dealt from the world seed.
+- 2026-12-13 (Kimia): all 11 approved objects go into the Market, and for
+  now every keepsake is on sale, dropped or not, so the buying can be tried
+  before the rotating stall comes in.
 - 2026-12-13 (Kimia): the round specks are only tiny, evenly spread
   specks, glowing (no larger circles). The rest of the drafts sheet is
   accepted.
@@ -8357,3 +8360,13 @@ Checked in the browser: picked a colour, bought one, saw it in the Abode.
   (Claude never writes the story). The Guest Book popup reads the
   friend's own slot; the species text (`friendCards`) now shows only
   under its heading. A blank slot shows no text at all.
+
+- **T5.3m The approved objects on the stall** _(2026-12-13)_: the drafts
+  moved from the workbench into `ui/curioArt.jsx` (whole drawings in a 130
+  frame; line ones use the charms' pen), eleven new pool slots from '6:2'
+  to '10:0', one shared canon size (`curio`, 130, slider 60–240, a
+  proposal). Prices follow the slot's placeholder tier. Which region each
+  belongs to is still open; a bought copy remembers its slot, so moving a
+  drawing later must carry owned copies with it. The stall is now 45 cards.
+  Checked in the browser: bought the bowl and a keepsake, saw them in the
+  Abode, gave both back.

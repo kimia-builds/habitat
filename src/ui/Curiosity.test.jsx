@@ -16,6 +16,8 @@ import Curiosity, {
 } from './Curiosity.jsx'
 import { objectDrawnBox, objectSize } from './objectCanon.js'
 import { FLORA_PARTY_DARK } from './floraColours.js'
+import { CURIO_ART } from './curioArt.jsx'
+import { MARKET_COLOURS } from './marketColours.js'
 
 afterEach(cleanup)
 
@@ -226,7 +228,9 @@ describe('the pool slots that wear drawings', () => {
     const { DRAWN_CURIOSITIES } = await import('../game/market.js')
     const named = Object.values(DRAWN_CURIOSITIES)
     for (const key of named) expect(curiosityRecipe(key)).toBeDefined()
-    expect([...named].sort()).toEqual([...DRAWN].sort())
+    expect([...named].sort()).toEqual(
+      [...DRAWN, ...Object.keys(CURIO_ART)].sort(),
+    )
   })
 })
 
@@ -259,6 +263,53 @@ describe('in party mode', () => {
       const id = filter.slice('url(#'.length, -1)
       expect(id).toMatch(/-dark$/)
       expect(container.querySelector(`filter#${id}`)).not.toBeNull()
+    }
+  })
+})
+
+// The whole-drawing curiosities (curioArt.jsx, 2026-12-13).
+describe('the whole-drawing curiosities', () => {
+  const names = Object.keys(CURIO_ART)
+
+  it('draws each one at its chosen size, grabbable over its whole frame', () => {
+    for (const name of names) {
+      for (const dark of [false, true]) {
+        const { container } = render(
+          <Curiosity objectKey={name} base={100} size={200} dark={dark} />,
+        )
+        const svg = container.querySelector('svg')
+        expect(svg.getAttribute('viewBox')).toBe('0 0 200 200')
+        expect(svg.querySelector('.curiosity-grab')).not.toBeNull()
+        cleanup()
+      }
+    }
+  })
+
+  it('wears none of its own colour in party mode', () => {
+    for (const name of names) {
+      const { container } = render(
+        <Curiosity objectKey={name} base={100} dark />,
+      )
+      for (const colour of Object.values(MARKET_COLOURS)) {
+        expect(container.innerHTML).not.toContain(colour)
+      }
+      cleanup()
+    }
+  })
+
+  it('has every filter it names defined on the page', () => {
+    for (const name of names) {
+      const { container } = render(
+        <>
+          <CuriosityDefs keys={[name]} />
+          <Curiosity objectKey={name} base={100} />
+        </>,
+      )
+      const used = [...container.innerHTML.matchAll(/url\(#(curio-[^)]+)\)/g)]
+      for (const [, id] of used) {
+        expect(container.querySelector(`[id="${id}"]`)).not.toBeNull()
+      }
+      cleanup()
     }
   })
 })

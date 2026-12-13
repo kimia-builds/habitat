@@ -34,6 +34,7 @@
 import { Fragment, useId } from 'react'
 import { CHARM_SHAPES, OBJECT_SHAPE_OVERRIDES } from './CharmSymbol.jsx'
 import { MARKET_COLOURS } from './marketColours.js'
+import { CURIO_ART, CURIO_FRAME, CurioArtFilters } from './curioArt.jsx'
 import { FLORA_PARTY_DARK } from './floraColours.js'
 import {
   OBJECT_SIZE_RANGES,
@@ -221,7 +222,19 @@ const charm = (number, colour, canon) => ({
   canon,
 })
 
+// A drawing from curioArt.jsx. Line ones are drawn with the charms' pen and
+// wobble; solid ones bring their own filters. All stand in one square frame.
+const drawing = (name) => ({
+  art: CURIO_ART[name],
+  colour: CURIO_ART[name].colour,
+  surface: CURIO_ART[name].line ? 'charm-wobble' : 'curio-art',
+  canon: 'curio',
+})
+
 const RECIPES = {
+  ...Object.fromEntries(
+    Object.keys(CURIO_ART).map((name) => [name, drawing(name)]),
+  ),
   'charm-crown': charm(1, 'yellow', 'charm-large'),
   'charm-cherry': charm(2, 'orange', 'charm-small'),
   'charm-shell': charm(3, 'pink', 'charm-medium'),
@@ -341,6 +354,12 @@ const SURFACES = {
     DarkFilter: ({ id }) => (
       <BarkFilter id={id} light={FLORA_PARTY_DARK} turn="vertical" />
     ),
+  },
+  // The whole-drawing curiosities (curioArt.jsx) share one set of filters.
+  'curio-art': {
+    glow: false,
+    colour: null,
+    Filter: () => <CurioArtFilters />,
   },
   // Pores worn as pits rather than as raised bumps — Kimia's call when asked
   // how they should read on a solid disc (textures.jsx says how it is done).
@@ -557,6 +576,37 @@ function Curiosity({
    * `overflow: visible` rather than a padded viewBox, which would have changed
    * the drawing's units and broken the very rule above.
    */
+  if (recipe.art) {
+    const { Art, line } = recipe.art
+    const k = w / CURIO_FRAME
+    const art = (
+      <g transform={`scale(${k})`}>
+        <Art colour={recipe.colour} dark={dark} pen={CHARM_LINE / k} />
+      </g>
+    )
+    return (
+      <svg
+        viewBox={`0 0 ${w} ${h}`}
+        x={x}
+        y={y}
+        width={`${drawn.w}${unit}`}
+        height={`${drawn.h}${unit}`}
+        className={className}
+        style={{ overflow: 'visible' }}
+        aria-hidden="true"
+        {...rest}
+      >
+        {/* Grabbable over the whole frame, gaps included (as the charms). */}
+        <rect
+          className="curiosity-grab"
+          width={w}
+          height={h}
+          fill="transparent"
+        />
+        {line ? <g filter="url(#curio-charm-wobble)">{art}</g> : art}
+      </svg>
+    )
+  }
   if (recipe.charm) {
     // The charm's own drawing is 24 units across; scale it to fill the frame,
     // and divide the pen by the same factor so the line stays CHARM_LINE.

@@ -2692,7 +2692,7 @@ describe('the Market (T4.3b)', () => {
     fireEvent.click(meters().getByRole('button', { name: /wallet balance/ }))
     expect(screen.getByRole('heading', { name: 'local market' })).toBeDefined()
     const buttons = screen.getAllByRole('button', { name: /^buy a curiosity/ })
-    expect(buttons).toHaveLength(18)
+    expect(buttons).toHaveLength(45)
     expect(buttons.every((button) => button.disabled)).toBe(true)
   })
 })

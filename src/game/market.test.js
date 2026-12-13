@@ -334,14 +334,34 @@ describe('validatePurchases', () => {
 // TEMPORARY (Kimia, 2026-10-09): the stall of all the drawn curiosities.
 // Delete with playtestStall() when the Map work lands.
 describe('the playtest stall', () => {
-  it('offers only drawn curiosities, each once, at a real tier', () => {
+  it('offers drawn curiosities, each once, at a real tier', () => {
     const stall = playtestStall()
-    expect(stall).toHaveLength(18)
-    expect(new Set(stall.map((object) => object.key)).size).toBe(18)
-    for (const object of stall) {
+    const objects = stall.filter((o) => o.keepsakeRegion === undefined)
+    expect(objects).toHaveLength(29)
+    expect(new Set(stall.map((object) => object.key)).size).toBe(stall.length)
+    for (const object of objects) {
       expect(DRAWN_CURIOSITIES[object.key]).toBeDefined()
       expect(MARKET_PRICE_TIERS).toContain(object.price)
     }
+  })
+
+  it('offers every keepsake, dropped or not', () => {
+    const keepsakes = playtestStall().filter(
+      (object) => object.keepsakeRegion !== undefined,
+    )
+    expect(keepsakes.map((o) => o.keepsakeRegion)).toEqual([
+      ...Array(MAP_REGION_COUNT).keys(),
+    ])
+  })
+
+  it('lets any copy from the stall be bought, saved and checked', () => {
+    let owned = []
+    for (const [i, object] of playtestStall().entries()) {
+      owned = buyObject(owned, object, 100, 1, `p${i}`)
+    }
+    expect(() => validatePurchases(owned)).not.toThrow()
+    for (const purchase of owned) owned = sellObject(owned, purchase.id)
+    expect(owned).toEqual([])
   })
 
   it('gives every drawn slot a look of its own, none twice', () => {

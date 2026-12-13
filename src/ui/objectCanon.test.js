@@ -34,6 +34,8 @@ describe('the object canon', () => {
       'charm-small',
       'charm-medium',
       'charm-large',
+      // The whole-drawing curiosities' one square frame (2026-12-13).
+      'curio',
     ])
   })
 

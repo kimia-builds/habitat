@@ -100,6 +100,9 @@ const SIZES_IN_ABODE_PX = {
   'charm-small': { w: 80, h: 80 },
   'charm-medium': { w: 120, h: 120 },
   'charm-large': { w: 180, h: 180 },
+  // The whole-drawing curiosities (curioArt.jsx, 2026-12-13): the square
+  // frame Kimia judged them in on the workbench.
+  curio: { w: 130, h: 130 },
 }
 
 // THE CANON. Unlike the flora (a height each) and the friends (a width each),
@@ -131,6 +134,7 @@ export const OBJECT_SIZE_RANGES = {
   'charm-small': [60, 240],
   'charm-medium': [60, 240],
   'charm-large': [60, 240],
+  curio: [60, 240],
 }
 
 // A keepsake bought at the Market: the size it drops at (its longest side,
