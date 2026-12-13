@@ -1,6 +1,6 @@
 // Tests for the Guest Book (T4.4): the page is visual-first — art and
 // names, bare with no prose while no friend has arrived. Clicking a
-// friend opens the popup card: art, name, card text (Kimia's
+// friend opens the popup card: art, name, that friend's own text (Kimia's
 // re-readable slot — blank renders nothing, exactly like the reveal
 // slots) and the signature animation. The momentary arrival narration
 // (friendIntros) never shows here — it played once, at the arrival.
@@ -14,6 +14,7 @@ import {
 } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { NARRATION } from '../content/narration.js'
+import { FRIEND_CATEGORIES, FRIEND_ROSTER } from '../game/constants.js'
 import {
   blankAllNames,
   restoreNames,
@@ -161,25 +162,35 @@ describe('the popup card', () => {
     expect(container.querySelectorAll('.friend-anim-plip')).toHaveLength(1)
   })
 
-  it('shows the card text from its slot — and nothing when the slot is empty', () => {
-    const original = NARRATION.friendCards.plip
+  it("shows that friend's own text, not the species text or a sibling's", () => {
+    const species = NARRATION.friendCards.plip
+    const notes = { ...NARRATION.friendNotes.plip }
     try {
-      // Whatever the slot holds is what the card shows.
-      NARRATION.friendCards.plip = 'a written card text'
-      const { unmount } = render(
+      NARRATION.friendCards.plip = 'the species text'
+      NARRATION.friendNotes.plip['1'] = 'text of the first'
+      NARRATION.friendNotes.plip['2'] = 'text of the second'
+      render(
         <GuestBookPage
-          friends={[friend(0, 1)]}
+          friends={[friend(0, 1, 'c1'), friend(0, 2, 'c2')]}
           worldSeed="seed"
           onBack={() => {}}
         />,
       )
-      fireEvent.click(screen.getByRole('button', { name: plip }))
+      fireEvent.click(screen.getAllByRole('button', { name: plip })[1])
       const onCard = within(screen.getByRole('dialog', { name: plip }))
-      expect(onCard.getByText('a written card text')).toBeDefined()
-      unmount()
+      expect(onCard.getByText('text of the second')).toBeDefined()
+      expect(onCard.queryByText('text of the first')).toBeNull()
+      expect(onCard.queryByText('the species text')).toBeNull()
+    } finally {
+      NARRATION.friendCards.plip = species
+      Object.assign(NARRATION.friendNotes.plip, notes)
+    }
+  })
 
-      // Blank, the card still works — art, name and animation, no prose.
-      NARRATION.friendCards.plip = ''
+  it('shows no text at all while that friend’s slot is blank', () => {
+    const original = NARRATION.friendNotes.plip['1']
+    try {
+      NARRATION.friendNotes.plip['1'] = ''
       render(
         <GuestBookPage
           friends={[friend(0, 1)]}
@@ -192,8 +203,16 @@ describe('the popup card', () => {
       expect(card.querySelector('.friend-card-text')).toBeNull()
       expect(card.querySelector('.friend-anim-plip')).not.toBeNull()
     } finally {
-      NARRATION.friendCards.plip = original
+      NARRATION.friendNotes.plip['1'] = original
     }
+  })
+
+  it('has a slot for every friend who can ever arrive', () => {
+    FRIEND_CATEGORIES.forEach(({ key }, i) => {
+      expect(Object.keys(NARRATION.friendNotes[key])).toHaveLength(
+        FRIEND_ROSTER[i],
+      )
+    })
   })
 
   it('never shows the momentary arrival narration — the card is the only re-readable text', () => {

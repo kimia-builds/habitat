@@ -21,6 +21,12 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   huddle tighter rather than drop below it; each friend's popup card gets
   its own text instead of the species text; friend colours become canon
   instead of dealt from the world seed.
+- 2026-12-13 (Kimia, judged on the drafts sheet): the arch and basket are
+  good. Crystal clusters and triangle are good with a slight wobble and a
+  base whose corners come forward (obtuse angles, not one flat line); the
+  crystals also glow. The round specks are all small and as spaced as the
+  outer ones. The fungus object is the wallet's own fungus drawing. The
+  first liquid vessel (a flask) was turned down as too cartoony.
 - 2026-12-13 (Kimia, judged on the workbench): the crystal cluster is shape
   J ("the book's cluster"), in orange and in blue, with a grain texture and
   no dark lines between the faces (they read as cartoony). From here the

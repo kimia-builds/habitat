@@ -4,6 +4,7 @@
 // and have no dark dividing lines; line things use the market charms' pen.
 
 import { MARKET_COLOURS } from './marketColours.js'
+import FungusGlyph from './FungusGlyph.jsx'
 import { CURIOSITY_DRAFTS } from './curiosityDraftList.js'
 
 const DARK = '#0b0f14' // shade laid over a colour, and the page behind glass
@@ -20,6 +21,7 @@ function crystal(x, y, width, height, lean = 0) {
     return `${px.toFixed(1)} ${py.toFixed(1)}`
   }
   const half = width / 2
+  const lift = width * 0.24 // the side corners of the base sit this much higher
   const inner = width / 6
   const shoulder = height - width * 0.7
   const face = (points) => `M${points.map((p) => at(...p)).join('L')}Z`
@@ -28,7 +30,7 @@ function crystal(x, y, width, height, lean = 0) {
     {
       shade: 0.18,
       d: face([
-        [-half, 0],
+        [-half, lift],
         [-half, shoulder],
         tip,
         [-inner, shoulder - 4],
@@ -52,7 +54,7 @@ function crystal(x, y, width, height, lean = 0) {
         [inner, shoulder - 4],
         tip,
         [half, shoulder],
-        [half, 0],
+        [half, lift],
       ]),
     },
   ]
@@ -92,18 +94,46 @@ function Grain({ id, freq, depth, seed }) {
   )
 }
 
+// The hand's drift on a solid thing, so no edge is ruler-straight.
+function Wobble({ id }) {
+  return (
+    <filter id={id} x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.045"
+        numOctaves="2"
+        seed="11"
+        result="drift"
+      />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="drift"
+        scale="4"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+  )
+}
+
+const glow = (colour) => ({ filter: `drop-shadow(0 0 6px ${colour})` })
+
 function Crystals({ colour }) {
   return (
-    <g filter="url(#draft-crystal-grain)">
-      {CLUSTER.map((faces, i) => (
-        <g key={i}>
-          {/* the whole crystal first, so no seam shows between faces */}
-          <path d={faces.map((face) => face.d).join('')} fill={colour} />
-          {faces.map(({ d, shade }) => (
-            <path key={d} d={d} fill={DARK} opacity={shade} />
+    <g style={glow(colour)}>
+      <g filter="url(#draft-wobble)">
+        <g filter="url(#draft-crystal-grain)">
+          {CLUSTER.map((faces, i) => (
+            <g key={i}>
+              {/* the whole crystal first, so no seam shows between faces */}
+              <path d={faces.map((face) => face.d).join('')} fill={colour} />
+              {faces.map(({ d, shade }) => (
+                <path key={d} d={d} fill={DARK} opacity={shade} />
+              ))}
+            </g>
           ))}
         </g>
-      ))}
+      </g>
     </g>
   )
 }
@@ -126,14 +156,14 @@ function Arch({ colour }) {
   )
 }
 
+// The base comes forward to a point under the edge between the two faces.
 function Triangle({ colour }) {
   return (
-    <g filter="url(#draft-stone-grain)">
-      <path
-        d="M65 18L116 108Q117 112 112 112H18Q13 112 14 108Z"
-        fill={colour}
-      />
-      <path d="M65 18L116 108Q117 112 112 112H74Z" fill={DARK} opacity="0.28" />
+    <g filter="url(#draft-wobble)">
+      <g filter="url(#draft-stone-grain)">
+        <path d="M65 16L116 101L77 117L14 100Z" fill={colour} />
+        <path d="M65 16L116 101L77 117Z" fill={DARK} opacity="0.28" />
+      </g>
     </g>
   )
 }
@@ -163,115 +193,69 @@ function Spiral({ colour }) {
   return <path d={`M${SPIRAL}`} {...pen(colour)} />
 }
 
-const FLASK =
-  'M54 22h22v26c20 6 32 22 32 40 0 20-18 30-43 30S22 108 22 88c0-18 12-34 32-40z'
+const BOWL = 'M17 58C17 90 38 113 65 113S113 90 113 58z'
 
 function Vessel({ colour }) {
+  const stone = MARKET_COLOURS.purple
   return (
-    <g>
-      <clipPath id="draft-flask">
-        <path d={FLASK} />
-      </clipPath>
-      {/* the glass */}
-      <path d={FLASK} fill={LIGHT} opacity="0.13" />
-      <g clipPath="url(#draft-flask)">
-        {/* the liquid, its far surface showing paler */}
-        <path d="M10 76q28-8 55 0t55 0v60H10z" fill={colour} opacity="0.85" />
+    <g filter="url(#draft-wobble)">
+      <g filter="url(#draft-stone-grain)">
+        <path d={BOWL} fill={stone} />
+        <path d={BOWL} fill={DARK} opacity="0.3" />
         <path
-          d="M10 76q28-8 55 0t55 0q-28 9-55 1t-55-1z"
-          fill={LIGHT}
-          opacity="0.45"
+          d="M70 70q24 2 43-12c0 32-21 55-48 55 20-8 26-25 5-43z"
+          fill={DARK}
+          opacity="0.2"
         />
-        <path d="M10 104q55 22 110 0v30H10z" fill={DARK} opacity="0.2" />
-        <circle cx="50" cy="96" r="4" fill={LIGHT} opacity="0.55" />
-        <circle cx="61" cy="87" r="2.5" fill={LIGHT} opacity="0.55" />
-        <circle cx="83" cy="101" r="3" fill={LIGHT} opacity="0.55" />
+        <ellipse cx="65" cy="58" rx="48" ry="17" fill={stone} />
       </g>
-      <rect
-        x="50"
-        y="14"
-        width="30"
-        height="10"
-        rx="4"
-        fill={LIGHT}
-        opacity="0.4"
-      />
-      <path
-        d="M36 74c-5 6-7 12-6 20"
-        fill="none"
-        stroke={LIGHT}
-        strokeWidth="4"
-        strokeLinecap="round"
-        opacity="0.6"
-      />
+      {/* the hollow, and what stands in it */}
+      <clipPath id="draft-bowl-mouth">
+        <ellipse cx="65" cy="58" rx="39" ry="11.5" />
+      </clipPath>
+      <ellipse cx="65" cy="58" rx="39" ry="11.5" fill={DARK} opacity="0.75" />
+      <g style={glow(colour)}>
+        <g clipPath="url(#draft-bowl-mouth)">
+          <ellipse cx="65" cy="62" rx="39" ry="11.5" fill={colour} />
+          <g filter="url(#draft-blur)">
+            <ellipse
+              cx="52"
+              cy="61"
+              rx="15"
+              ry="3.5"
+              fill={LIGHT}
+              opacity="0.5"
+            />
+            <ellipse
+              cx="80"
+              cy="66"
+              rx="11"
+              ry="3"
+              fill={LIGHT}
+              opacity="0.3"
+            />
+            <ellipse
+              cx="74"
+              cy="57"
+              rx="13"
+              ry="3"
+              fill={DARK}
+              opacity="0.25"
+            />
+          </g>
+        </g>
+      </g>
     </g>
   )
 }
 
-const CAP =
-  'M14 68C16 32 40 16 66 16s50 18 50 50c-14 9-32 10-51 10S28 77 14 68z'
-
-function Fungus({ colour }) {
-  return (
-    <g style={{ filter: `drop-shadow(0 0 6px ${colour})` }}>
-      <g filter="url(#draft-soft-grain)">
-        <path
-          d="M54 72c3 16-1 30-8 42q19 9 38 0c-8-12-10-26-7-42z"
-          fill={colour}
-        />
-        <path
-          d="M54 72c3 16-1 30-8 42q19 9 38 0c-8-12-10-26-7-42z"
-          fill={DARK}
-          opacity="0.18"
-        />
-        <path d={CAP} fill={colour} />
-        {/* gills under the cap */}
-        <path
-          d="M14 68c14 9 32 10 51 10s37-1 51-12c-12 22-30 22-51 22S28 86 14 68z"
-          fill={colour}
-        />
-        <path
-          d="M14 68c14 9 32 10 51 10s37-1 51-12c-12 22-30 22-51 22S28 86 14 68z"
-          fill={DARK}
-          opacity="0.3"
-        />
-        <path
-          d="M30 75l8 8M45 77l5 10M60 78l1 10M74 78l-3 10M88 76l-6 9M101 73l-9 9"
-          stroke={LIGHT}
-          strokeWidth="1.5"
-          opacity="0.5"
-        />
-        {/* pores on the cap */}
-        {[
-          [40, 38, 7],
-          [68, 30, 5],
-          [88, 46, 8],
-          [56, 54, 4],
-          [31, 57, 4],
-          [103, 61, 3],
-          [75, 62, 3],
-        ].map(([cx, cy, r]) => (
-          <circle
-            key={`${cx}-${cy}`}
-            cx={cx}
-            cy={cy}
-            r={r}
-            fill={LIGHT}
-            opacity="0.5"
-          />
-        ))}
-      </g>
-    </g>
-  )
+// The wallet's own fungus (design-bible §9b), standing as an object.
+function Fungus() {
+  return <FungusGlyph x={11} y={11} height={108} />
 }
 
 // Round specks: x, y, radius.
 const SPECKS = [
-  [62, 62, 15],
-  [87, 52, 9],
-  [43, 46, 10],
-  [44, 79, 8],
-  [79, 82, 12],
   [66, 36, 6],
   [100, 72, 6],
   [28, 64, 6],
@@ -285,6 +269,13 @@ const SPECKS = [
   [20, 45, 2.5],
   [111, 88, 2.5],
   [75, 111, 2.5],
+  [52, 56, 4.5],
+  [79, 54, 3],
+  [68, 76, 5],
+  [45, 80, 3],
+  [86, 83, 3.5],
+  [39, 36, 4],
+  [97, 32, 3],
 ]
 
 function Specks({ colour }) {
@@ -321,6 +312,10 @@ function DraftShelf() {
   return (
     <>
       <svg width="0" height="0" aria-hidden="true">
+        <Wobble id="draft-wobble" />
+        <filter id="draft-blur" x="-30%" y="-80%" width="160%" height="260%">
+          <feGaussianBlur stdDeviation="2.2" />
+        </filter>
         <Grain id="draft-crystal-grain" freq="0.065" depth="6" seed="4" />
         <Grain id="draft-stone-grain" freq="0.05" depth="4" seed="9" />
         <Grain id="draft-soft-grain" freq="0.16" depth="1.4" seed="2" />
