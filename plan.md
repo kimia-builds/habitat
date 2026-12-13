@@ -41,11 +41,8 @@ trail), not here._
             slots, `story.friendNotes.*`, for Kimia to write)_
       - [x] **b. Canon colours** _(done 2026-12-13; the table was filled at
             random, `FRIEND_COLOUR_CANON`)_
-      - [ ] **c. Side by side, no boxes.** Species text on the left, its
-            friends on the right, unboxed, evenly spread across the frame's
-            full width (names stay under them). As the frame narrows the
-            friends close into a tighter huddle and never drop below the
-            text. Check at 740px and full width; mirrors in Farsi.
+      - [x] **c. Side by side, no boxes** _(done 2026-12-13; words left in
+            both languages, friends unboxed beside them)_
       - [ ] **d. Loosen the huddle.** Friends sit at staggered heights and
             spacings instead of one straight line, still evenly spread and
             never covering a name. Placement is fixed, not re-rolled on

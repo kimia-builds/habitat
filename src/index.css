@@ -1086,10 +1086,22 @@ body {
   display: none;
 }
 
+/* T6.26c (Kimia): a species' words on the reading side, its friends
+   beside them. A row, so Farsi mirrors it by itself, and it never wraps:
+   a narrow frame squeezes the friends together, not under the words. */
 .guestbook-species {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.guestbook-words {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  /* One width for every species, so all the friends start on one line.
+     Narrow enough that each species stands in a single row at full width. */
+  flex: 0 0 clamp(9rem, 22%, 13rem);
 }
 
 .guestbook-species h3 {
@@ -1109,33 +1121,33 @@ body {
 
 .guestbook-list {
   list-style: none;
+  flex: 1;
   display: flex;
+  /* Friends spread evenly over all the room beside the words, closing up as
+     it shrinks. When they can't all stand in one line even touching, the
+     line folds, still beside the words. */
   flex-wrap: wrap;
-  gap: var(--space-3);
+  justify-content: space-evenly;
+  gap: var(--space-3) var(--space-1);
   padding: 0;
   margin: 0;
-  /* The cards in a row line up along their BOTTOM, so the friends in them
-     stand on one ground line (2026-08-21, with the real drawings). At true
-     relative size a chitu is seven plips tall, and a shared floor is what
-     makes that read as a size difference rather than as ragged spacing. */
+  /* A row's friends line up along their BOTTOM, so they stand on one ground
+     line (2026-08-21): a shared floor is what makes a size difference read
+     as one rather than as ragged spacing. */
   align-items: flex-end;
 }
 
+/* No box (T6.26c): the friend itself is what you press. */
 .guestbook-friend {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
-  border: 1px solid var(--border-quiet);
-  border-radius: 0.4rem;
-  padding: var(--space-4) var(--space-3);
+  border: none;
+  padding: 0;
   background: none;
   font: inherit;
   cursor: pointer;
-}
-
-.guestbook-friend:hover {
-  border-color: var(--border);
 }
 
 .guestbook-name {

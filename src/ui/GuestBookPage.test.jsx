@@ -111,6 +111,21 @@ describe('the Guest Book page', () => {
     }
   })
 
+  it("keeps a species' words beside its friends, not among them", () => {
+    const { container } = render(
+      <GuestBookPage
+        friends={[friend(0, 1)]}
+        worldSeed="seed"
+        onBack={() => {}}
+      />,
+    )
+    const section = container.querySelector('.guestbook-species')
+    expect([...section.children].map((el) => el.className)).toEqual([
+      'guestbook-words',
+      'guestbook-list',
+    ])
+  })
+
   it("prefers a friend's own name over its species name", () => {
     // The T6.1a ladder: individual name first, species name second.
     setIndividualName('plip', 2, 'a named individual')

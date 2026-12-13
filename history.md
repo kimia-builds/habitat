@@ -24,6 +24,8 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   number, not size; the bowl's liquid rises and falls in a bowl that
   stays put; other drawings grow and shrink, their line weight staying in
   proportion.
+- 2026-12-13 (Kimia): the local community page does not mirror in Farsi.
+  Species words stay on the left and friends on the right, as in English.
 - 2026-12-13 (Kimia): the canon friend colours are picked at random; it
   is fine for friends in her current game to change colour.
 - 2026-12-13 (Kimia): local community (T6.26, not yet built): friends
@@ -8395,3 +8397,12 @@ Checked in the browser: picked a colour, bought one, saw it in the Abode.
   and scaled whole, wobble included. So the small charms start thinner
   than before and the large ones heavier. No save-data change: copies
   already bought keep their number and read it the new way.
+
+- **T6.26c Side by side, no boxes** _(2026-12-13)_: each species section
+  is now a non-wrapping row, `.guestbook-words` (one width for all,
+  `clamp(9rem, 22%, 13rem)`) beside a `.guestbook-list` spread with
+  `space-evenly`; the friend boxes are gone. Proposals to judge on the
+  live site: the heading sits in the words column with the text, and a
+  species too wide for one line folds within its own side. Checked in the
+  browser with all 55 friends: one line per species at 1280px, some fold
+  at 740px, nothing overflows; Farsi keeps the same places.

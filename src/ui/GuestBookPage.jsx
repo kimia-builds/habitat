@@ -1,6 +1,7 @@
 // The Guest Book (T4.4): a record of everyone who has welcomed us —
 // we are the guest here, not the owner (spec §5 Stream 2). One section
-// per species met: its plural name, its card text, then its friends.
+// per species met: its plural name and card text on the reading side, its
+// friends unboxed beside them (T6.26c).
 // No dates, and a bare page while no friend has arrived yet (the
 // constant-bookshelf precedent — no empty-state copy).
 //
@@ -108,8 +109,10 @@ function GuestBookPage({ friends, worldSeed, onBack }) {
             )
             return (
               <div className="guestbook-species" key={key}>
-                {heading && <h3>{heading}</h3>}
-                {about && <p className="guestbook-species-text">{about}</p>}
+                <div className="guestbook-words">
+                  {heading && <h3>{heading}</h3>}
+                  {about && <p className="guestbook-species-text">{about}</p>}
+                </div>
                 <ul
                   className="guestbook-list"
                   aria-label={heading ?? t('guestbook.friends')}

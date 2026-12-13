@@ -445,8 +445,14 @@ opening its own growing world:
   the owner.) Titled **local community**. Friends stand in **one section
   per species** (2026-12-12), each under its plural name ("plips",
   `name.plural.*` in the copy deck), in literacy-ladder order and in
-  arrival order inside; a species not yet met has no section. Under each
-  subheading stands that species' **card text**. Clicking a
+  arrival order inside; a species not yet met has no section. **The
+  words and the friends stand side by side (2026-12-13):** the subheading
+  and that species' **card text** in one column on the left, its friends
+  unboxed to the right of it, names underneath, spread evenly over the
+  rest of the frame. As the window narrows the friends close up and never
+  drop below the words; if they cannot all stand in one line they fold
+  into more lines beside them. The same in Farsi (layout never changes
+  with language). Clicking a
   character opens a
   **popup card** (2026-07-20): their art, their name, **their own
   text**, and the friends' shared drift-and-bob animation playing. That

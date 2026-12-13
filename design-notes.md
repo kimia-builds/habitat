@@ -464,6 +464,9 @@ wrongly translated.
   naming and plan T6.1.) The friend **card text** is the single
   exception, and it sits _behind a click_ on the Guest Book card — the
   page itself still reads as art and names.
+- **Friends stand free (2026-12-13).** On the local community page a
+  friend wears no box or hover frame: the creature itself is what you
+  press. Its species' words sit to the left, the friends to the right.
 - **Speech bubbles** simulate speech for friends **high enough on the
   literacy ladder to have language** (see §8); text is human-written
   and momentary.
