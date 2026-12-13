@@ -190,6 +190,10 @@
   --space-7: 2rem; /*    32px — a generous panel; the space around a page title */
   --space-8: 2.5rem; /* 40px — the biggest room we ask for */
 
+  /* The loose huddle on the local community page (T6.26d): the most one
+     friend may stand above the ground line. Bigger means a looser crowd. */
+  --huddle-height: 3rem;
+
   /* =========================================================================
    * THE WORLD-PAGE CANVAS (T5.4, 2026-08-21)
    * -------------------------------------------------------------------------

@@ -32,21 +32,8 @@ trail), not here._
    what and why. Commits are our save points.
 7. If a session goes sideways: stop, `git reset` to the last good
    commit, break the task smaller, try again.
-- [ ] **T6.26 Local community: friends beside their words** _(Kimia's
-      brief, 2026-12-13)_ — one slice per session, in this order. Each
-      reads only `GuestBookPage.jsx`, its test, the `.guestbook-*` rules
-      in index.css, and what it names below. Each folds its own decision
-      into spec §5 (Stream 2) and design-notes when built.
-      - [x] **a. Each friend's own card text** _(done 2026-12-13; 55 blank
-            slots, `story.friendNotes.*`, for Kimia to write)_
-      - [x] **b. Canon colours** _(done 2026-12-13; the table was filled at
-            random, `FRIEND_COLOUR_CANON`)_
-      - [x] **c. Side by side, no boxes** _(done 2026-12-13; words left in
-            both languages, friends unboxed beside them)_
-      - [ ] **d. Loosen the huddle.** Friends sit at staggered heights and
-            spacings instead of one straight line, still evenly spread and
-            never covering a name. Placement is fixed, not re-rolled on
-            each visit. Kimia judges it on the live site.
+- [x] **T6.26 Local community: friends beside their words** _(done
+      2026-12-13 in four slices a–d; build notes in history.md)_
 
 ---
 

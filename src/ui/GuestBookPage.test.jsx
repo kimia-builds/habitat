@@ -126,6 +126,23 @@ describe('the Guest Book page', () => {
     ])
   })
 
+  it('gives a friend the same place whoever else has arrived', () => {
+    const places = (friends) => {
+      const { container, unmount } = render(
+        <GuestBookPage friends={friends} worldSeed="seed" onBack={() => {}} />,
+      )
+      const found = [...container.querySelectorAll('.guestbook-list li')].map(
+        (li) => li.getAttribute('style'),
+      )
+      unmount()
+      return found
+    }
+    const [alone] = places([friend(0, 2, 'c2')])
+    const [first, second] = places([friend(0, 1, 'c1'), friend(0, 2, 'c2')])
+    expect(second).toBe(alone)
+    expect(first).not.toBe(second)
+  })
+
   it("prefers a friend's own name over its species name", () => {
     // The T6.1a ladder: individual name first, species name second.
     setIndividualName('plip', 2, 'a named individual')

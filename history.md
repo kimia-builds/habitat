@@ -8410,3 +8410,13 @@ Checked in the browser: picked a colour, bought one, saw it in the Abode.
   species too wide for one line folds within its own side. Checked in the
   browser with all 55 friends: one line per species at 1280px, some fold
   at 740px, nothing overflows; Farsi keeps the same places.
+
+- **T6.26d Loosen the huddle** _(2026-12-13)_: three shares per friend,
+  worked out from species and individual (`stance` in
+  `GuestBookPage.jsx`), so nothing is random or stored. Height is a bottom
+  margin up to `--huddle-height` (3rem). Sideways unevenness divides only
+  the row's spare room unequally; extra margins were tried first and
+  folded baluhms onto a second line at 1280px. Checked in the browser with
+  all 55 friends: no overlaps at 1280px or 760px, one line per species at
+  1280px, a card opens on a real click. Kimia judges the look on the live
+  site.

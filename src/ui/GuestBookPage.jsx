@@ -42,6 +42,19 @@ import { useText } from './language.jsx'
 const LIST_BASE_REM = baseWhereSmallestIs(1.5)
 const CARD_BASE_REM = baseWhereSmallestIs(2.25)
 
+// THE LOOSE HUDDLE (T6.26d): each friend stands a little higher or lower,
+// and a little further from its neighbours, than the next. The amounts come
+// from WHO the friend is, not from chance or from where it is in the row, so
+// a friend keeps its place on every visit and when others arrive. Each is a
+// share from 0 to 1; index.css turns it into a distance. Multiplying by an
+// uneven step and keeping the remainder scatters neighbours apart.
+const share = (n) => Number((n % 1).toFixed(3))
+const stance = (category, individual) => ({
+  '--lift': share(individual * 0.618 + category * 0.29),
+  '--room-before': share(individual * 0.414 + category * 0.71),
+  '--room-after': share(individual * 0.732 + category * 0.13),
+})
+
 // A friend with no name yet (T6.1a: blank slots until Kimia writes
 // them) shows no name on screen — the art carries it. A screen reader
 // still needs a handle on the control, so the accessible name falls
@@ -125,7 +138,10 @@ function GuestBookPage({ friends, worldSeed, onBack }) {
                       language,
                     )
                     return (
-                      <li key={friend.completionId}>
+                      <li
+                        key={friend.completionId}
+                        style={stance(friend.category, friend.individual)}
+                      >
                         <button
                           className="guestbook-friend"
                           onClick={() => setSelected(friend)}

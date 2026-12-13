@@ -448,8 +448,11 @@ opening its own growing world:
   arrival order inside; a species not yet met has no section. **The
   words and the friends stand side by side (2026-12-13):** the subheading
   and that species' **card text** in one column on the left, its friends
-  unboxed to the right of it, names underneath, spread evenly over the
-  rest of the frame. As the window narrows the friends close up and never
+  unboxed to the right of it, names underneath, spread over the rest of
+  the frame in a **loose huddle** (T6.26d): each stands a little higher
+  or lower, and a little nearer or further, than its neighbours, never
+  covering one or its name. A friend's stance comes from who they are,
+  so it is the same on every visit. As the window narrows the friends close up and never
   drop below the words; if they cannot all stand in one line they fold
   into more lines beside them. The same in Farsi (layout never changes
   with language). Clicking a

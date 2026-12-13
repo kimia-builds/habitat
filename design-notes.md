@@ -467,6 +467,8 @@ wrongly translated.
 - **Friends stand free (2026-12-13).** On the local community page a
   friend wears no box or hover frame: the creature itself is what you
   press. Its species' words sit to the left, the friends to the right.
+  They do not stand in a ruled line: heights and spacings are uneven,
+  like a small crowd (T6.26d).
 - **Speech bubbles** simulate speech for friends **high enough on the
   literacy ladder to have language** (see §8); text is human-written
   and momentary.

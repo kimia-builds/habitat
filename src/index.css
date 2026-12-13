@@ -1123,11 +1123,10 @@ body {
   list-style: none;
   flex: 1;
   display: flex;
-  /* Friends spread evenly over all the room beside the words, closing up as
+  /* Friends spread over all the room beside the words, closing up as
      it shrinks. When they can't all stand in one line even touching, the
      line folds, still beside the words. */
   flex-wrap: wrap;
-  justify-content: space-evenly;
   gap: var(--space-3) var(--space-1);
   padding: 0;
   margin: 0;
@@ -1135,6 +1134,30 @@ body {
      line (2026-08-21): a shared floor is what makes a size difference read
      as one rather than as ragged spacing. */
   align-items: flex-end;
+}
+
+/* The loose huddle (T6.26d): uneven heights and spacings, set from three
+   shares per friend (GuestBookPage.jsx). Height is a margin under the
+   friend. The sideways unevenness only divides up the row's SPARE room,
+   unequally, so it never pushes a friend onto a new line, and a friend can
+   never cover a neighbour or its name. */
+.guestbook-list li {
+  --lift: 0;
+  --room-before: 0;
+  --room-after: 0;
+  display: flex;
+  flex: calc(1 + var(--room-before) + var(--room-after)) 0 auto;
+  margin-bottom: calc(var(--lift) * var(--huddle-height));
+}
+
+.guestbook-list li::before {
+  content: '';
+  flex: calc(0.5 + var(--room-before));
+}
+
+.guestbook-list li::after {
+  content: '';
+  flex: calc(0.5 + var(--room-after));
 }
 
 /* No box (T6.26c): the friend itself is what you press. */
