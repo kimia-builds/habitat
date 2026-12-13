@@ -1081,7 +1081,10 @@ too: the books' shape, one in orange and one in blue, grained, with no
 dark lines between its faces, and glowing. Also picked: the arch and
 basket (line drawings), the triangle (grained, its base coming forward to
 a point), the round specks (all small, well spaced) and, as the fungus,
-the wallet's own fungus drawing (§9b). Solid ones have a slight wobble. **The rest are unknown and undefined** on
+the wallet's own fungus drawing (§9b) in orange, a rough stone bowl of
+pink liquid, and dust among the specks (mostly yellow, some orange and
+pink). Solid ones have a slight wobble; the crystals, triangle and fungus
+glow. **The rest are unknown and undefined** on
 purpose. (She called them five; 48 less 45 leaves three — to be
 confirmed.)
 

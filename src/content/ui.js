@@ -2026,7 +2026,7 @@ const STORY_DECK = {
       'The story line beneath it for the chitu. Later chitus ' +
       'arrive wordless.',
     en:
-      'shy chitus are N-Z-D"s finest poets. they are deeply ' +
+      'shy chitus are N-Z-D’s finest poets. they are deeply ' +
       'fond of their local culture and language. their ' +
       'introversion keeps them mostly hidden and out of sight. ',
     fa: 'چیتوهای خجالتی بهترین شاعرانِ N-Z-D هستند. عمیقاً به فرهنگ و زبانِ محلی‌شان علاقه دارند. درون‌گرایی باعث می‌شود بیشترِ وقت پنهان و دور از چشم باشند.',
@@ -2132,7 +2132,7 @@ const STORY_DECK = {
       'The text under the chitus heading on the Guest Book: who ' +
       'they are. Re-readable any time.',
     en:
-      'shy, introverted chitus are N-Z-D"s finest poets. they ' +
+      'shy, introverted chitus are N-Z-D’s finest poets. they ' +
       'are deeply fond of their local culture and language, ' +
       'and masters of art.',
     fa: 'چیتوهای خجالتیِ درون‌گرا بهترین شاعرانِ N-Z-D هستند. عمیقاً به فرهنگ و زبانِ محلی‌شان علاقه دارند و استادِ هنرند.',

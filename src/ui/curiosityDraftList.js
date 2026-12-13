@@ -7,7 +7,7 @@ export const CURIOSITY_DRAFTS = [
   { name: 'triangle', shape: 'triangle', colour: 'green' },
   { name: 'basket', shape: 'basket', colour: 'yellow' },
   { name: 'spiral', shape: 'spiral', colour: 'pink' },
-  { name: 'liquid in a vessel', shape: 'vessel', colour: 'blue' },
-  { name: 'fungus', shape: 'fungus', colour: 'purple' },
+  { name: 'liquid in a vessel', shape: 'vessel', colour: 'pink' },
+  { name: 'fungus', shape: 'fungus', colour: 'orange' },
   { name: 'round specks', shape: 'specks', colour: 'yellow' },
 ]

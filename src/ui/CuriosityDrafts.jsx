@@ -159,10 +159,12 @@ function Arch({ colour }) {
 // The base comes forward to a point under the edge between the two faces.
 function Triangle({ colour }) {
   return (
-    <g filter="url(#draft-wobble)">
-      <g filter="url(#draft-stone-grain)">
-        <path d="M65 16L116 101L77 117L14 100Z" fill={colour} />
-        <path d="M65 16L116 101L77 117Z" fill={DARK} opacity="0.28" />
+    <g style={glow(colour)}>
+      <g filter="url(#draft-wobble)">
+        <g filter="url(#draft-stone-grain)">
+          <path d="M65 16L116 101L77 117L14 100Z" fill={colour} />
+          <path d="M65 16L116 101L77 117Z" fill={DARK} opacity="0.28" />
+        </g>
       </g>
     </g>
   )
@@ -249,41 +251,83 @@ function Vessel({ colour }) {
   )
 }
 
-// The wallet's own fungus (design-bible §9b), standing as an object.
-function Fungus() {
-  return <FungusGlyph x={11} y={11} height={108} />
+// The wallet's own fungus (design-bible §9b), standing as an object in the
+// Market's orange rather than the wallet's amber.
+const ORANGE_TONE = { hue: 24, saturation: 62, lift: 40 }
+
+function Fungus({ colour }) {
+  return (
+    <g style={glow(colour)}>
+      <FungusGlyph x={11} y={11} height={108} tone={ORANGE_TONE} />
+    </g>
+  )
 }
 
 // Round specks: x, y, radius.
 const SPECKS = [
-  [66, 36, 6],
-  [100, 72, 6],
-  [28, 64, 6],
-  [61, 96, 7],
-  [83, 30, 4],
-  [106, 49, 3.5],
-  [29, 90, 4],
-  [96, 98, 4],
-  [42, 104, 3],
-  [52, 24, 3],
-  [20, 45, 2.5],
-  [111, 88, 2.5],
-  [75, 111, 2.5],
-  [52, 56, 4.5],
-  [79, 54, 3],
-  [68, 76, 5],
-  [45, 80, 3],
-  [86, 83, 3.5],
-  [39, 36, 4],
-  [97, 32, 3],
+  [66, 36, 6, 'yellow'],
+  [100, 72, 6, 'pink'],
+  [28, 64, 6, 'orange'],
+  [61, 96, 7, 'yellow'],
+  [83, 30, 4, 'pink'],
+  [106, 49, 3.5, 'yellow'],
+  [29, 90, 4, 'yellow'],
+  [96, 98, 4, 'yellow'],
+  [42, 104, 3, 'yellow'],
+  [52, 24, 3, 'yellow'],
+  [20, 45, 2.5, 'orange'],
+  [111, 88, 2.5, 'yellow'],
+  [75, 111, 2.5, 'yellow'],
+  [52, 56, 4.5, 'orange'],
+  [79, 54, 3, 'pink'],
+  [68, 76, 5, 'yellow'],
+  [45, 80, 3, 'yellow'],
+  [86, 83, 3.5, 'orange'],
+  [39, 36, 4, 'pink'],
+  [97, 32, 3, 'yellow'],
+  // the dust among them
+  [77, 88, 1.4, 'yellow'],
+  [79, 103, 0.9, 'pink'],
+  [87, 58, 0.9, 'yellow'],
+  [47, 95, 1.1, 'yellow'],
+  [29, 43, 1.1, 'pink'],
+  [42, 63, 1.4, 'orange'],
+  [69, 49, 1.1, 'yellow'],
+  [68, 57, 0.9, 'yellow'],
+  [88, 52, 1.1, 'orange'],
+  [110, 79, 1.1, 'pink'],
+  [49, 39, 1.4, 'yellow'],
+  [61, 112, 0.9, 'yellow'],
+  [110, 62, 1.1, 'orange'],
+  [52, 85, 1.1, 'yellow'],
+  [97, 44, 1.4, 'yellow'],
+  [85, 108, 1.1, 'pink'],
+  [79, 73, 0.9, 'yellow'],
+  [81, 63, 1.4, 'yellow'],
+  [37, 53, 1.1, 'pink'],
+  [18, 57, 1.1, 'orange'],
+  [96, 54, 0.9, 'yellow'],
+  [69, 63, 0.9, 'pink'],
+  [54, 108, 0.9, 'orange'],
+  [74, 44, 1.1, 'yellow'],
+  [69, 21, 1.1, 'yellow'],
+  [43, 28, 0.9, 'yellow'],
+  [50, 73, 0.9, 'yellow'],
+  [82, 41, 0.9, 'orange'],
+  [27, 34, 0.9, 'yellow'],
+  [38, 24, 1.4, 'yellow'],
+  [61, 62, 1.4, 'yellow'],
+  [40, 94, 0.9, 'pink'],
+  [74, 99, 0.9, 'yellow'],
+  [47, 32, 0.9, 'orange'],
 ]
 
-function Specks({ colour }) {
+function Specks() {
   return (
     <g filter="url(#draft-soft-grain)">
-      {SPECKS.map(([cx, cy, r]) => (
+      {SPECKS.map(([cx, cy, r, colour]) => (
         <g key={`${cx}-${cy}`}>
-          <circle cx={cx} cy={cy} r={r} fill={colour} />
+          <circle cx={cx} cy={cy} r={r} fill={MARKET_COLOURS[colour]} />
           <circle
             cx={cx + r * 0.2}
             cy={cy + r * 0.2}
