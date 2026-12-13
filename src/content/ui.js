@@ -2155,70 +2155,70 @@ const STORY_DECK = {
     note:
       'The popup card of plip number 1 (“bi” when this slot was made). ' +
       'About this friend only. Re-readable any time.',
-    en: '',
+    en: 'bi is approachable and welcoming.',
     fa: '',
   },
   'story.friendNotes.plip.2': {
     note:
       'The popup card of plip number 2 (“ti” when this slot was made). ' +
       'About this friend only. Re-readable any time.',
-    en: '',
+    en: 'ti lives with bi and is very helpful.',
     fa: '',
   },
   'story.friendNotes.plip.3': {
     note:
       'The popup card of plip number 3 (“ki” when this slot was made). ' +
       'About this friend only. Re-readable any time.',
-    en: '',
+    en: 'ki loves to party and is seeking new friends.',
     fa: '',
   },
   'story.friendNotes.plip.4': {
     note:
       'The popup card of plip number 4 (“zi” when this slot was made). ' +
       'About this friend only. Re-readable any time.',
-    en: '',
+    en: 'zi is the alpha of the plip community.',
     fa: '',
   },
   'story.friendNotes.plip.5': {
     note:
       'The popup card of plip number 5 (“mi” when this slot was made). ' +
       'About this friend only. Re-readable any time.',
-    en: '',
+    en: 'mi is famous for being able to travel faster than any other plip.',
     fa: '',
   },
   'story.friendNotes.plip.6': {
     note:
       'The popup card of plip number 6 (“ri” when this slot was made). ' +
       'About this friend only. Re-readable any time.',
-    en: '',
+    en: 'ri is a popular entertainer and socialite.',
     fa: '',
   },
   'story.friendNotes.plip.7': {
     note:
       'The popup card of plip number 7 (“ji” when this slot was made). ' +
       'About this friend only. Re-readable any time.',
-    en: '',
+    en: 'ji has a special connection to the planet’s vibrations.',
     fa: '',
   },
   'story.friendNotes.plip.8': {
     note:
       'The popup card of plip number 8 (“li” when this slot was made). ' +
       'About this friend only. Re-readable any time.',
-    en: '',
+    en: 'li lives with ji and loves looking at magazines.',
     fa: '',
   },
   'story.friendNotes.plip.9': {
     note:
       'The popup card of plip number 9 (“wi” when this slot was made). ' +
       'About this friend only. Re-readable any time.',
-    en: '',
+    en: 'wi lives with ji and li and is great at finding reading material for li.',
     fa: '',
   },
   'story.friendNotes.plip.10': {
     note:
       'The popup card of plip number 10 (“di” when this slot was made). ' +
       'About this friend only. Re-readable any time.',
-    en: '',
+    en: 'di is a talented but very shy dancer.',
     fa: '',
   },
   'story.friendNotes.baluhm.1': {
