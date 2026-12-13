@@ -16,6 +16,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-13 (Kimia): the reading pictures follow the game's current
+  drawings — rail symbols 4 to 8 and the two plip pictures redrawn. The
+  rail symbols are now one shared copy (src/ui/railGlyphs.jsx). "One
+  unif" and "a unif" share a drawing on purpose; she said it is fine.
 - 2026-12-13 (Kimia): the Market's size slider is labelled "amount"
   (Farsi: مقدار), not "size". Built.
 - 2026-12-12 (Kimia): new left-rail symbols for the five world pages —

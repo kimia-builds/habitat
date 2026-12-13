@@ -10,8 +10,8 @@
 //
 // WHERE THE DRAWINGS COME FROM
 //   - the six charms: CHARM_SHAPES, exactly the market's (anchor included)
-//   - the eight rail symbols: IconRail.jsx's glyphs, in the colour each
-//     one already brightens to on the rail
+//   - the eight rail symbols: the rail's own glyphs (railGlyphs.jsx), in the
+//     colour each one already brightens to on the rail
 //   - unif, toom, gubl, the pataya blossoms and the gubl bauble: Kimia's
 //     traced flora and keepsake shapes, outlined
 //   - plip and baluhm: outlines of their traced bodies, eyes as solid dots
@@ -21,12 +21,13 @@
 
 import { CHARM_SHAPES, OBJECT_SHAPE_OVERRIDES } from './CharmSymbol.jsx'
 import { SYMBOL_COLORS } from './symbols.js'
+import { RAIL_GLYPHS } from './railGlyphs.jsx'
+import { CLEANED_FRIENDS } from './cleanedFriends.js'
 import { PICTURE_IDS, pictureName } from './readingPictureIds.js'
 import { FLORA_SILHOUETTES } from './floraSilhouettes.js'
 import { NEW_FLORA_SILHOUETTES } from './newFloraSilhouettes.js'
 import { KEEPSAKE_SHAPES } from './keepsakeShapes.js'
 import {
-  FRIEND01_LAYERS,
   FRIEND01_VIEWBOX,
   FRIEND01_EYES,
 } from './friend01.jsx'
@@ -137,9 +138,11 @@ function Being({ layers, viewBox, eyes, x, y, size }) {
   )
 }
 
+// The plip was cleaned (cleanedFriends.js): its outline is the body the game
+// draws now, on the same canvas, with the same eyes.
 const plip = (x, y, size) => (
   <Being
-    layers={FRIEND01_LAYERS}
+    layers={[CLEANED_FRIENDS.plip.silhouette]}
     viewBox={FRIEND01_VIEWBOX}
     eyes={FRIEND01_EYES}
     x={x}
@@ -159,58 +162,17 @@ const charm = (n) => ({
 })
 
 // The eight rail symbols, in the rail's own order (add, pencil, graph, map,
-// abode, community, library, market), each in its hover colour.
+// abode, community, library, market), each in its hover colour. The drawings
+// themselves are the rail's own (railGlyphs.jsx).
 const RAIL = [
-  [
-    SKY,
-    <>
-      <line x1="12" y1="5" x2="12" y2="19" />
-      <line x1="5" y1="12" x2="19" y2="12" />
-    </>,
-  ],
-  [GOLD, <path d="M4 20l1-4L16.5 4.5a2.12 2.12 0 0 1 3 3L8 19l-4 1z" />],
-  [
-    TEAL,
-    <>
-      <path d="M4 4v16h16" />
-      <path d="M7 15l4-5 3 3 4-6" />
-    </>,
-  ],
-  [
-    PINK,
-    <>
-      <circle cx="12" cy="12" r="5" />
-      <ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)" />
-    </>,
-  ],
-  [
-    GOLD,
-    <>
-      <line x1="4" y1="17" x2="20" y2="17" />
-      <path d="M9 17 a3 3 0 0 1 6 0" />
-    </>,
-  ],
-  [
-    CORAL,
-    <>
-      <circle cx="9" cy="12" r="4.5" />
-      <circle cx="15" cy="12" r="4.5" />
-    </>,
-  ],
-  [
-    LAVENDER,
-    <>
-      <rect x="6.5" y="4.5" width="11" height="15" rx="1" />
-      <line x1="12" y1="4.5" x2="12" y2="19.5" />
-    </>,
-  ],
-  [
-    TEAL,
-    <>
-      <path d="M4 9 a2 2 0 0 0 4 0 a2 2 0 0 0 4 0 a2 2 0 0 0 4 0 a2 2 0 0 0 4 0" />
-      <line x1="5" y1="16" x2="19" y2="16" />
-    </>,
-  ],
+  [SKY, RAIL_GLYPHS.add],
+  [GOLD, RAIL_GLYPHS.past],
+  [TEAL, RAIL_GLYPHS.notes],
+  [PINK, RAIL_GLYPHS.map],
+  [GOLD, RAIL_GLYPHS.abode],
+  [CORAL, RAIL_GLYPHS.community],
+  [LAVENDER, RAIL_GLYPHS.library],
+  [TEAL, RAIL_GLYPHS.market],
 ]
 
 const DRAWINGS = {
