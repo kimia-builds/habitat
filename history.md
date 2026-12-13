@@ -16,6 +16,14 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-13 (Kimia): towards the 48 curiosities, keepsakes counted: a
+  nine-pointed-or-so star, a four-pointed star, a crystal cluster and a
+  second one in another colour, an arch, a triangle, a basket, a spiral,
+  a liquid in a vessel, a fungus and a cluster of round specks. Turned
+  down: rock spires, a coil of wind, mud-pool bubbles, nested arches, a
+  ringed planet, a sun, dunes, a curling ribbon, a wheel. The rest are
+  left unknown and undefined. Listed in design-bible §10a; drawings being
+  judged on the workbench.
 - 2026-12-13 (Kimia): the reading pictures follow the game's current
   drawings — rail symbols 4 to 8 and the two plip pictures redrawn. The
   rail symbols are now one shared copy (src/ui/railGlyphs.jsx). "One

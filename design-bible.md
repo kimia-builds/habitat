@@ -1070,6 +1070,15 @@ confirmed the code's 3 per region over this section's old 4 —
 spec §5's pool-grows-with-the-Map rule), so the Market expands over the
 years without ever being complete too early.
 
+**Which objects (Kimia, 2026-12-13), keepsakes counted.** 34 exist: two
+logs, one disc, three stones, six smokes, six charm symbols and the
+sixteen keepsakes. Chosen and still to draw, 11: a many-pointed star, a
+four-pointed star, a crystal cluster, a second cluster in another colour,
+an arch, a triangle, a basket, a spiral, a liquid in a vessel, a fungus
+and a cluster of round specks. **The rest are unknown and undefined** on
+purpose. (She called them five; 48 less 45 leaves three — to be
+confirmed.)
+
 #### 10b. Publications
 
 **Types.** Magazines · novels · dictionaries.
