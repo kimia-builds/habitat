@@ -441,7 +441,7 @@ export function curiosityColour(key) {
 export function curiositySizes(key) {
   const sizeKey = curiosityCanonKey(key)
   const range = OBJECT_SIZE_RANGES[sizeKey]
-  if (!RECIPES[key] || !range) return undefined
+  if (!RECIPES[key] || !range || RECIPES[key].art?.oneSize) return undefined
   const [min, max] = range
   return {
     min,
@@ -453,13 +453,13 @@ export function curiositySizes(key) {
 /**
  * The room an object takes, in drawing units, at the size chosen for it. The
  * bowl and the specks stay one size whatever the slider says: there the
- * chosen number is an amount, not a size.
+ * chosen number is an amount, not a size. The mushroom has one canon size.
  */
 export function curiosityBox(key, size) {
   const recipe = RECIPES[key]
   return objectDrawnBox(
     curiosityCanonKey(key),
-    recipe?.art?.amount ? undefined : size,
+    recipe?.art?.amount || recipe?.art?.oneSize ? undefined : size,
   )
 }
 

@@ -13,6 +13,7 @@ import Curiosity, {
   CuriosityDefs,
   curiosityCanonKey,
   curiosityRecipe,
+  curiositySizes,
 } from './Curiosity.jsx'
 import { objectDrawnBox, objectSize } from './objectCanon.js'
 import { FLORA_PARTY_DARK } from './floraColours.js'
@@ -276,8 +277,10 @@ describe('the whole-drawing curiosities', () => {
 
   it('draws each one at its chosen size, grabbable over its whole frame', () => {
     for (const name of names) {
-      // The bowl and the specks stay put: their number is an amount.
-      const side = CURIO_ART[name].amount ? 130 : 200
+      // The bowl and the specks stay put (their number is an amount), and
+      // the mushroom has one size.
+      const { amount, oneSize } = CURIO_ART[name]
+      const side = amount || oneSize ? 130 : 200
       for (const dark of [false, true]) {
         const { container } = render(
           <Curiosity objectKey={name} base={100} size={200} dark={dark} />,
@@ -306,6 +309,10 @@ describe('the whole-drawing curiosities', () => {
     })
     expect(large.points).toBeGreaterThan(small.points)
     expect(large.pen).toBe(small.pen)
+  })
+
+  it('offers no size slider for the mushroom', () => {
+    expect(curiositySizes('fungus')).toBeUndefined()
   })
 
   it('adds more specks, never bigger ones', () => {

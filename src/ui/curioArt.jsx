@@ -483,6 +483,6 @@ export const CURIO_ART = {
   basket: lineArt('basket', 'yellow'),
   spiral: { Art: Yarn, colour: MARKET_COLOURS.pink, line: true, yarn: true },
   vessel: amountArt(Vessel, 'pink'),
-  fungus: solidArt(Fungus, 'orange'),
+  fungus: { ...solidArt(Fungus, 'orange'), oneSize: true },
   specks: amountArt(Specks, 'yellow'),
 }

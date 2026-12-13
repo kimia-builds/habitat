@@ -489,7 +489,7 @@ opening its own growing world:
 - **Keepsakes are sold too (2026-12-12):** only those from plants whose
   keepsake has already dropped, so the stall spoils nothing. The buyer
   picks one of the four keepsake colours. A keepsake has one canon size,
-  the same bought or dropped, so it has no size slider (2026-12-13). A bought keepsake is
+  the same bought or dropped, so it has no size slider (2026-12-13). The same goes for the mushroom. A bought keepsake is
   owned like any object: it goes to the Abode and sells back for exactly
   its price.
 - **The stall's pool grows with the Map:** newly discovered regions add

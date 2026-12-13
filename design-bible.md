@@ -979,7 +979,7 @@ curve turns 110° from end to end and the grain bends with it
 **Scale & price.** Wide size range; **price correlates directly with
 physical size.** Since 2026-12-12 the buyer chooses each object's size
 on a slider; how price follows it is not yet decided. Keepsakes are the
-exception (2026-12-13): each has its one canon size.
+exception (2026-12-13), and so is the mushroom: each has one canon size.
 
 **What the slider changes (Kimia, 2026-12-13).** Usually the size of the
 whole drawing, and line drawings (charms, stars, arch, basket) keep their
