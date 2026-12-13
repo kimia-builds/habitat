@@ -263,29 +263,28 @@ function Fungus({ colour }) {
   )
 }
 
-// Round specks: x, y, radius.
+// Round specks, tiny as dust: x, y, radius, colour.
 const SPECKS = [
-  [66, 36, 6, 'yellow'],
-  [100, 72, 6, 'pink'],
-  [28, 64, 6, 'orange'],
-  [61, 96, 7, 'yellow'],
-  [83, 30, 4, 'pink'],
-  [106, 49, 3.5, 'yellow'],
-  [29, 90, 4, 'yellow'],
-  [96, 98, 4, 'yellow'],
-  [42, 104, 3, 'yellow'],
-  [52, 24, 3, 'yellow'],
-  [20, 45, 2.5, 'orange'],
-  [111, 88, 2.5, 'yellow'],
-  [75, 111, 2.5, 'yellow'],
-  [52, 56, 4.5, 'orange'],
-  [79, 54, 3, 'pink'],
-  [68, 76, 5, 'yellow'],
-  [45, 80, 3, 'yellow'],
-  [86, 83, 3.5, 'orange'],
-  [39, 36, 4, 'pink'],
-  [97, 32, 3, 'yellow'],
-  // the dust among them
+  [66, 36, 1.4, 'yellow'],
+  [100, 72, 1.1, 'pink'],
+  [28, 64, 0.9, 'yellow'],
+  [61, 96, 1.1, 'yellow'],
+  [83, 30, 1.4, 'orange'],
+  [106, 49, 1.1, 'yellow'],
+  [29, 90, 0.9, 'yellow'],
+  [96, 98, 1.1, 'pink'],
+  [42, 104, 1.4, 'yellow'],
+  [52, 24, 1.1, 'yellow'],
+  [20, 45, 0.9, 'orange'],
+  [111, 88, 1.1, 'yellow'],
+  [75, 111, 1.4, 'pink'],
+  [52, 56, 1.1, 'yellow'],
+  [79, 54, 0.9, 'yellow'],
+  [68, 76, 1.1, 'orange'],
+  [45, 80, 1.4, 'yellow'],
+  [86, 83, 1.1, 'yellow'],
+  [39, 36, 0.9, 'pink'],
+  [97, 32, 1.1, 'orange'],
   [77, 88, 1.4, 'yellow'],
   [79, 103, 0.9, 'pink'],
   [87, 58, 0.9, 'yellow'],
@@ -322,23 +321,20 @@ const SPECKS = [
   [47, 32, 0.9, 'orange'],
 ]
 
+// Each speck glows its own colour.
 function Specks() {
-  return (
-    <g filter="url(#draft-soft-grain)">
-      {SPECKS.map(([cx, cy, r, colour]) => (
-        <g key={`${cx}-${cy}`}>
-          <circle cx={cx} cy={cy} r={r} fill={MARKET_COLOURS[colour]} />
-          <circle
-            cx={cx + r * 0.2}
-            cy={cy + r * 0.2}
-            r={r * 0.65}
-            fill={DARK}
-            opacity="0.12"
-          />
-        </g>
-      ))}
-    </g>
-  )
+  return SPECKS.map(([cx, cy, r, colour]) => (
+    <circle
+      key={`${cx}-${cy}`}
+      cx={cx}
+      cy={cy}
+      r={r}
+      fill={MARKET_COLOURS[colour]}
+      style={{
+        filter: `drop-shadow(0 0 2px ${MARKET_COLOURS[colour]}) drop-shadow(0 0 4px ${MARKET_COLOURS[colour]})`,
+      }}
+    />
+  ))
 }
 
 const SHAPES = {

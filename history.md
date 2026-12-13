@@ -21,6 +21,9 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   huddle tighter rather than drop below it; each friend's popup card gets
   its own text instead of the species text; friend colours become canon
   instead of dealt from the world seed.
+- 2026-12-13 (Kimia): the round specks are only tiny, evenly spread
+  specks, glowing (no larger circles). The rest of the drafts sheet is
+  accepted.
 - 2026-12-13 (Kimia): the triangle glows too. The fungus object glows and
   is orange, not the wallet's amber. The liquid in the stone bowl is pink.
   The round specks gain fine dust among them, mostly yellow with orange and
