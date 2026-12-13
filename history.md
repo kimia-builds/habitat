@@ -16,6 +16,8 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-13 (Kimia, judged on the workbench): the stars are A (nine points,
+  as drawn in the books) and F (four points, tall and narrow).
 - 2026-12-13 (Kimia): towards the 48 curiosities, keepsakes counted: a
   nine-pointed-or-so star, a four-pointed star, a crystal cluster and a
   second one in another colour, an arch, a triangle, a basket, a spiral,

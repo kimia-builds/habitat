@@ -1075,7 +1075,8 @@ logs, one disc, three stones, six smokes, six charm symbols and the
 sixteen keepsakes. Chosen and still to draw, 11: a many-pointed star, a
 four-pointed star, a crystal cluster, a second cluster in another colour,
 an arch, a triangle, a basket, a spiral, a liquid in a vessel, a fungus
-and a cluster of round specks. **The rest are unknown and undefined** on
+and a cluster of round specks. The stars are picked: the books' nine-point
+one, and a tall, narrow four-point one. **The rest are unknown and undefined** on
 purpose. (She called them five; 48 less 45 leaves three — to be
 confirmed.)
 

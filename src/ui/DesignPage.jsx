@@ -54,6 +54,7 @@ import Curiosity, { CuriosityDefs, curiosityCanonKey } from './Curiosity.jsx'
 import { OBJECT_CANON, objectSize } from './objectCanon.js'
 import { MARKET_COLOURS } from './marketColours.js'
 import { STAR_CANDIDATES } from './starCandidates.js'
+import { CRYSTAL_SHAPES } from './crystalCandidates.js'
 import { baseWhereSmallestIs } from './friendCanon.js'
 import { TEXTURES, TextureDefs, pumicePits } from './textures.jsx'
 import { eyeToneFor } from './eye.jsx'
@@ -370,10 +371,76 @@ function StarShelf() {
   )
 }
 
+// The crystal clusters (T5.3m): four shapes, then the first shape in each of
+// the main six so two colours can be picked.
+const CRYSTAL_ROWS = [
+  ...CRYSTAL_SHAPES.map((shape) => ({
+    label: `${shape.id} · ${shape.name}`,
+    crystals: shape.crystals,
+    colour: 'purple',
+  })),
+  ...Object.keys(MARKET_COLOURS).map((colour) => ({
+    label: colour,
+    crystals: CRYSTAL_SHAPES[0].crystals,
+    colour,
+  })),
+]
+
+function Cluster({ crystals, colour }) {
+  return (
+    <svg viewBox="0 0 130 130" width="130" height="130" aria-hidden="true">
+      <g filter="url(#curio-charm-wobble)">
+        {crystals.map((faces, i) => (
+          <g key={i}>
+            {faces.map(({ d, shade }) => (
+              <g key={d}>
+                <path d={d} fill={MARKET_COLOURS[colour]} />
+                <path d={d} fill={SWATCH_GROUND} opacity={shade} />
+              </g>
+            ))}
+            <path
+              d={faces.map((face) => face.d).join('')}
+              fill="none"
+              stroke={SWATCH_GROUND}
+              strokeWidth="1"
+            />
+          </g>
+        ))}
+      </g>
+    </svg>
+  )
+}
+
+function CrystalShelf() {
+  return (
+    <section className="design-family" aria-label="crystal curiosities">
+      <h3>crystal curiosities</h3>
+      <ul
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '2rem',
+          listStyle: 'none',
+          padding: 0,
+        }}
+      >
+        {CRYSTAL_ROWS.map(({ label, crystals, colour }) => (
+          <li key={label} style={{ width: '10rem', textAlign: 'center' }}>
+            <Cluster crystals={crystals} colour={colour} />
+            <p className="curio-name">{label}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function DesignPage({ onBack }) {
   return (
     <section className="stub-page design-page">
       <h2>design assets</h2>
+
+      <CrystalShelf />
 
       <StarShelf />
 
