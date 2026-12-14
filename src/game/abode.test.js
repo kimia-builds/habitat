@@ -417,8 +417,17 @@ describe('arriving in the centre and front-to-back order (2026-11-01)', () => {
     ])
   })
 
-  const click = (layout, id, fresh) =>
-    cycleLayer(layout, completions, decisions, purchases, id, fresh)
+  const everyone = ['c1', 'c2', 'c3', 'p1']
+  const click = (layout, id, fresh, overlapping = everyone) =>
+    cycleLayer(
+      layout,
+      completions,
+      decisions,
+      purchases,
+      id,
+      fresh,
+      overlapping,
+    )
 
   it('a first order click sends to the back, then each one steps forward and wraps', () => {
     let layout = click({}, 'c3', true)
@@ -432,8 +441,16 @@ describe('arriving in the centre and front-to-back order (2026-11-01)', () => {
     expect(order(layout)).toEqual(['c3', 'c1', 'c2', 'p1'])
   })
 
-  it('a first click on the item already at the back steps it forward', () => {
-    expect(order(click({}, 'c1', true))).toEqual(['c2', 'c1', 'c3', 'p1'])
+  it('skips the things it does not overlap', () => {
+    let layout = click({}, 'c1', true, ['p1'])
+    expect(order(layout)).toEqual(['c2', 'c3', 'p1', 'c1'])
+    layout = click(layout, 'c1', false, ['p1'])
+    expect(order(layout)).toEqual(['c1', 'c2', 'c3', 'p1'])
+  })
+
+  it('changes nothing for a thing that overlaps nothing', () => {
+    const layout = {}
+    expect(click(layout, 'c2', true, [])).toBe(layout)
   })
 
   it('dragging keeps the layer and the turn', () => {

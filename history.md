@@ -16,6 +16,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- **2026-12-14 (Kimia): an order click skips to the next overlapping
+  thing,** replacing "one layer forward" from the same day, so no click
+  looks like nothing happened. The Farsi words for order and lock are
+  accepted as drafted.
 - **2026-12-14 — Order and lock in the Abode (T5.8).** Layers change only
   through a new order toggle (first click to the back, then one layer
   forward per click, wrapping from the front to the back); touching or

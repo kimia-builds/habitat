@@ -658,7 +658,7 @@ function AppBody({ data, setData }) {
 
   // The Abode's order toggle (T5.8): one click moves a thing through the
   // layers. `fresh` says it is the first click on this thing.
-  function handleItemOrder(itemId, fresh) {
+  function handleItemOrder(itemId, fresh, overlapping) {
     const abodeLayout = cycleLayer(
       data.abodeLayout,
       played,
@@ -666,6 +666,7 @@ function AppBody({ data, setData }) {
       data.purchases,
       itemId,
       fresh,
+      overlapping,
     )
     if (abodeLayout !== data.abodeLayout) save({ ...data, abodeLayout })
   }

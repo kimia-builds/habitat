@@ -680,10 +680,12 @@ region discovery expands what the Market can offer.
 - **Order and lock (built 2026-12-14, T5.8).** Two toggles beside
   rotate; at most one of the three is on. A drag still moves an unlocked
   thing while order or lock is on.
-  - **Order:** the first click on a thing sends it all the way to the back
-    (unless it is already there); each further click on it moves it one
-    layer forward; from the very front the next click sends it to the back
-    again. "First click" means the last order click was on something else,
+  - **Order:** only the things the clicked one overlaps count, so every
+    click shows. The first click sends it to the back (unless nothing it
+    overlaps is behind it); each further click brings it forward past the
+    next thing it overlaps; when none is in front of it, the next click
+    sends it to the back again. A thing overlapping nothing does not
+    change. Overlap is judged by the things' frames, turn included. "First click" means the last order click was on something else,
     or the toggle has just been turned on.
   - **Lock:** a click locks or unlocks a thing. A locked thing wears a
     small closed padlock at all times, just under its foot, and behaves

@@ -207,14 +207,17 @@ function standing(layout, completions, decisions, purchases, itemId) {
   return { items, item }
 }
 
-// One click with the order toggle on (T5.8, Kimia's rule). `fresh` means
-// this is the first click on this item (the last order click was on
-// something else). A first click sends it all the way to the back, unless
-// it is there already; every further click moves it one layer forward,
-// and from the very front it goes all the way to the back again. A locked
-// item keeps its layer, though others may pass it. Every item's rank is
-// rewritten 1, 2, 3… so "the back" really is behind everything. Returns a
-// NEW map (the same one when nothing can change).
+// One click with the order toggle on (T5.8, Kimia's rule). Only the
+// things this one OVERLAPS matter (`overlapping`, their ids — the screen
+// knows the sizes), so every click changes what is seen. `fresh` means
+// the first click on this item (the last order click was on something
+// else). A first click sends it behind everything, unless nothing it
+// overlaps is behind it already; every further click brings it forward
+// past the next thing it overlaps, and when none is in front of it, it
+// goes to the back again. A locked item keeps its layer, though others
+// may pass it. Every item's rank is rewritten 1, 2, 3… so "the back"
+// really is behind everything. Returns a NEW map (the same one when
+// nothing can change).
 export function cycleLayer(
   layout,
   completions,
@@ -222,6 +225,7 @@ export function cycleLayer(
   purchases,
   itemId,
   fresh,
+  overlapping,
 ) {
   const { items, item } = standing(
     layout,
@@ -230,12 +234,20 @@ export function cycleLayer(
     purchases,
     itemId,
   )
-  if (item.locked || items.length < 2) return layout
+  if (item.locked) return layout
   const order = stackOrder(items)
   const from = order.findIndex((candidate) => candidate.id === itemId)
-  const toBack = from === order.length - 1 || (fresh && from > 0)
+  const touches = (candidate) => overlapping.includes(candidate.id)
+  const behind = order.slice(0, from).some(touches)
+  const ahead = order.findIndex(
+    (candidate, index) => index > from && touches(candidate),
+  )
+  const toBack = behind && (fresh || ahead === -1)
+  if (!toBack && ahead === -1) return layout
   const [moved] = order.splice(from, 1)
-  order.splice(toBack ? 0 : from + 1, 0, moved)
+  // With the item lifted out, the one it passes has slid down to ahead - 1,
+  // so putting it at `ahead` stands it just in front.
+  order.splice(toBack ? 0 : ahead, 0, moved)
   const next = { ...layout }
   order.forEach((each, index) => {
     next[each.id] = { x: each.x, y: each.y, ...layout[each.id], z: index + 1 }

@@ -866,9 +866,22 @@ describe('the order and lock toggles (T5.8)', () => {
     tap()
     tap()
     expect(spies.onOrder.mock.calls).toEqual([
-      ['p1', true],
-      ['p1', false],
+      ['p1', true, []],
+      ['p1', false, []],
     ])
+  })
+
+  it('order: names only the things whose frames cross the clicked one', () => {
+    const spies = { ...defaults(), onOrder: vi.fn() }
+    const things = [
+      objectItem('p1'),
+      item('near', { x: 0.31 }),
+      item('far', { x: 0.9 }),
+    ]
+    render(<AbodePage finds={[]} items={things} {...spies} />)
+    fireEvent.click(toggle('order'))
+    tap()
+    expect(spies.onOrder).toHaveBeenCalledWith('p1', true, ['near'])
   })
 
   it('lock: a click asks to lock or unlock', () => {

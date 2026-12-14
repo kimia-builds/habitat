@@ -319,9 +319,44 @@ function AbodePage({
   function tap(item) {
     if (mode === 'lock') onToggleLock?.(item.id)
     else if (mode === 'order' && !item.locked) {
-      onOrder?.(item.id, orderedRef.current !== item.id)
+      onOrder?.(item.id, orderedRef.current !== item.id, overlappingIds(item))
       orderedRef.current = item.id
     }
+  }
+
+  // The frame a thing covers on the canvas, turn included.
+  function areaOf(item) {
+    const { width, height } = boxOf(item)
+    const turn = ((item.angle ?? 0) * Math.PI) / 180
+    const cos = Math.abs(Math.cos(turn))
+    const sin = Math.abs(Math.sin(turn))
+    const halfWidth = (width * cos + height * sin) / 2
+    const halfHeight = (width * sin + height * cos) / 2
+    const x = item.x * WIDTH
+    const y = item.y * HEIGHT - height / 2
+    return {
+      left: x - halfWidth,
+      right: x + halfWidth,
+      top: y - halfHeight,
+      bottom: y + halfHeight,
+    }
+  }
+
+  // The other things whose frames cross this one's.
+  function overlappingIds(item) {
+    const a = areaOf(item)
+    return items
+      .filter((other) => {
+        if (other.id === item.id) return false
+        const b = areaOf(other)
+        return (
+          a.left < b.right &&
+          b.left < a.right &&
+          a.top < b.bottom &&
+          b.top < a.bottom
+        )
+      })
+      .map((other) => other.id)
   }
 
   // One press on one item: watch the pointer on the WINDOW (so a drag
