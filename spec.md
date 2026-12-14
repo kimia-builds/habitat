@@ -621,6 +621,11 @@ region discovery expands what the Market can offer.
 - **Map** (via expedition meter or the rail): the discovered planet so
   far, standing square and centred in the shared canvas — a round thing
   does not become an oval to fill a wide window. Titled **map of N-Z-D**.
+  Each region opens **its own map page** (2026-12-14), titled with the
+  region's name: a rectangular map filling the standard frame, which never
+  shrinks (a smaller window covers part of it). Only discovered regions
+  open; while the region maps are being designed, all 16 do
+  (`MAP_PLAYTEST_ALL_REGIONS`, plan T5.9).
 - **Bookcase** (via literacy meter or the rail's _library_): one
   **bookshelf that grows** (below) holding every publication ever received
   — draggable books, each spine or face-out, the arrangement

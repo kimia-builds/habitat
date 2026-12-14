@@ -139,6 +139,7 @@ import WeekShapeControl from './ui/WeekShapeControl.jsx'
 import { WORDMARK } from './content/ui.js'
 import { LanguageProvider, useText } from './ui/language.jsx'
 import MapPage from './ui/MapPage.jsx'
+import RegionMapPage from './ui/RegionMapPage.jsx'
 import MarketPage from './ui/MarketPage.jsx'
 import Meters from './ui/Meters.jsx'
 import NewGameControl from './ui/NewGameControl.jsx'
@@ -221,6 +222,13 @@ function AppBody({ data, setData }) {
   // ('fieldnotes', T2.3). Plain component state — a reload lands back
   // on the list.
   const [page, setPage] = useState(null)
+  // Which region's own map is open on the Map page (null: the whole planet).
+  const [mapRegion, setMapRegion] = useState(null)
+  // Going to a page from the rail or a meter always starts at its front.
+  const openPage = (next) => {
+    setMapRegion(null)
+    setPage(next)
+  }
 
   // Drop arrivals on screen (T3.2) — transient by nature, so plain
   // component state: the DROPS themselves are stored on completions;
@@ -1918,7 +1926,7 @@ function AppBody({ data, setData }) {
   const overlays = (
     <>
       <IconRail
-        onOpen={setPage}
+        onOpen={openPage}
         onAddHabit={() => startNewHabit()}
         onEditPastDays={() => {
           setCheckInByChoice(true)
@@ -2003,7 +2011,7 @@ function AppBody({ data, setData }) {
         readingItems={readingItemsFrom(played)}
         fungusTrueBalance={walletTrueBalance(played, data.purchases)}
         heldFrom={heldMeters}
-        onOpen={setPage}
+        onOpen={openPage}
       />
       <DateDisplay now={now} cutoffHour={data.settings.dayCutoffHour} />
     </header>
@@ -2138,11 +2146,19 @@ function AppBody({ data, setData }) {
         {appHeader}
         <main className="app">
           {overlays}
-          <MapPage
-            completions={played}
-            worldSeed={data.worldSeed}
-            onBack={() => setPage(null)}
-          />
+          {mapRegion === null ? (
+            <MapPage
+              completions={played}
+              worldSeed={data.worldSeed}
+              onOpenRegion={setMapRegion}
+              onBack={() => setPage(null)}
+            />
+          ) : (
+            <RegionMapPage
+              region={mapRegion}
+              onBack={() => setMapRegion(null)}
+            />
+          )}
           {languageLine(false)}
         </main>
       </>

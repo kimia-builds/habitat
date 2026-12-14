@@ -4,19 +4,25 @@
 // expedition steps into them, radiating outward from the landing site.
 //
 // What shows here and what doesn't:
-//   - shapes are seeded generative placeholders until the T5.3 art
-//     pass (ui/mapLayout.js); no names anywhere until T6.1 names the
-//     regions — and no dates either (Kimia's call 2026-07-19, T4.2:
-//     found dates are not needed on the Map or in the Bookcase). A
-//     known region simply glows; nothing else is said.
+//   - shapes are seeded generative placeholders until the holistic map
+//     is designed (ui/mapLayout.js). No names are written on the planet,
+//     and no dates (Kimia's call 2026-07-19, T4.2). A known region
+//     simply glows.
+//   - a region opens its own page (T5.9, ui/RegionMapPage.jsx). Only
+//     known regions open, except while MAP_PLAYTEST_ALL_REGIONS is on.
 //   - landmark markers are fully plumbed (game/map.js) but none can
 //     render until T6.1 decides which flora species are landmarks.
 //   - the discovery-moment narration slots exist (content/narration.js,
 //     mapRegions) — their ambient-swell moment is wired in T5.2.
 
-import { LANDMARK_FLORA, MAP_REGION_COUNT } from '../game/constants.js'
+import {
+  LANDMARK_FLORA,
+  MAP_PLAYTEST_ALL_REGIONS,
+  MAP_REGION_COUNT,
+} from '../game/constants.js'
 import { discoveredRegionCount, landmarkMarkers } from '../game/map.js'
 import { expeditionSteps } from '../game/meters.js'
+import { narrationSlot } from '../content/narration.js'
 import { buildMapLayout, landmarkPoint } from './mapLayout.js'
 import { useText } from './language.jsx'
 
@@ -24,9 +30,11 @@ function MapPage({
   completions,
   worldSeed,
   onBack,
+  onOpenRegion,
   landmarkSpecies = LANDMARK_FLORA,
+  allRegionsOpen = MAP_PLAYTEST_ALL_REGIONS,
 }) {
-  const { t } = useText()
+  const { t, language } = useText()
   const layout = buildMapLayout(worldSeed)
   const known = discoveredRegionCount(expeditionSteps(completions))
   const markers = landmarkMarkers(completions, landmarkSpecies)
@@ -45,22 +53,49 @@ function MapPage({
             <svg
               className="map-svg"
               viewBox={`0 0 ${layout.size} ${layout.size}`}
-              role="img"
+              role="group"
               aria-label={t('map.planet')}
             >
               <path className="map-silhouette" d={layout.silhouettePath} />
-              {layout.regions.slice(0, known).map(({ region, path, hue }) => (
-                <path
-                  key={region}
-                  className={
-                    region === known - 1
-                      ? 'map-region map-region-frontier'
-                      : 'map-region'
-                  }
-                  style={{ color: `hsl(${hue} 65% 62%)` }}
-                  d={path}
-                />
-              ))}
+              {layout.regions
+                .slice(0, allRegionsOpen ? MAP_REGION_COUNT : known)
+                .map(({ region, path, hue }) => {
+                  const discovered = region < known
+                  const open = () => onOpenRegion(region)
+                  return (
+                    <path
+                      key={region}
+                      className={[
+                        'map-door',
+                        discovered ? 'map-region' : 'map-region-unknown',
+                        region === known - 1 && 'map-region-frontier',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      style={
+                        discovered
+                          ? { color: `hsl(${hue} 65% 62%)` }
+                          : undefined
+                      }
+                      d={path}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={
+                        narrationSlot(
+                          `mapRegions.region${region + 1}`,
+                          undefined,
+                          language,
+                        ) ?? undefined
+                      }
+                      onClick={open}
+                      onKeyDown={(event) => {
+                        if (event.key !== 'Enter' && event.key !== ' ') return
+                        event.preventDefault()
+                        open()
+                      }}
+                    />
+                  )
+                })}
               {markers.map((marker) => {
                 const { x, y } = landmarkPoint(worldSeed, layout, marker)
                 return (

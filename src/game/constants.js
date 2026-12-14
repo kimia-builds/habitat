@@ -316,6 +316,11 @@ export const FUNGUS_CLUSTER_WEIGHTS = [
 export const MAP_REGION_COUNT = 16
 export const MAP_REGION_STEPS = EXPEDITION_FIVE_YEAR_STEPS / MAP_REGION_COUNT
 
+// TEMPORARY, while the region maps are being designed (Kimia, 2026-12-14):
+// every region on the Map can be opened, discovered or not. Set back to
+// false once the designs are finished (plan.md T5.9).
+export const MAP_PLAYTEST_ALL_REGIONS = true
+
 // Which flora species are LANDMARKS — the large tree-like finds that
 // appear permanently on the Map in the region where they dropped
 // (spec §5 Stream 1, decision 2026-07-19). Flora have no species at

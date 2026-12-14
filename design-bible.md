@@ -71,7 +71,7 @@ The fundamental ideas that make Habitat feel like Habitat:
 - Suggest external light sources or cast shadows from them.
 - Use clean cartoon outlines.
 - Make the world feel hand-sketched or illustrated (except charms,
-  icons and the map).
+  icons and the holistic map; region maps follow §11c).
 
 **Recurring motifs:** omnipresent darkness · twinkling stars · fungi ·
 bioluminescence · blobbish lifeforms.
@@ -1215,8 +1215,27 @@ one per landmark flora (§9a). Each region:
 - **adds 3 curiosities to the Market pool** when unlocked (§10a).
 
 Region boundaries and reveal order are set with the content work
-(T6.1). The map is one of the Genome's three illustrated exemptions
-(§2) — it may read hand-drawn.
+(T6.1).
+
+**Two levels (Kimia, 2026-12-14).** The holistic (zoomed-out) map is the
+landing page; its design is parked and it keeps the placeholder. Each
+region opens its own page with its own rectangular map, filling the
+standard 1000 x 600 frame and never shrinking.
+
+**Region maps.** Kimia hand-draws each one and the code redraws it. This
+replaces the earlier note that the map may read hand-drawn.
+
+- The reading material's look (§10, "The C1 look"): faint fill, crisp
+  edge, solid details, stylised clean lines. Seas, rivers and the like are
+  always clean and sharp.
+- **Colours:** the six charm colours, plus a seventh neutral off-white
+  whose faint and filled tints are made like the other six, so it reads as
+  one family. Where the lore names another colour, use the nearest of
+  these (silver is the neutral). The lore's words do not change.
+- **Clickable things:** the mother tree and major features (cliffs,
+  geysers, lakes and so on) open a popup. It holds Kimia's organic drawing
+  with a name or description; some have only a description. Organic
+  drawings live in the popups, so the maps stay clean.
 
 ### 12. Production count layer
 

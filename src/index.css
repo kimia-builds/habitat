@@ -2747,6 +2747,31 @@ body {
   filter: drop-shadow(0 0 var(--glow-bright) currentColor);
 }
 
+/* A region that opens its own page (T5.9). The unknown ones are the
+   temporary playtest doors: a bare outline, so there is something to aim at. */
+.map-door {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-region-unknown {
+  fill: transparent;
+  stroke: var(--hairline-faint);
+  stroke-width: 1;
+}
+
+.map-door:hover,
+.map-door:focus-visible {
+  fill: currentColor;
+  fill-opacity: 0.24;
+}
+
+/* One region's own map: an empty frame until its drawing arrives. */
+.region-map {
+  border: 1px solid var(--hairline-faint);
+  box-sizing: border-box;
+}
+
 /* Landmark flora markers (none render until T6.1 names the species):
    a small tree of light, permanent on the map. */
 .map-landmark {

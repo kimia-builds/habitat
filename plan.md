@@ -442,6 +442,12 @@ tracker. Everything after this is delight, informed by real use.
 
 - [x] **T5.8 Order and lock toggles in the Abode** _(done 2026-12-14; spec
       §Abode; build notes in history.md)_
+- [ ] **T5.9 Map design** _(opened 2026-12-14; rules in design-bible §11c)_
+  - [x] Every region opens its own empty map page _(done 2026-12-14)_
+  - [ ] The 16 region maps, from Kimia's drawings
+  - [ ] The clickable popups
+  - [ ] Lock regions behind discovery again (`MAP_PLAYTEST_ALL_REGIONS`)
+  - [ ] The holistic map (parked)
 
 - [x] **T5.7 The bookshelf rework** _(Kimia's brief, 2026-12-12; the
       Library accepted as complete for v1 the same day)_

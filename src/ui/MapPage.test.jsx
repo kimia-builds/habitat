@@ -26,7 +26,12 @@ function completions(n, dayKey = '2026-07-19', drops = []) {
 describe('the Map page (T4.1)', () => {
   it('with no history: the faint outline, no regions, honest caption', () => {
     const { container } = render(
-      <MapPage completions={[]} worldSeed={SEED} onBack={() => {}} />,
+      <MapPage
+        completions={[]}
+        worldSeed={SEED}
+        allRegionsOpen={false}
+        onBack={() => {}}
+      />,
     )
     expect(container.querySelector('.map-silhouette')).not.toBeNull()
     expect(container.querySelectorAll('.map-region')).toHaveLength(0)
@@ -41,6 +46,7 @@ describe('the Map page (T4.1)', () => {
       <MapPage
         completions={completions(MAP_REGION_STEPS + 1)}
         worldSeed={SEED}
+        allRegionsOpen={false}
         onBack={() => {}}
       />,
     )
@@ -57,6 +63,7 @@ describe('the Map page (T4.1)', () => {
       <MapPage
         completions={completions(1, '2026-07-14')}
         worldSeed={SEED}
+        allRegionsOpen={false}
         onBack={() => {}}
       />,
     )
@@ -71,6 +78,7 @@ describe('the Map page (T4.1)', () => {
       <MapPage
         completions={completions(30, '2026-07-19', flora)}
         worldSeed={SEED}
+        allRegionsOpen={false}
         onBack={() => {}}
       />,
     )
@@ -83,6 +91,7 @@ describe('the Map page (T4.1)', () => {
       <MapPage
         completions={completions(3, '2026-07-19', flora)}
         worldSeed={SEED}
+        allRegionsOpen={false}
         onBack={() => {}}
         landmarkSpecies={new Set(['great-tree'])}
       />,
@@ -90,9 +99,50 @@ describe('the Map page (T4.1)', () => {
     expect(container.querySelectorAll('.map-landmark')).toHaveLength(3)
   })
 
+  it('a region opens by click or keyboard', () => {
+    const onOpenRegion = vi.fn()
+    const { container } = render(
+      <MapPage
+        completions={completions(1)}
+        worldSeed={SEED}
+        onBack={() => {}}
+        onOpenRegion={onOpenRegion}
+        allRegionsOpen={false}
+      />,
+    )
+    const region = container.querySelector('.map-region')
+    fireEvent.click(region)
+    fireEvent.keyDown(region, { key: 'Enter' })
+    expect(onOpenRegion.mock.calls).toEqual([[0], [0]])
+  })
+
+  it('while designing, every region opens, discovered or not (T5.9)', () => {
+    const onOpenRegion = vi.fn()
+    const { container } = render(
+      <MapPage
+        completions={[]}
+        worldSeed={SEED}
+        onBack={() => {}}
+        onOpenRegion={onOpenRegion}
+        allRegionsOpen
+      />,
+    )
+    const doors = container.querySelectorAll('.map-door')
+    expect(doors).toHaveLength(MAP_REGION_COUNT)
+    fireEvent.click(doors[MAP_REGION_COUNT - 1])
+    expect(onOpenRegion).toHaveBeenCalledWith(MAP_REGION_COUNT - 1)
+  })
+
   it('the back button leads home', () => {
     const onBack = vi.fn()
-    render(<MapPage completions={[]} worldSeed={SEED} onBack={onBack} />)
+    render(
+      <MapPage
+        completions={[]}
+        worldSeed={SEED}
+        allRegionsOpen={false}
+        onBack={onBack}
+      />,
+    )
     fireEvent.click(
       screen.getByRole('button', { name: '← back to the habits' }),
     )
