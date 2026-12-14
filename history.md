@@ -16,6 +16,9 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- **2026-12-14 (Kimia, after trying it): a slight dim replaces the lock's
+  padlock,** shown only while the lock toggle is on. With it off, locked
+  things look normal and still cannot be moved.
 - **2026-12-14 (Kimia): an order click skips to the next overlapping
   thing,** replacing "one layer forward" from the same day, so no click
   looks like nothing happened. The Farsi words for order and lock are
@@ -8448,7 +8451,5 @@ Checked in the browser: picked a colour, bought one, saw it in the Abode.
   `game/abode.js`; `bringToFront` is gone.
 - `locked: true` is an optional field on the `abodeLayout` entry, like
   `angle` and `z`, so the storage version did not move.
-- The padlock sits under the foot: a top corner of the frame was far from
-  drawings that sit well inside it.
 - Checked in the browser with real clicks: order steps, lock, unlock, and
   dragging a small thing out from under a locked one.

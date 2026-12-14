@@ -27,8 +27,9 @@
 // ORDER AND LOCK (T5.8). Two more toggles beside rotate; at most one of
 // the three is on. ORDER: a click moves a thing through the layers (the
 // rule is game/abode.js's cycleLayer). LOCK: a click locks or unlocks it.
-// A locked thing wears a small padlock and behaves like the sky: it
-// cannot be moved, turned, reordered or given back, and presses pass
+// A locked thing behaves like the sky: it is slightly dimmed while the
+// lock toggle is on (and looks as ever otherwise), it cannot be moved,
+// turned, reordered or given back, and presses pass
 // through it to whatever is behind (except while the lock toggle is on,
 // so it can be unlocked). Layers change through ORDER only.
 //
@@ -149,11 +150,6 @@ const DRAG_THRESHOLD_PX = 4
 // — a hair's move there swings the angle wildly — so the turn waits until
 // the pointer is outside it.
 const DIAL_DEAD_ZONE_PX = 6
-
-// How far below a thing's foot its padlock sits, and how close to the frame's
-// bottom edge the padlock may go.
-const PADLOCK_DROP = 10
-const PADLOCK_REACH = 11
 
 // Room round the dragged figure for its glow and for any turn it wears.
 const GHOST_MARGIN = 24
@@ -1027,31 +1023,6 @@ function AbodePage({
                   </g>
                 )
               })}
-              {/* THE PADLOCKS (T5.8): drawn after every thing so nothing can
-              hide one, just under each locked thing's foot, never turned.
-              The foot rather than a corner: a drawing can sit well inside
-              its frame, but it always stands on its foot. */}
-              {ordered
-                .filter((item) => item.locked)
-                .map((item) => {
-                  const x = item.x * WIDTH
-                  const y = Math.min(
-                    item.y * HEIGHT + PADLOCK_DROP,
-                    HEIGHT - PADLOCK_REACH,
-                  )
-                  return (
-                    <g
-                      key={item.id}
-                      className="abode-padlock"
-                      data-padlock={item.id}
-                      transform={`translate(${x} ${y})`}
-                      aria-hidden="true"
-                    >
-                      <path d="M-4 -1v-3.500a4 4 0 0 1 8 0v3.500" />
-                      <rect x="-6.500" y="-1" width="13" height="10" rx="2" />
-                    </g>
-                  )
-                })}
             </svg>
             {/* Party mode: the friends, simply present among the flora — not
               draggable, not performing, never stored.

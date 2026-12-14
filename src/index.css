@@ -919,16 +919,9 @@ body {
   pointer-events: auto;
 }
 
-/* The little padlock beside a locked thing. It never catches a press. */
-.abode-padlock {
-  fill: var(--text-dim-white);
-  pointer-events: none;
-}
-
-.abode-padlock path {
-  fill: none;
-  stroke: var(--text-dim-white);
-  stroke-width: 2;
+/* The only sign of a lock: a slight dim, shown while the lock toggle is on. */
+.abode-scene.locking .abode-flora-hold.locked {
+  opacity: 0.55;
 }
 
 /* GIVING THINGS BACK (T5.6): a soft patch of soil below the frame. It keeps

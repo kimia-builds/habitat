@@ -687,13 +687,13 @@ region discovery expands what the Market can offer.
     sends it to the back again. A thing overlapping nothing does not
     change. Overlap is judged by the things' frames, turn included. "First click" means the last order click was on something else,
     or the toggle has just been turned on.
-  - **Lock:** a click locks or unlocks a thing. A locked thing wears a
-    small closed padlock at all times, just under its foot, and behaves
-    like the sky: it cannot be moved, turned, reordered, composted or
-    sold, and presses pass through it to what is behind (except while the
-    lock toggle is on). It keeps its layer; others may pass in front of or
-    behind it. The lock is saved with the arrangement and travels in
-    backups.
+  - **Lock:** a click locks or unlocks a thing. While the lock toggle is
+    on, locked things are slightly dimmed; with it off they look as ever
+    (no padlock or other mark). A locked thing behaves like the sky: it
+    cannot be moved, turned, reordered, composted or sold, and presses
+    pass through it to what is behind (except while the lock toggle is
+    on). It keeps its layer; others may pass in front of or behind it. The
+    lock is saved with the arrangement and travels in backups.
 - **Giving things back (built 2026-12-12, T5.6).**
   - **Rotate is a toggle above the Abode.** While on, dragging a thing
     turns it like a dial about its own centre, and nothing can be moved or

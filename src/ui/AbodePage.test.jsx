@@ -891,18 +891,27 @@ describe('the order and lock toggles (T5.8)', () => {
     expect(spies.onToggleLock).toHaveBeenCalledWith('p1')
   })
 
-  it('a locked thing wears a padlock and will not move', () => {
+  it('a locked thing will not move, lock toggle on or off', () => {
     const spies = setUp({ locked: true })
-    expect(document.querySelector('[data-padlock="p1"]')).not.toBeNull()
     fireEvent.pointerDown(thing(), { clientX: 72, clientY: 90 })
     fireEvent.pointerMove(window, { clientX: 150, clientY: 120 })
     fireEvent.pointerUp(window, { clientX: 150, clientY: 120 })
     expect(spies.onMove).not.toHaveBeenCalled()
     expect(thing().getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(toggle('lock'))
+    fireEvent.pointerDown(thing(), { clientX: 72, clientY: 90 })
+    fireEvent.pointerUp(window, { clientX: 150, clientY: 120 })
+    expect(spies.onMove).not.toHaveBeenCalled()
   })
 
-  it('an unlocked thing wears none', () => {
-    setUp()
-    expect(document.querySelector('[data-padlock]')).toBeNull()
+  it('the dim is there only while the lock toggle is on', () => {
+    setUp({ locked: true })
+    const dimmed = () =>
+      document.querySelector('.abode-scene.locking .abode-flora-hold.locked')
+    expect(dimmed()).toBeNull()
+    fireEvent.click(toggle('lock'))
+    expect(dimmed()).not.toBeNull()
+    fireEvent.click(toggle('lock'))
+    expect(dimmed()).toBeNull()
   })
 })
