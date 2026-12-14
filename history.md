@@ -16,6 +16,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- 2026-12-14 (Kimia): the fungus's veins and shading run right out to its
+  edge. The flat band of base colour just inside the outline read as a
+  sharp line. The shape is unchanged; blurring the edge was tried and was
+  not what was meant.
 - **2026-12-14 (Kimia, after trying it): a slight dim replaces the lock's
   padlock,** shown only while the lock toggle is on. With it off, locked
   things look normal and still cannot be moved.

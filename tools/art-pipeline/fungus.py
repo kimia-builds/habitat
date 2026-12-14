@@ -92,13 +92,15 @@ def paint(g, seed, cell):
     D = ndi.distance_transform_edt(M)
     thick = ndi.gaussian_filter(np.clip(D / (17 * SCALE), 0, 1), 3 * SCALE)
     lumps = noise((side, side), 7 * SCALE, rng)
-    V = 0.62 * thick + 0.12 * lumps + membrane * (0.22 + 0.34 * thick) - 0.5 * hollow
+    # thickness counts only a little, so the veins run on out to the edge
+    V = 0.3 * thick + 0.12 * lumps + membrane * 0.45 - 0.5 * hollow
     V = ndi.gaussian_filter(V, 0.6 * SCALE)
-    V -= 0.5 * np.clip(1 - D / (1.3 * SCALE), 0, 1)    # the very edge stays dark
+    # paint a little past the outline (the drawing trims it): no rim is left
+    over = ndi.binary_dilation(M, iterations=2 * SCALE)
     vals = V[M]
     layers = []
     for share in SHARE:
-        B = (V > np.quantile(vals, 1 - share)) & M
+        B = (V > np.quantile(vals, 1 - share)) & over
         acc = None
         ps = []
         for c in measure.find_contours(np.pad(B.astype(float), 1), 0.5):

@@ -401,7 +401,8 @@ and never a light applied on top (§3).
   (Kimia, 2026-12-12, picked from six on the workbench; it replaced a
   flat mushroom that read as cartoony). Drawn by
   `tools/art-pipeline/fungus.py`.
-- Full organic texture; glows.
+- Full organic texture, running right out to the edge with no flat band
+  inside the outline (Kimia, 2026-12-14); glows.
 - (Functions as the Market currency, but visually it is this single
   form.)
 
