@@ -134,7 +134,8 @@ built on top of a live, in-use app.
   one you ever find introduces itself full-screen. In the abode, a drag
   moves things, a switch above it lets a drag turn them like a dial
   instead, and dragging something out below the frame composts a plant or
-  sells a curiosity back. The library's books
+  sells a curiosity back. Two more
+  switches change which things stand in front, and lock a thing in place. The library's books
   have their real look as well — beaded spines and covers with a wavy
   band across the top, purple magazines, aquamarine novels and baby-pink
   dictionaries, five soft shades of each — and a new book arrives

@@ -150,13 +150,14 @@ const dragTo = (thing, x, y) => {
 }
 
 describe('giving things back (T5.6)', () => {
-  it('nothing is selected: a tap only brings a thing to the front', () => {
-    const spies = { ...defaults(), onRaise: vi.fn() }
+  it('nothing is selected: a plain tap does nothing', () => {
+    const spies = { ...defaults(), onOrder: vi.fn(), onToggleLock: vi.fn() }
     render(<AbodePage finds={[]} items={[item('c1')]} {...spies} />)
     const flora = screen.getByRole('button', { name: 'a flora find' })
     fireEvent.pointerDown(flora, { clientX: 72, clientY: 90 })
     fireEvent.pointerUp(window, { clientX: 72, clientY: 90 })
-    expect(spies.onRaise).toHaveBeenCalledWith('c1')
+    expect(spies.onOrder).not.toHaveBeenCalled()
+    expect(spies.onToggleLock).not.toHaveBeenCalled()
     expect(screen.queryByRole('button', { name: 'compost' })).toBeNull()
     expect(spies.onMove).not.toHaveBeenCalled()
   })
@@ -745,7 +746,7 @@ describe('the rotate toggle (T5.6)', () => {
   const CENTRE = { x: 72, y: 77.76 }
 
   function setUp(over = {}) {
-    const spies = { ...defaults(), onTurn: vi.fn(), onRaise: vi.fn() }
+    const spies = { ...defaults(), onTurn: vi.fn() }
     render(<AbodePage finds={[]} items={[objectItem('p1', over)]} {...spies} />)
     return spies
   }
@@ -813,13 +814,12 @@ describe('the rotate toggle (T5.6)', () => {
     expect(spies.onMove).not.toHaveBeenCalled()
   })
 
-  it('a tap while on brings to the front and turns nothing', () => {
+  it('a tap while on turns nothing', () => {
     const spies = setUp()
     fireEvent.click(toggle())
     fireEvent.pointerDown(thing(), { clientX: 90, clientY: 90 })
     fireEvent.pointerUp(window, { clientX: 90, clientY: 90 })
     expect(spies.onTurn).not.toHaveBeenCalled()
-    expect(spies.onRaise).toHaveBeenCalledWith('p1')
   })
 
   it('friends are not turnable: a held friend does not exist', () => {
@@ -832,5 +832,64 @@ describe('the rotate toggle (T5.6)', () => {
       />,
     )
     expect(screen.queryByRole('button', { name: 'rotate' })).toBeNull()
+  })
+})
+
+describe('the order and lock toggles (T5.8)', () => {
+  const setUp = (over = {}) => {
+    const spies = { ...defaults(), onOrder: vi.fn(), onToggleLock: vi.fn() }
+    render(<AbodePage finds={[]} items={[objectItem('p1', over)]} {...spies} />)
+    return spies
+  }
+  const toggle = (name) => screen.getByRole('switch', { name })
+  const thing = () => screen.getByRole('button', { name: 'a curiosity' })
+  const tap = () => {
+    fireEvent.pointerDown(thing(), { clientX: 72, clientY: 90 })
+    fireEvent.pointerUp(window, { clientX: 72, clientY: 90 })
+  }
+
+  it('only one of the three toggles is on at a time', () => {
+    setUp()
+    fireEvent.click(toggle('rotate'))
+    fireEvent.click(toggle('order'))
+    fireEvent.click(toggle('lock'))
+    expect(
+      ['rotate', 'order', 'lock'].map((name) =>
+        toggle(name).getAttribute('aria-checked'),
+      ),
+    ).toEqual(['false', 'false', 'true'])
+  })
+
+  it('order: the first click is marked fresh, the next one is not', () => {
+    const spies = setUp()
+    fireEvent.click(toggle('order'))
+    tap()
+    tap()
+    expect(spies.onOrder.mock.calls).toEqual([
+      ['p1', true],
+      ['p1', false],
+    ])
+  })
+
+  it('lock: a click asks to lock or unlock', () => {
+    const spies = setUp({ locked: true })
+    fireEvent.click(toggle('lock'))
+    tap()
+    expect(spies.onToggleLock).toHaveBeenCalledWith('p1')
+  })
+
+  it('a locked thing wears a padlock and will not move', () => {
+    const spies = setUp({ locked: true })
+    expect(document.querySelector('[data-padlock="p1"]')).not.toBeNull()
+    fireEvent.pointerDown(thing(), { clientX: 72, clientY: 90 })
+    fireEvent.pointerMove(window, { clientX: 150, clientY: 120 })
+    fireEvent.pointerUp(window, { clientX: 150, clientY: 120 })
+    expect(spies.onMove).not.toHaveBeenCalled()
+    expect(thing().getAttribute('aria-disabled')).toBe('true')
+  })
+
+  it('an unlocked thing wears none', () => {
+    setUp()
+    expect(document.querySelector('[data-padlock]')).toBeNull()
   })
 })

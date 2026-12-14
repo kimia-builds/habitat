@@ -671,12 +671,27 @@ region discovery expands what the Market can offer.
   flora and (since T4.3b) purchased objects are freely draggable anywhere
   on the scene, each place remembered. **Nothing is selected** (T5.6,
   2026-12-12): a drag moves a thing, or gives it back (below). A gathered
-  flora or bought object arrives in the middle of the scene, in front;
-  touching any item (tap, drag or turn) brings it to the front, so the
-  last one touched is furthest forward (2026-11-01). Flora waiting to be
+  flora or bought object arrives in the middle of the scene, in front.
+  Tapping, dragging and turning leave the layers alone (2026-12-14).
+  Flora waiting to be
   decided (gather / compost) sit in a plain list above the ground. Bare ground
   when empty — no prose, no dates. Titled **your abode**. Carries the
   **quiet / party mode toggle** (below).
+- **Order and lock (built 2026-12-14, T5.8).** Two toggles beside
+  rotate; at most one of the three is on. A drag still moves an unlocked
+  thing while order or lock is on.
+  - **Order:** the first click on a thing sends it all the way to the back
+    (unless it is already there); each further click on it moves it one
+    layer forward; from the very front the next click sends it to the back
+    again. "First click" means the last order click was on something else,
+    or the toggle has just been turned on.
+  - **Lock:** a click locks or unlocks a thing. A locked thing wears a
+    small closed padlock at all times, just under its foot, and behaves
+    like the sky: it cannot be moved, turned, reordered, composted or
+    sold, and presses pass through it to what is behind (except while the
+    lock toggle is on). It keeps its layer; others may pass in front of or
+    behind it. The lock is saved with the arrangement and travels in
+    backups.
 - **Giving things back (built 2026-12-12, T5.6).**
   - **Rotate is a toggle above the Abode.** While on, dragging a thing
     turns it like a dial about its own centre, and nothing can be moved or

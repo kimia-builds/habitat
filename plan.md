@@ -440,6 +440,9 @@ tracker. Everything after this is delight, informed by real use.
       - [x] Party mode: the curiosities turn the flora's charcoal too, no
             neon _(done 2026-12-12)_
 
+- [x] **T5.8 Order and lock toggles in the Abode** _(done 2026-12-14; spec
+      §Abode; build notes in history.md)_
+
 - [x] **T5.7 The bookshelf rework** _(Kimia's brief, 2026-12-12; the
       Library accepted as complete for v1 the same day)_
       - [x] The books update (design-bible §10b) _(done 2026-12-12: new

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   abodeItems,
-  bringToFront,
+  cycleLayer,
   CENTRE_SPOT,
   defaultSpot,
   dialAngle,
@@ -13,6 +13,7 @@ import {
   pruneAbodeLayout,
   SPOTS_PER_ROW,
   stackOrder,
+  toggleLock,
   turnItem,
   validateAbodeLayout,
 } from './abode.js'
@@ -111,7 +112,7 @@ describe('placeFlora', () => {
       x: 1.4,
       y: -0.2,
     })
-    expect(placed).toEqual({ c1: { x: 1, y: 0, z: 1 } })
+    expect(placed).toEqual({ c1: { x: 1, y: 0 } })
     expect(layout).toEqual({})
   })
 
@@ -234,7 +235,7 @@ describe('placeObject', () => {
       x: 1.4,
       y: -0.2,
     })
-    expect(placed).toEqual({ p1: { x: 1, y: 0, z: 1 } })
+    expect(placed).toEqual({ p1: { x: 1, y: 0 } })
     expect(layout).toEqual({})
   })
 
@@ -416,23 +417,26 @@ describe('arriving in the centre and front-to-back order (2026-11-01)', () => {
     ])
   })
 
-  it('selecting brings an item to the front; the last selected is furthest forward', () => {
-    let layout = bringToFront({}, completions, decisions, purchases, 'c2')
-    layout = bringToFront(layout, completions, decisions, purchases, 'c1')
-    expect(order(layout).slice(-2)).toEqual(['c2', 'c1'])
-    layout = bringToFront(layout, completions, decisions, purchases, 'c2')
-    expect(order(layout).slice(-2)).toEqual(['c1', 'c2'])
-  })
+  const click = (layout, id, fresh) =>
+    cycleLayer(layout, completions, decisions, purchases, id, fresh)
 
-  it('an unmoved item keeps its spot when selected, and an already-front one changes nothing', () => {
-    const layout = bringToFront({}, completions, decisions, purchases, 'c3')
+  it('a first order click sends to the back, then each one steps forward and wraps', () => {
+    let layout = click({}, 'c3', true)
+    expect(order(layout)).toEqual(['c3', 'c1', 'c2', 'p1'])
     expect(layout.c3).toMatchObject(defaultSpot(2))
-    expect(bringToFront(layout, completions, decisions, purchases, 'c3')).toBe(
-      layout,
-    )
+    layout = click(layout, 'c3', false)
+    expect(order(layout)).toEqual(['c1', 'c3', 'c2', 'p1'])
+    layout = click(click(layout, 'c3', false), 'c3', false)
+    expect(order(layout)).toEqual(['c1', 'c2', 'p1', 'c3'])
+    layout = click(layout, 'c3', false)
+    expect(order(layout)).toEqual(['c3', 'c1', 'c2', 'p1'])
   })
 
-  it('dragging an item also brings it to the front, and keeps its turn', () => {
+  it('a first click on the item already at the back steps it forward', () => {
+    expect(order(click({}, 'c1', true))).toEqual(['c2', 'c1', 'c3', 'p1'])
+  })
+
+  it('dragging keeps the layer and the turn', () => {
     const start = {
       c1: { x: 0.2, y: 0.3, angle: 45, z: 1 },
       c2: { x: 0.4, y: 0.4, z: 2 },
@@ -441,7 +445,30 @@ describe('arriving in the centre and front-to-back order (2026-11-01)', () => {
       x: 0.6,
       y: 0.6,
     })
-    expect(moved.c1).toEqual({ x: 0.6, y: 0.6, angle: 45, z: 3 })
+    expect(moved.c1).toEqual({ x: 0.6, y: 0.6, angle: 45, z: 1 })
+  })
+
+  it('a locked item cannot be moved, turned or reordered until unlocked', () => {
+    const locked = toggleLock({}, completions, decisions, purchases, 'c2')
+    expect(locked.c2).toEqual({ ...defaultSpot(1), locked: true })
+    const point = { x: 0.9, y: 0.9 }
+    expect(placeFlora(locked, completions, decisions, 'c2', point)).toBe(locked)
+    expect(turnItem(locked, completions, decisions, purchases, 'c2', 90)).toBe(
+      locked,
+    )
+    expect(click(locked, 'c2', true)).toBe(locked)
+    const open = toggleLock(locked, completions, decisions, purchases, 'c2')
+    expect(open.c2).toEqual(defaultSpot(1))
+  })
+
+  it('storage accepts a lock and refuses a bad one', () => {
+    const place = { x: 0, y: 0 }
+    expect(() =>
+      validateAbodeLayout({ c1: { ...place, locked: true } }),
+    ).not.toThrow()
+    expect(() =>
+      validateAbodeLayout({ c1: { ...place, locked: 'yes' } }),
+    ).toThrow()
   })
 
   it('turning keeps the rank', () => {

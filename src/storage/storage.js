@@ -40,7 +40,7 @@
 //                              // — see game/bookcase.js, added in T4.2
 //     donatedBooks: [],        // publication ids given away from the
 //                              // bookshelf — added in v14 (T5.6)
-//     abodeLayout: {},         // floraId | purchaseId → { x, y, angle?, z? }
+//     abodeLayout: {},         // floraId | purchaseId → { x, y, angle?, z?, locked? }
 //                              // — where each gathered flora (and, since
 //                              // T4.3b, each owned market object) stands
 //                              // on the Abode's open ground (no entry =

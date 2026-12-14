@@ -7,7 +7,7 @@
 // them anywhere and arranges them freely. Where each one sits lives in
 // ONE map, stored in the envelope (storage v6):
 //
-//   abodeLayout: { [itemId]: { x, y, angle?, z? } }
+//   abodeLayout: { [itemId]: { x, y, angle?, z?, locked? } }
 //
 //   - For a flora, itemId is the id of the completion whose tap dropped
 //     the find (at most one flora per completion — the same key
@@ -30,11 +30,14 @@
 //
 //   - z (2026-11-01) is the item's place in the front-to-back order: the
 //     bigger the number, the further forward it stands. It is OPTIONAL
-//     like angle, so older saves load unchanged. Every time Kimia
-//     selects an item (taps it or drags it) it takes the next number up,
-//     so the last one selected is always furthest forward; a newly
-//     gathered or bought item starts at the front. Items with no z keep
-//     the old order (arrival order) behind every item that has one.
+//     like angle, so older saves load unchanged. Since T5.8 it changes
+//     only through the Abode's order toggle (cycleLayer below) — moving,
+//     turning or tapping leaves it alone. A newly gathered or bought item
+//     starts at the front. Items with no z keep arrival order behind
+//     every item that has one.
+//   - locked (T5.8) is present and true only while Kimia has locked the
+//     item: it then cannot be moved, turned, reordered or given back
+//     until unlocked. Unlocked items simply have no such field.
 //
 // An item with NO entry sits in its default spot (defaultSpot below) —
 // an entry is written only once Kimia moves it, so the map stays tiny.
@@ -156,6 +159,7 @@ export function abodeItems(completions, decisions, layout, purchases = []) {
       y: stored?.y ?? spot.y,
       angle: stored?.angle ?? 0,
       z: stored?.z,
+      locked: stored?.locked === true,
     }
   })
 }
@@ -175,7 +179,7 @@ function topRank(layout) {
   return Math.max(0, ...Object.values(layout).map((place) => place.z ?? 0))
 }
 
-// The rank an item should hold after being selected: the one it has if
+// The rank that puts an item in front of everything: the one it has if
 // it is already furthest forward, otherwise one step in front of all.
 function frontRank(layout, itemId) {
   const own = layout[itemId]?.z
@@ -192,28 +196,59 @@ export function placeAtCentre(layout, itemId) {
   }
 }
 
-// Selecting an item brings it to the front. An item that has never been
-// moved is written down where it is standing. Returns a NEW map (the
-// same one when nothing changes).
-export function bringToFront(
+// The item standing on the ground with this id. A stale save must fail
+// loudly, the placeFlora precedent.
+function standing(layout, completions, decisions, purchases, itemId) {
+  const items = abodeItems(completions, decisions, layout, purchases)
+  const item = items.find((candidate) => candidate.id === itemId)
+  if (!item) {
+    throw new Error('No item on the ground has this id.')
+  }
+  return { items, item }
+}
+
+// One click with the order toggle on (T5.8, Kimia's rule). `fresh` means
+// this is the first click on this item (the last order click was on
+// something else). A first click sends it all the way to the back, unless
+// it is there already; every further click moves it one layer forward,
+// and from the very front it goes all the way to the back again. A locked
+// item keeps its layer, though others may pass it. Every item's rank is
+// rewritten 1, 2, 3… so "the back" really is behind everything. Returns a
+// NEW map (the same one when nothing can change).
+export function cycleLayer(
   layout,
   completions,
   decisions,
   purchases,
   itemId,
+  fresh,
 ) {
-  const item = abodeItems(completions, decisions, layout, purchases).find(
-    (candidate) => candidate.id === itemId,
+  const { items, item } = standing(
+    layout,
+    completions,
+    decisions,
+    purchases,
+    itemId,
   )
-  if (!item) {
-    throw new Error('No item on the ground has this id.')
-  }
-  const z = frontRank(layout, itemId)
-  if (layout[itemId]?.z === z) return layout
-  return {
-    ...layout,
-    [itemId]: { x: item.x, y: item.y, ...layout[itemId], z },
-  }
+  if (item.locked || items.length < 2) return layout
+  const order = stackOrder(items)
+  const from = order.findIndex((candidate) => candidate.id === itemId)
+  const toBack = from === order.length - 1 || (fresh && from > 0)
+  const [moved] = order.splice(from, 1)
+  order.splice(toBack ? 0 : from + 1, 0, moved)
+  const next = { ...layout }
+  order.forEach((each, index) => {
+    next[each.id] = { x: each.x, y: each.y, ...layout[each.id], z: index + 1 }
+  })
+  return next
+}
+
+// Lock an item where it stands, or unlock it (T5.8). An item that has
+// never been moved is written down where it is. Returns a NEW map.
+export function toggleLock(layout, completions, decisions, purchases, itemId) {
+  const { item } = standing(layout, completions, decisions, purchases, itemId)
+  const { locked, ...place } = layout[itemId] ?? { x: item.x, y: item.y }
+  return { ...layout, [itemId]: locked ? place : { ...place, locked: true } }
 }
 
 // Record where one flora was dragged to. Fractions are clamped into
@@ -250,15 +285,16 @@ function placeItem(layout, itemId, point) {
   ) {
     throw new Error('A place needs finite x and y fractions.')
   }
-  // Spread the old entry first so a move never forgets the turn. Moving
-  // is selecting, so the item also comes to the front.
+  // A locked item stays where it is.
+  if (layout[itemId]?.locked) return layout
+  // Spread the old entry first so a move never forgets the turn or the
+  // layer.
   return {
     ...layout,
     [itemId]: {
       ...layout[itemId],
       x: clampUnit(point.x),
       y: clampUnit(point.y),
-      z: frontRank(layout, itemId),
     },
   }
 }
@@ -309,6 +345,7 @@ export function turnItem(
   if (!item) {
     throw new Error('No item on the ground has this id.')
   }
+  if (item.locked) return layout
   const angle = normalizeAngle(degrees)
   if (angle === 0 && layout[itemId] === undefined) return layout
   const { angle: _old, ...place } = layout[itemId] ?? { x: item.x, y: item.y }
@@ -365,6 +402,9 @@ export function validateAbodeLayout(layout) {
     }
     if (place.z !== undefined && (!Number.isFinite(place.z) || place.z < 0)) {
       throw new Error('An abode rank needs a number from 0 upward.')
+    }
+    if (place.locked !== undefined && typeof place.locked !== 'boolean') {
+      throw new Error('An abode lock is either true or false.')
     }
     if (
       place.angle !== undefined &&

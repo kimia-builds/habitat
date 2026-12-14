@@ -498,6 +498,16 @@ const DECK = {
     en: 'rotate',
     fa: 'چرخاندن',
   },
+  'abode.order': {
+    note: 'The toggle above the Abode: click to move things between layers.',
+    en: 'order',
+    fa: 'ترتیب',
+  },
+  'abode.lock': {
+    note: 'The toggle above the Abode: click to lock or unlock things.',
+    en: 'lock',
+    fa: 'قفل',
+  },
   'abode.sky': {
     note: 'Name of the sky control in the Abode.',
     en: 'abode sky',

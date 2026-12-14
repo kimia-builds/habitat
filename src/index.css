@@ -903,6 +903,34 @@ body {
   cursor: alias;
 }
 
+/* ORDER AND LOCK (T5.8). A locked thing is scenery: presses pass through it
+   to whatever is behind, except while the lock toggle is on. */
+.abode-flora-hold.locked {
+  cursor: default;
+  pointer-events: none;
+}
+
+.abode-scene.ordering .abode-flora-hold {
+  cursor: pointer;
+}
+
+.abode-scene.locking .abode-flora-hold {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* The little padlock beside a locked thing. It never catches a press. */
+.abode-padlock {
+  fill: var(--text-dim-white);
+  pointer-events: none;
+}
+
+.abode-padlock path {
+  fill: none;
+  stroke: var(--text-dim-white);
+  stroke-width: 2;
+}
+
 /* GIVING THINGS BACK (T5.6): a soft patch of soil below the frame. It keeps
    its room whether or not it is seen, so the page can always be scrolled to
    it, and it never moves to meet the pointer. */

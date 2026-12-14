@@ -24,6 +24,14 @@
 // until T6.1 names the species; objects are seeded curiosities
 // (ui/ObjectGlyph.jsx), generic ("a curiosity") on the same schedule.
 //
+// ORDER AND LOCK (T5.8). Two more toggles beside rotate; at most one of
+// the three is on. ORDER: a click moves a thing through the layers (the
+// rule is game/abode.js's cycleLayer). LOCK: a click locks or unlocks it.
+// A locked thing wears a small padlock and behaves like the sky: it
+// cannot be moved, turned, reordered or given back, and presses pass
+// through it to whatever is behind (except while the lock toggle is on,
+// so it can be unlocked). Layers change through ORDER only.
+//
 // ROTATE (a toggle above the Abode, T5.6 — it replaces the rotate / save /
 // cancel words of T5.5). While it is on, pressing a thing and dragging
 // turns it about its own centre, flat in the plane of the screen, by how
@@ -131,7 +139,8 @@ const DOORSTEP_BASE = floraBaseWhereSmallestIs(1.6)
 const OBJECT_SIZE = 20 * OLD_SCENE_SCALE // 48px
 
 // A press becomes a drag once the pointer travels this many pixels;
-// anything shorter is a tap, which only brings the thing to the front. A
+// anything shorter is a tap, which only does something while the order or
+// lock toggle is on. A
 // real screen pixel, unrelated to the scene's units — it measures a finger,
 // not a drawing — though since T5.4 the two happen to be the same thing.
 const DRAG_THRESHOLD_PX = 4
@@ -140,6 +149,11 @@ const DRAG_THRESHOLD_PX = 4
 // — a hair's move there swings the angle wildly — so the turn waits until
 // the pointer is outside it.
 const DIAL_DEAD_ZONE_PX = 6
+
+// How far below a thing's foot its padlock sits, and how close to the frame's
+// bottom edge the padlock may go.
+const PADLOCK_DROP = 10
+const PADLOCK_REACH = 11
 
 // Room round the dragged figure for its glow and for any turn it wears.
 const GHOST_MARGIN = 24
@@ -246,7 +260,8 @@ function AbodePage({
   sky = DEFAULT_ABODE_SKY,
   onDecide,
   onMove,
-  onRaise,
+  onOrder,
+  onToggleLock,
   onTurn,
   onSell,
   onChooseSky,
@@ -262,9 +277,16 @@ function AbodePage({
   // Tidies up a drag still in the air if the page is left mid-drag.
   const endDragRef = useRef(null)
   useEffect(() => () => endDragRef.current?.(), [])
-  // The rotate toggle, and the item being turned right now with the angle
-  // it shows.
-  const [rotating, setRotating] = useState(false)
+  // Which of the three toggles is on — 'rotate', 'order', 'lock' or none —
+  // and the item being turned right now with the angle it shows.
+  const [mode, setMode] = useState(null)
+  const rotating = mode === 'rotate'
+  // The item the last order click was on: clicking it again steps it on.
+  const orderedRef = useRef(null)
+  function toggleMode(which) {
+    orderedRef.current = null
+    setMode(mode === which ? null : which)
+  }
   const [turning, setTurning] = useState(null)
   // A flora crumbling into the soil, for the moment that takes.
   const [crumble, setCrumble] = useState(null)
@@ -292,14 +314,41 @@ function AbodePage({
     }
   }
 
+  // What a tap (or Enter / Space) on a thing does: nothing, unless the
+  // order or lock toggle is on.
+  function tap(item) {
+    if (mode === 'lock') onToggleLock?.(item.id)
+    else if (mode === 'order' && !item.locked) {
+      onOrder?.(item.id, orderedRef.current !== item.id)
+      orderedRef.current = item.id
+    }
+  }
+
   // One press on one item: watch the pointer on the WINDOW (so a drag
   // can leave the item, and the frame, and still track), decide at release
   // what it was. The bookcase's exact pattern.
   function handlePointerDown(item, event) {
     if (event.button) return // left / primary only
     event.preventDefault() // a drag across the page never selects its text
-    if (rotating) startTurn(item, event)
+    if (item.locked) startLockedPress(item, event)
+    else if (rotating) startTurn(item, event)
     else startDrag(item, event)
+  }
+
+  // A locked thing never moves: a press on it can only be a tap.
+  function startLockedPress(item, event) {
+    const start = { x: event.clientX, y: event.clientY }
+    follow(
+      () => {},
+      (upEvent) => {
+        if (!upEvent) return
+        const distance = Math.hypot(
+          upEvent.clientX - start.x,
+          upEvent.clientY - start.y,
+        )
+        if (distance < DRAG_THRESHOLD_PX) tap(item)
+      },
+    )
   }
 
   // Listen until the press ends. A press the browser cancels (a touch
@@ -379,7 +428,7 @@ function AbodePage({
       setDrag(null)
       if (!upEvent) return
       if (!press.dragging) {
-        onRaise?.(press.id)
+        tap(item)
       } else if (
         isOverZone(zoneRef.current, upEvent.clientX, upEvent.clientY)
       ) {
@@ -461,16 +510,16 @@ function AbodePage({
       if (turned && normalizeAngle(angle) !== normalizeAngle(startAngle)) {
         onTurn(item.id, angle)
       } else {
-        onRaise?.(item.id)
+        tap(item)
       }
     })
   }
 
-  // Enter / Space on a thing does what a tap does: brings it to the front.
+  // Enter / Space on a thing does what a tap does.
   function handleKeyDown(item, event) {
     if (event.key !== 'Enter' && event.key !== ' ') return
     event.preventDefault()
-    onRaise?.(item.id)
+    tap(item)
   }
 
   // How much room an item takes: a flora asks the canon (its shape and
@@ -729,7 +778,67 @@ function AbodePage({
               aria-checked={rotating}
               aria-label={t('abode.rotate')}
               title={t('abode.rotate')}
-              onClick={() => setRotating(!rotating)}
+              onClick={() => toggleMode('rotate')}
+            >
+              <span className="abode-mode-knob" />
+            </button>
+          </div>
+
+          {/* THE ORDER TOGGLE (T5.8): on, a click moves a thing through the layers. */}
+          <div className="abode-mode">
+            <span>
+              <svg
+                className={`abode-mode-icon${mode === 'order' ? ' active' : ''}`}
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                {/* layers: two sheets, one over the other */}
+                <path
+                  d="M12 4l8 4.500l-8 4.500l-8-4.500zM4 14l8 4.500l8-4.500"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <button
+              className="abode-mode-switch"
+              role="switch"
+              aria-checked={mode === 'order'}
+              aria-label={t('abode.order')}
+              title={t('abode.order')}
+              onClick={() => toggleMode('order')}
+            >
+              <span className="abode-mode-knob" />
+            </button>
+          </div>
+
+          {/* THE LOCK TOGGLE (T5.8): on, a click locks or unlocks a thing. */}
+          <div className="abode-mode">
+            <span>
+              <svg
+                className={`abode-mode-icon${mode === 'lock' ? ' active' : ''}`}
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                {/* a padlock */}
+                <path
+                  d="M8 11V8a4 4 0 0 1 8 0v3M6 11h12v9H6z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <button
+              className="abode-mode-switch"
+              role="switch"
+              aria-checked={mode === 'lock'}
+              aria-label={t('abode.lock')}
+              title={t('abode.lock')}
+              onClick={() => toggleMode('lock')}
             >
               <span className="abode-mode-knob" />
             </button>
@@ -815,7 +924,7 @@ function AbodePage({
           inside one another is a maze, and the page already scrolls. */}
         <div className="world-canvas-window">
           <div
-            className={`abode-scene world-canvas${party ? ' party' : ''}${rotating ? ' rotating' : ''}`}
+            className={`abode-scene world-canvas${party ? ' party' : ''}${mode ? ` ${mode === 'rotate' ? 'rotating' : mode === 'order' ? 'ordering' : 'locking'}` : ''}`}
           >
             {/* The surfaces the drawn curiosities on the ground wear. */}
             <CuriosityDefs
@@ -860,14 +969,18 @@ function AbodePage({
                   >
                     <g
                       role="button"
-                      tabIndex={0}
+                      tabIndex={item.locked && mode !== 'lock' ? -1 : 0}
+                      aria-disabled={
+                        item.locked && mode !== 'lock' ? true : undefined
+                      }
+                      aria-pressed={mode === 'lock' ? item.locked : undefined}
                       aria-label={
                         item.kind === 'object' &&
                         item.keepsakeRegion === undefined
                           ? t('abode.curiosity')
                           : findName(item, t, language)
                       }
-                      className="abode-flora-hold"
+                      className={`abode-flora-hold${item.locked ? ' locked' : ''}`}
                       transform={
                         angle ? `rotate(${angle} ${cx} ${middle})` : undefined
                       }
@@ -879,6 +992,31 @@ function AbodePage({
                   </g>
                 )
               })}
+              {/* THE PADLOCKS (T5.8): drawn after every thing so nothing can
+              hide one, just under each locked thing's foot, never turned.
+              The foot rather than a corner: a drawing can sit well inside
+              its frame, but it always stands on its foot. */}
+              {ordered
+                .filter((item) => item.locked)
+                .map((item) => {
+                  const x = item.x * WIDTH
+                  const y = Math.min(
+                    item.y * HEIGHT + PADLOCK_DROP,
+                    HEIGHT - PADLOCK_REACH,
+                  )
+                  return (
+                    <g
+                      key={item.id}
+                      className="abode-padlock"
+                      data-padlock={item.id}
+                      transform={`translate(${x} ${y})`}
+                      aria-hidden="true"
+                    >
+                      <path d="M-4 -1v-3.500a4 4 0 0 1 8 0v3.500" />
+                      <rect x="-6.500" y="-1" width="13" height="10" rx="2" />
+                    </g>
+                  )
+                })}
             </svg>
             {/* Party mode: the friends, simply present among the flora — not
               draggable, not performing, never stored.

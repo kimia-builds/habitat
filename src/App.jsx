@@ -12,11 +12,12 @@ import {
 } from 'react'
 import {
   abodeItems,
-  bringToFront,
+  cycleLayer,
   placeAtCentre,
   placeFlora,
   placeObject,
   pruneAbodeLayout,
+  toggleLock,
   turnItem,
 } from './game/abode.js'
 import {
@@ -655,16 +656,32 @@ function AppBody({ data, setData }) {
     })
   }
 
-  // Selecting something on the ground brings it to the front.
-  function handleItemRaise(itemId) {
-    const abodeLayout = bringToFront(
+  // The Abode's order toggle (T5.8): one click moves a thing through the
+  // layers. `fresh` says it is the first click on this thing.
+  function handleItemOrder(itemId, fresh) {
+    const abodeLayout = cycleLayer(
       data.abodeLayout,
       played,
       data.floraDecisions,
       data.purchases,
       itemId,
+      fresh,
     )
     if (abodeLayout !== data.abodeLayout) save({ ...data, abodeLayout })
+  }
+
+  // The Abode's lock toggle (T5.8): one click locks or unlocks a thing.
+  function handleItemLock(itemId) {
+    save({
+      ...data,
+      abodeLayout: toggleLock(
+        data.abodeLayout,
+        played,
+        data.floraDecisions,
+        data.purchases,
+        itemId,
+      ),
+    })
   }
 
   // The Abode arrangement (T4.3): something on the ground dragged to
@@ -689,25 +706,17 @@ function AppBody({ data, setData }) {
   }
 
   // Turning something on the ground: the angle is kept with the item's
-  // place, and the thing turned comes to the front like any other touched.
-  // The game module refuses anything not standing there.
+  // place. The game module refuses anything not standing there.
   function handleItemTurn(itemId, degrees) {
-    const turned = turnItem(
-      data.abodeLayout,
-      data.completions,
-      data.floraDecisions,
-      data.purchases,
-      itemId,
-      degrees,
-    )
     save({
       ...data,
-      abodeLayout: bringToFront(
-        turned,
-        played,
+      abodeLayout: turnItem(
+        data.abodeLayout,
+        data.completions,
         data.floraDecisions,
         data.purchases,
         itemId,
+        degrees,
       ),
     })
   }
@@ -2055,7 +2064,8 @@ function AppBody({ data, setData }) {
             sky={data.settings.abodeSky}
             onDecide={handleFloraDecision}
             onMove={handleItemMove}
-            onRaise={handleItemRaise}
+            onOrder={handleItemOrder}
+            onToggleLock={handleItemLock}
             onTurn={handleItemTurn}
             onSell={handleSell}
             onChooseSky={chooseAbodeSky}

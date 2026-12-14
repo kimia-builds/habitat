@@ -16,6 +16,13 @@ How to append (the end-of-session rule, also in CLAUDE.md):
 
 ## Decisions log (formerly spec.md §10)
 
+- **2026-12-14 — Order and lock in the Abode (T5.8).** Layers change only
+  through a new order toggle (first click to the back, then one layer
+  forward per click, wrapping from the front to the back); touching or
+  dragging no longer pops a thing to the front, replacing the 2026-11-01
+  rule. New arrivals still land in front. A lock toggle pins a thing in
+  place as if it were part of the sky; locked things always wear a
+  padlock.
 - 2026-12-13 (Kimia): no outlines on the crystals, pyramid or vessel; they
   looked cartoony. Their halos are gone (this replaces that day's "the
   triangle glows too" and the glowing crystals), and so is a thin pale
@@ -8429,3 +8436,15 @@ Checked in the browser: picked a colour, bought one, saw it in the Abode.
   so `.guestbook-book` was only as wide as its longest row; with all 55
   friends that hid it. It now stretches, so friends spread over the whole
   frame and close up only as it narrows.
+
+## T5.8 build notes — order and lock (2026-12-14)
+
+- One `mode` in `AbodePage.jsx` holds rotate / order / lock, so they can
+  never be on together. The rules are `cycleLayer` and `toggleLock` in
+  `game/abode.js`; `bringToFront` is gone.
+- `locked: true` is an optional field on the `abodeLayout` entry, like
+  `angle` and `z`, so the storage version did not move.
+- The padlock sits under the foot: a top corner of the frame was far from
+  drawings that sit well inside it.
+- Checked in the browser with real clicks: order steps, lock, unlock, and
+  dragging a small thing out from under a locked one.

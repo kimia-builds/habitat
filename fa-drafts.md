@@ -36,4 +36,18 @@ changes means accepted.
 
 ## Waiting for review
 
-Nothing. Batches 1–9 are all live: every interface word, story line and name.
+Two words for the new Abode toggles (the drafts are live meanwhile).
+
+### abode.order
+
+- **English:** order
+- **Where it shows:** the label of the layers toggle above the Abode
+- **Draft:** ترتیب
+- **Notes:**
+
+### abode.lock
+
+- **English:** lock
+- **Where it shows:** the label of the padlock toggle above the Abode
+- **Draft:** قفل
+- **Notes:**
