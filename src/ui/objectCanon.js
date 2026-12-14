@@ -95,7 +95,7 @@ const SIZES_IN_ABODE_PX = {
   stone: { w: 250, h: 250 },
   // The line drawings — the six charms, the two stars, the arch and the
   // basket — in their one size (Kimia, 2026-12-14). The spiral is not one.
-  'drawing-small': { w: 60, h: 60 },
+  'drawing-small': { w: 40, h: 40 },
   // The whole-drawing curiosities (curioArt.jsx, 2026-12-13): the square
   // frame Kimia judged them in on the workbench.
   curio: { w: 130, h: 130 },

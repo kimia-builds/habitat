@@ -282,7 +282,7 @@ describe('the whole-drawing curiosities', () => {
       // The bowl and the specks stay put (their number is an amount), the
       // mushroom has one size, and so do the line drawings but the spiral.
       const { amount, oneSize, line, yarn } = CURIO_ART[name]
-      const side = line && !yarn ? 60 : amount || oneSize ? 130 : 200
+      const side = line && !yarn ? 40 : amount || oneSize ? 130 : 200
       for (const dark of [false, true]) {
         const { container } = render(
           <Curiosity objectKey={name} base={100} size={200} dark={dark} />,
@@ -329,7 +329,7 @@ describe('the whole-drawing curiosities', () => {
     for (const name of drawings) {
       expect(curiositySizes(name)).toBeUndefined()
       // A copy bought earlier at a larger size shrinks to the one size too.
-      expect(curiosityBox(name, 240)).toEqual({ w: 60, h: 60 })
+      expect(curiosityBox(name, 240)).toEqual({ w: 40, h: 40 })
       expect(priceForSize(name, undefined, undefined)).toBe(4)
     }
     expect(curiositySizes('spiral')).toBeDefined()
