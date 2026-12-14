@@ -462,7 +462,7 @@ export const MARKET_OBJECTS_PER_REGION = 3
 // MARKET_KEEPSAKE_PRICE below. Which drawing is in which family is in
 // market.js.
 export const MARKET_PRICE_RANGES = {
-  symbol: [4, 12], // the spiral, the six charms, the stars, arch, basket
+  symbol: [4, 12], // the spiral; the one-size charms, stars, arch, basket sell at 4
   smoke: [5, 15],
   rock: [3, 18],
   disc: [3, 18],

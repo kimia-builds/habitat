@@ -215,13 +215,13 @@ const SMOKES = {
   'smoke-purple': 'purple',
 }
 
-// The symbol objects: which charm's shape, which of the six colours, and the
-// size each comes in before anybody moves the slider.
-const charm = (number, colour, canon) => ({
+// The symbol objects: which charm's shape and which of the six colours. They
+// come in one small size, like the other line drawings below.
+const charm = (number, colour) => ({
   charm: number,
   colour: MARKET_COLOURS[colour],
   surface: 'charm-wobble',
-  canon,
+  canon: 'drawing-small',
 })
 
 // A drawing from curioArt.jsx. Line ones are drawn with the charms' pen and
@@ -230,19 +230,21 @@ const drawing = (name) => ({
   art: CURIO_ART[name],
   colour: CURIO_ART[name].colour,
   surface: CURIO_ART[name].line ? 'charm-wobble' : 'curio-art',
-  canon: 'curio',
+  // The yarn spiral is the one line drawing that keeps a size slider.
+  canon:
+    CURIO_ART[name].line && !CURIO_ART[name].yarn ? 'drawing-small' : 'curio',
 })
 
 const RECIPES = {
   ...Object.fromEntries(
     Object.keys(CURIO_ART).map((name) => [name, drawing(name)]),
   ),
-  'charm-crown': charm(1, 'yellow', 'charm-large'),
-  'charm-cherry': charm(2, 'orange', 'charm-small'),
-  'charm-shell': charm(3, 'pink', 'charm-medium'),
-  'charm-anchor': charm(4, 'purple', 'charm-medium'),
-  'charm-shield': charm(5, 'blue', 'charm-large'),
-  'charm-key': charm(6, 'green', 'charm-small'),
+  'charm-crown': charm(1, 'yellow'),
+  'charm-cherry': charm(2, 'orange'),
+  'charm-shell': charm(3, 'pink'),
+  'charm-anchor': charm(4, 'purple'),
+  'charm-shield': charm(5, 'blue'),
+  'charm-key': charm(6, 'green'),
   'column-thin': {
     outline: columnOutline,
     surface: 'bark-vertical',
@@ -453,14 +455,16 @@ export function curiositySizes(key) {
 /**
  * The room an object takes, in drawing units, at the size chosen for it. The
  * bowl and the specks stay one size whatever the slider says: there the
- * chosen number is an amount, not a size. The mushroom has one canon size.
+ * chosen number is an amount, not a size. The mushroom and the line drawings
+ * but the spiral have one canon size, so a size saved on an older copy is
+ * passed over.
  */
 export function curiosityBox(key, size) {
   const recipe = RECIPES[key]
-  return objectDrawnBox(
-    curiosityCanonKey(key),
-    recipe?.art?.amount || recipe?.art?.oneSize ? undefined : size,
-  )
+  const canon = curiosityCanonKey(key)
+  const sized =
+    OBJECT_SIZE_RANGES[canon] && !recipe?.art?.amount && !recipe?.art?.oneSize
+  return objectDrawnBox(canon, sized ? size : undefined)
 }
 
 /**

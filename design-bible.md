@@ -981,10 +981,12 @@ physical size.** Since 2026-12-12 the buyer chooses each object's size
 on a slider, and the price follows it in whole fungi (2026-12-13; the
 ranges are in spec.md §5). Keepsakes are the
 exception (2026-12-13), and so is the mushroom: each has one canon size.
+So do the line drawings but the spiral (2026-12-14): small, at the
+cheapest price.
 
 **What the slider changes (Kimia, 2026-12-13).** Usually the size of the
-whole drawing, and line drawings (charms, stars, arch, basket) keep their
-line in proportion: 6 units of line on a 130 square, at every size. Three
+whole drawing. The line drawings (charms, stars, arch, basket) have no
+slider; their line is 6 units on a 130 square, scaled down with them. Three
 differ. The spiral is a thread that gets longer: more turns, one
 thickness, one gap between rings. The specks get more numerous (about 11
 to 177), never bigger, in the same patch. The bowl never changes size;

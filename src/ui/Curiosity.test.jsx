@@ -13,8 +13,10 @@ import Curiosity, {
   CuriosityDefs,
   curiosityCanonKey,
   curiosityRecipe,
+  curiosityBox,
   curiositySizes,
 } from './Curiosity.jsx'
+import { priceForSize } from '../game/market.js'
 import { objectDrawnBox, objectSize } from './objectCanon.js'
 import { FLORA_PARTY_DARK } from './floraColours.js'
 import { CURIO_ART } from './curioArt.jsx'
@@ -277,10 +279,10 @@ describe('the whole-drawing curiosities', () => {
 
   it('draws each one at its chosen size, grabbable over its whole frame', () => {
     for (const name of names) {
-      // The bowl and the specks stay put (their number is an amount), and
-      // the mushroom has one size.
-      const { amount, oneSize } = CURIO_ART[name]
-      const side = amount || oneSize ? 130 : 200
+      // The bowl and the specks stay put (their number is an amount), the
+      // mushroom has one size, and so do the line drawings but the spiral.
+      const { amount, oneSize, line, yarn } = CURIO_ART[name]
+      const side = line && !yarn ? 60 : amount || oneSize ? 130 : 200
       for (const dark of [false, true]) {
         const { container } = render(
           <Curiosity objectKey={name} base={100} size={200} dark={dark} />,
@@ -309,6 +311,28 @@ describe('the whole-drawing curiosities', () => {
     })
     expect(large.points).toBeGreaterThan(small.points)
     expect(large.pen).toBe(small.pen)
+  })
+
+  it('sells the line drawings in one small size, the spiral aside', () => {
+    const drawings = [
+      'charm-crown',
+      'charm-cherry',
+      'charm-shell',
+      'charm-anchor',
+      'charm-shield',
+      'charm-key',
+      'star-nine',
+      'star-four',
+      'arch',
+      'basket',
+    ]
+    for (const name of drawings) {
+      expect(curiositySizes(name)).toBeUndefined()
+      // A copy bought earlier at a larger size shrinks to the one size too.
+      expect(curiosityBox(name, 240)).toEqual({ w: 60, h: 60 })
+      expect(priceForSize(name, undefined, undefined)).toBe(4)
+    }
+    expect(curiositySizes('spiral')).toBeDefined()
   })
 
   it('offers no size slider for the mushroom', () => {

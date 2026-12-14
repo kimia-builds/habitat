@@ -31,9 +31,8 @@ describe('the object canon', () => {
       'oval-large',
       'smoke',
       'stone',
-      'charm-small',
-      'charm-medium',
-      'charm-large',
+      // The line drawings' one small size (2026-12-14).
+      'drawing-small',
       // The whole-drawing curiosities' one square frame (2026-12-13).
       'curio',
     ])
@@ -70,7 +69,6 @@ describe('the object canon', () => {
       'oval-large',
       'smoke',
       'stone',
-      'charm-large',
     ])
     // …and the two columns bracket the whole cast: the thin one is smaller
     // than every friend but the plip, the tall one larger than all of them.

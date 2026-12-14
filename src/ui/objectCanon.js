@@ -93,13 +93,9 @@ const SIZES_IN_ABODE_PX = {
   'oval-large': { w: 400, h: 300 },
   smoke: { w: 250, h: 250 },
   stone: { w: 250, h: 250 },
-  // The three charm objects (2026-10-10). NOT Kimia's numbers: she asked for
-  // six objects that resemble the charms without giving sizes, so these are
-  // proposals, square like the charms themselves, one per price tier so that
-  // "price correlates with size" holds (6 / 12 / 18). She can change them.
-  'charm-small': { w: 80, h: 80 },
-  'charm-medium': { w: 120, h: 120 },
-  'charm-large': { w: 180, h: 180 },
+  // The line drawings — the six charms, the two stars, the arch and the
+  // basket — in their one size (Kimia, 2026-12-14). The spiral is not one.
+  'drawing-small': { w: 60, h: 60 },
   // The whole-drawing curiosities (curioArt.jsx, 2026-12-13): the square
   // frame Kimia judged them in on the workbench.
   curio: { w: 130, h: 130 },
@@ -131,9 +127,6 @@ export const OBJECT_SIZE_RANGES = {
   'oval-large': [200, 400],
   smoke: [125, 320],
   stone: [100, 320],
-  'charm-small': [60, 240],
-  'charm-medium': [60, 240],
-  'charm-large': [60, 240],
   curio: [60, 240],
 }
 
