@@ -23,6 +23,10 @@ How to append (the end-of-session rule, also in CLAUDE.md):
   thing,** replacing "one layer forward" from the same day, so no click
   looks like nothing happened. The Farsi words for order and lock are
   accepted as drafted.
+- 2026-12-14 (Kimia): everything in the Market glows, except the smoke (not
+  glowable) and the bark logs (no real colour). This brings back a glow on
+  the crystals, pyramid and bowl, whose halos were removed on 2026-12-13,
+  now at the flora's level.
 - 2026-12-14 (Kimia): the line drawings in the Market (the charms, stars,
   arch and basket, not the spiral) come in one size only, small, at the
   cheapest price (4).

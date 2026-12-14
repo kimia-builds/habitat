@@ -868,6 +868,13 @@ body {
   filter: drop-shadow(0 0 var(--glow-faint) currentColor);
 }
 
+/* Every curiosity but the bark logs and the smoke glows in its own colour, at
+   the flora's level (Kimia, 2026-12-14). Curiosity.jsx names the colour and
+   leaves the class off in party mode. */
+.curiosity-glow {
+  filter: drop-shadow(0 0 var(--glow-lifted) currentColor);
+}
+
 /* No glow on a placeholder object while the party is on: it is charcoal. */
 .abode-scene.party .abode-flora-glyph {
   filter: none;

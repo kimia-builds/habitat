@@ -974,7 +974,10 @@ black, its grain in lighter blacks.
 curve turns 110° from end to end and the grain bends with it
 (`src/ui/bentLog.js`).
 
-**Light.** May glow or not (no obligation).
+**Light.** A curiosity may glow or not by nature; in the Market today
+every one glows (Kimia, 2026-12-14), in its own colour at the flora's
+level, except the black bark logs and the smoke. The bowl glows its
+stone's lilac. Party mode puts the glow out.
 
 **Scale & price.** Wide size range; **price correlates directly with
 physical size.** Since 2026-12-12 the buyer chooses each object's size

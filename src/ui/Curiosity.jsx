@@ -317,8 +317,9 @@ const RECIPES = {
  * (textures.jsx), because a curiosity wears its OWN colour rather than the
  * library's default green.
  *
- * `glow: false` throughout so far: §7 lets an artificial object glow or not,
- * and a dark column that lit itself up would read as alive.
+ * `glow` — EVERY CURIOSITY GLOWS (Kimia, 2026-12-14), in its own colour, at
+ * the flora's level. Two stay unlit: the black bark logs, which have no colour
+ * to give off, and the smoke.
  */
 /*
  * The log is black (textures.jsx). This grey is only for the light it gives
@@ -328,9 +329,9 @@ const LOG_GREY = '#4a4a4a'
 
 const SURFACES = {
   // Not a texture: a slight, even drift that keeps the charm's lines from being
-  // ruler-straight. No glow, like every other made thing.
+  // ruler-straight.
   'charm-wobble': {
-    glow: false,
+    glow: true,
     colour: null,
     Filter: ({ id }) => (
       <filter id={id} x="-15%" y="-15%" width="130%" height="130%">
@@ -361,14 +362,14 @@ const SURFACES = {
   },
   // The whole-drawing curiosities (curioArt.jsx) share one set of filters.
   'curio-art': {
-    glow: false,
+    glow: true,
     colour: null,
     Filter: () => <CurioArtFilters />,
   },
   // Pores worn as pits rather than as raised bumps — Kimia's call when asked
   // how they should read on a solid disc (textures.jsx says how it is done).
   'pores-sunken': {
-    glow: false,
+    glow: true,
     colour: MARKET_COLOURS.yellow,
     Filter: ({ id }) => (
       <SunkenPoresFilter id={id} light={MARKET_COLOURS.yellow} />
@@ -381,7 +382,7 @@ const SURFACES = {
    * The one surface that is not a surface: the smoke has no skin, it has a
    * varying amount of itself (textures.jsx). Nothing lights it, so what you see
    * is the pastel itself at whatever transparency that patch of puff has. No
-   * glow — a puff that lit itself would be a spirit rather than a thing bought.
+   * glow — a puff with no edge has nothing to glow around.
    */
   ...Object.fromEntries(
     Object.values(SMOKES).map((name) => [
@@ -403,7 +404,7 @@ const SURFACES = {
     ['pink', 'orange', 'blue'].map((name) => [
       `stone-${name}`,
       {
-        glow: false,
+        glow: true,
         colour: MARKET_COLOURS[name],
         Filter: ({ id }) => (
           <CrateredFilter id={id} light={MARKET_COLOURS[name]} />
@@ -581,6 +582,20 @@ function Curiosity({
   // the scale from one to the other is the same for every object on the page.
   const perUnit = objectUnitScale(base)
   const drawn = { w: box.w * perUnit, h: box.h * perUnit }
+  // The glow, wrapped round whatever gets drawn. A drawing that already
+  // lights itself is left alone, and party mode puts every light out.
+  const glows = !dark && surface.glow && !recipe.art?.selfLit
+  const lit = (drawing) =>
+    glows ? (
+      <g
+        className="curiosity-glow"
+        style={{ color: recipe.art?.glowColour ?? curiosityColour(objectKey) }}
+      >
+        {drawing}
+      </g>
+    ) : (
+      drawing
+    )
 
   /*
    * THE FRAME IS THE OBJECT'S SIZE IN ABODE PIXELS, and the whole texture rule
@@ -628,7 +643,7 @@ function Curiosity({
           height={h}
           fill="transparent"
         />
-        {yarn ? wobbled : <g transform={scale}>{wobbled}</g>}
+        {lit(yarn ? wobbled : <g transform={scale}>{wobbled}</g>)}
       </svg>
     )
   }
@@ -656,24 +671,26 @@ function Curiosity({
           height={h}
           fill="transparent"
         />
-        <g transform={`scale(${w / CURIO_FRAME})`}>
-          <g filter={`url(#curio-${recipe.surface})`}>
-            <g
-              transform={`scale(${k})`}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={CHARM_LINE / k}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={{
-                color: dark ? FLORA_PARTY_DARK : recipe.colour,
-              }}
-            >
-              {OBJECT_SHAPE_OVERRIDES[recipe.charm] ??
-                CHARM_SHAPES[recipe.charm]}
+        {lit(
+          <g transform={`scale(${w / CURIO_FRAME})`}>
+            <g filter={`url(#curio-${recipe.surface})`}>
+              <g
+                transform={`scale(${k})`}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={CHARM_LINE / k}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{
+                  color: dark ? FLORA_PARTY_DARK : recipe.colour,
+                }}
+              >
+                {OBJECT_SHAPE_OVERRIDES[recipe.charm] ??
+                  CHARM_SHAPES[recipe.charm]}
+              </g>
             </g>
-          </g>
-        </g>
+          </g>,
+        )}
       </svg>
     )
   }
@@ -689,19 +706,21 @@ function Curiosity({
       aria-hidden="true"
       {...rest}
     >
-      {recipe.bent ? (
-        <BentLog
-          box={box}
-          recipe={recipe}
-          fill={dark ? FLORA_PARTY_DARK : surface.colour}
-          filter={`url(#curio-${recipe.surface}${dark ? '-dark' : ''})`}
-        />
-      ) : (
-        <path
-          d={recipe.outline(box, recipe.seed)}
-          fill={dark ? FLORA_PARTY_DARK : surface.colour}
-          filter={`url(#curio-${recipe.surface}${dark ? '-dark' : ''})`}
-        />
+      {lit(
+        recipe.bent ? (
+          <BentLog
+            box={box}
+            recipe={recipe}
+            fill={dark ? FLORA_PARTY_DARK : surface.colour}
+            filter={`url(#curio-${recipe.surface}${dark ? '-dark' : ''})`}
+          />
+        ) : (
+          <path
+            d={recipe.outline(box, recipe.seed)}
+            fill={dark ? FLORA_PARTY_DARK : surface.colour}
+            filter={`url(#curio-${recipe.surface}${dark ? '-dark' : ''})`}
+          />
+        ),
       )}
     </svg>
   )

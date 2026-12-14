@@ -477,7 +477,12 @@ export const CURIO_ART = {
   triangle: solidArt(Triangle, 'green'),
   basket: lineArt('basket', 'yellow'),
   spiral: { Art: Yarn, colour: MARKET_COLOURS.pink, line: true, yarn: true },
-  vessel: amountArt(Vessel, 'pink'),
-  fungus: { ...solidArt(Fungus, 'orange'), oneSize: true },
-  specks: amountArt(Specks, 'yellow'),
+  // The bowl glows in its stone's purple, not the pink of the liquid in it.
+  vessel: {
+    ...amountArt(Vessel, 'pink'),
+    glowColour: MARKET_COLOURS.purple,
+  },
+  // `selfLit`: these two draw their own glow, so they are not given another.
+  fungus: { ...solidArt(Fungus, 'orange'), oneSize: true, selfLit: true },
+  specks: { ...amountArt(Specks, 'yellow'), selfLit: true },
 }

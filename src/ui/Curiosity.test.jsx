@@ -392,3 +392,40 @@ describe('the whole-drawing curiosities', () => {
     }
   })
 })
+
+describe('the glow', () => {
+  const glowOf = (objectKey, props) =>
+    render(
+      <Curiosity objectKey={objectKey} base={172.5} {...props} />,
+    ).container.querySelector('.curiosity-glow')
+
+  it('lights every kind of drawing', () => {
+    for (const key of [
+      'oval-large',
+      'stone-1',
+      'charm-crown',
+      'arch',
+      'spiral',
+      'crystal-blue',
+      'triangle',
+      'vessel',
+    ]) {
+      expect(glowOf(key), key).not.toBeNull()
+    }
+  })
+
+  it('leaves the bark logs and the smoke unlit', () => {
+    for (const key of ['column-tall', 'column-bent', 'smoke', 'smoke-blue']) {
+      expect(glowOf(key), key).toBeNull()
+    }
+  })
+
+  it('does not light twice what lights itself', () => {
+    expect(glowOf('fungus')).toBeNull()
+    expect(glowOf('specks')).toBeNull()
+  })
+
+  it('goes out in party mode', () => {
+    expect(glowOf('stone-1', { dark: true })).toBeNull()
+  })
+})
